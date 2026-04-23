@@ -1,0 +1,61 @@
+{
+  "project": "",
+  "version": 1,
+  "tasks": [
+    {
+      "id": "001",
+      "title": "Project takeover inventory",
+      "description": "Read project entrypoints, inspect git state, identify missing docs, and produce a takeover summary.",
+      "status": "pending",
+      "depends_on": [],
+      "priority": "high",
+      "risk": "low",
+      "permission_level": "green",
+      "environment": "local/test only",
+      "requires_human": false,
+      "human_intervention": {
+        "required": false,
+        "triggers": [
+          "Project ownership or priority is unclear",
+          "Production credentials or real user data are required",
+          "Repository state contains unrelated risky changes"
+        ]
+      },
+      "blocked_reason": "",
+      "acceptance": [
+        "Takeover summary is written to HANDOFF.md",
+        "Missing docs or blockers are listed",
+        "Safest next task is identified"
+      ],
+      "verify": [
+        "git status inspected",
+        "recent commits inspected",
+        "HANDOFF.md updated"
+      ],
+      "verification_evidence": [
+        "git status summary recorded",
+        "recent commit summary recorded",
+        "missing docs and blockers recorded"
+      ],
+      "acceptance_gate": [
+        "Acceptance criteria met",
+        "Verification recorded",
+        "Permission boundary respected",
+        "Security checklist reviewed",
+        "HANDOFF.md updated",
+        "WORK_REPORT.md updated",
+        "No secrets committed"
+      ],
+      "commit": {
+        "required": true,
+        "message_format": "chore: record project takeover inventory"
+      },
+      "files": [
+        "HANDOFF.md",
+        "WORK_REPORT.md",
+        "docs/06_PROGRESS.md"
+      ],
+      "notes": ""
+    }
+  ]
+}

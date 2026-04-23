@@ -1,0 +1,69 @@
+# Changelog
+
+## 2026-04-23
+
+- Expanded `PROMPTS.zh-CN.md` into the Chinese unified prompt library aligned with quick reference, usage manual, and playbook prompts.
+- Added reusable prompt entries for daily task start, task closeout, failure handling, Git abnormal state, dependency install failure, test/build failure, browser verification, human intervention, and SOP evolution.
+- Lightly synchronized `PROMPTS.md` with the same reusable prompt structure.
+- Updated quick reference, usage manual, file index, manifest, version records, evolution history, Bash integrity checker, and package hashes for `0.7.2`.
+- Bumped package version to `0.7.2`.
+- Added `QUICK_REFERENCE.zh-CN.md` as a one-page Chinese quick reference for high-frequency commands, five common prompts, task closeout, and failure handling.
+- Added a prominent five-scenario prompt index to `USAGE.zh-CN.md`: new project, existing project, daily task, session/model recovery, and long-running mode.
+- Added failure handling guidance to `PLAYBOOK.zh-CN.md` for initialization failure, Git issues, dependency install failure, test/build failure, browser verification failure, and human intervention.
+- Updated README, file index, manifest, version records, Bash integrity checker, and package hashes for `0.7.1`.
+- Bumped package version to `0.7.1`.
+- Clarified the daily reading boundary in `USAGE.zh-CN.md`: project work should start from project entry files, while SOP package docs should be read only for initialization, recovery, package maintenance, or relevant skills.
+- Added `EVOLUTION_HISTORY.zh-CN.md` to record package evolution rationale and decisions.
+- Added starter skills for browser runtime verification, debugging/error recovery, security hardening, Git versioning discipline, documentation/decision records, and frontend UI quality.
+- Updated skills index, README, file index, manifest, version records, and package hashes for `0.7.0`.
+- Bumped package version to `0.7.0`.
+- Added `PACKAGE_HASHES.json` as the SHA256 hash manifest for package files.
+- Added hash refresh scripts: `scripts/update-package-hashes.ps1` and `scripts/update-package-hashes.sh`.
+- Extended package integrity checks to validate package hashes.
+- Updated README, usage manuals, file index, manifest, and version records with hash workflow.
+- Bumped package version to `0.6.0`.
+- Added `PACKAGE_MANIFEST.json` as the machine-readable package manifest.
+- Added Windows package integrity checker: `scripts/test-package-integrity.ps1`.
+- Added Linux/macOS Bash scripts: `scripts/init-agent-project.sh`, `scripts/test-takeover-readiness.sh`, and `scripts/test-package-integrity.sh`.
+- Updated README, usage manuals, and file index with Windows and Linux/macOS commands.
+- Bumped package version to `0.5.0`.
+- Added `-DryRun` to `scripts/init-agent-project.ps1`.
+- Dry-run previews target directory creation, takeover file creation, docs creation, package copy, and Git initialization/config/status actions.
+- Dry-run does not write files, create directories, initialize Git, or change Git config.
+- Updated README, usage manuals, and file index with dry-run commands.
+- Bumped package version to `0.4.0`.
+- Added `scripts/test-takeover-readiness.ps1` for read-only target project takeover health checks.
+- The readiness check covers required files, recommended docs, workbook safety gates, task JSON shape, Git state, SOP package presence, safety specification availability, handoff/report fields, and common tracked sensitive-file patterns.
+- Added `-RequirePackage`, `-FailOnWarning`, and `-Json` options to the readiness checker.
+- Updated initialization script completion output to suggest the readiness check.
+- Updated README, usage manuals, and file index with readiness-check commands.
+- Bumped package version to `0.3.0`.
+- Marked `PERMISSIONS_AND_SAFETY.md` as the single authoritative safety and permission entrypoint.
+- Added safety-spec references to engineering, long-running agent, Git, and review specifications.
+- Added first-takeover startup directive and AI workbook preflight checks.
+- Strengthened review checks for unfinished TODO/stub/mock-only logic.
+- Added least-privilege, infrastructure-change, protected-branch, and external-leakage safety boundaries.
+- Bumped package version to `0.2.1`.
+- Added centralized permissions, safety, acceptance gate, human intervention, and environment isolation specification.
+- Strengthened project templates with safety boundaries and acceptance gates.
+- Added structured permission, environment, human-intervention, verification-evidence, and commit fields to task templates.
+- Added safety/permission audit fields to work report templates.
+- Bumped package version to `0.2.0`.
+
+## 2026-04-22
+
+- Created AI-Coding-Takeover-SOP package.
+- Added reusable specification set.
+- Added project templates for AI takeover.
+- Added initialization script.
+- Added skills folder and skill template.
+- Added package self-evolution rules.
+- Clarified first-run flow when the SOP package is manually copied into a project root.
+- Added Chinese scenario playbook for project intake, task execution, iteration, recovery, launch checks, and SOP evolution.
+- Added Chinese usage quick-start routing and shortest-path prompts.
+- Added Chinese package introduction.
+- Added Chinese README.
+- Added Chinese file index.
+- Added package version record.
+- Added Chinese versions for important top-level package documents.
+

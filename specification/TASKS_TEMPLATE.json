@@ -1,0 +1,54 @@
+{
+  "project": "[project-name]",
+  "version": 1,
+  "tasks": [
+    {
+      "id": "001",
+      "title": "[short task title]",
+      "description": "[specific task description]",
+      "status": "pending",
+      "depends_on": [],
+      "priority": "medium",
+      "risk": "low",
+      "permission_level": "green | yellow | red",
+      "environment": "local/test/sandbox",
+      "requires_human": false,
+      "human_intervention": {
+        "required": false,
+        "triggers": [
+          "credentials required",
+          "production access required",
+          "destructive operation required",
+          "acceptance criteria unclear"
+        ]
+      },
+      "blocked_reason": "",
+      "acceptance": [
+        "[observable acceptance criterion]"
+      ],
+      "verify": [
+        "[command or manual verification step]"
+      ],
+      "verification_evidence": [
+        "[test output, build result, screenshot, log, or manual confirmation]"
+      ],
+      "acceptance_gate": [
+        "Acceptance criteria met",
+        "Verification recorded",
+        "Permission boundary respected",
+        "Security checklist reviewed",
+        "HANDOFF.md updated",
+        "WORK_REPORT.md updated",
+        "No secrets committed"
+      ],
+      "commit": {
+        "required": true,
+        "message_format": "[type]: [short summary]"
+      },
+      "files": [
+        "[expected file path]"
+      ],
+      "notes": ""
+    }
+  ]
+}

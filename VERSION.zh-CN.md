@@ -1,0 +1,224 @@
+# 版本记录
+
+本文件记录 `AI-Coding-Takeover-SOP` 的版本信息。
+
+详细变更看 `CHANGELOG.zh-CN.md` 或 `CHANGELOG.md`；版本级发布记录看本文件。
+
+## 当前版本
+
+```text
+0.7.2
+```
+
+状态：统一提示词库对齐补丁版本
+
+发布日期：2026-04-23
+
+## 版本规则
+
+采用语义化版本：
+
+```text
+MAJOR.MINOR.PATCH
+```
+
+- `MAJOR`：破坏性变化，例如目录结构、初始化流程、必需文件、项目接入方式发生不兼容变化。
+- `MINOR`：新增可复用能力，例如新增模板组、脚本、skill 分类、重要文档流程。
+- `PATCH`：修复和小改进，例如措辞优化、提示词优化、模板字段小调整、错别字修复。
+
+## 发布记录
+
+### 0.7.2 - 2026-04-23
+
+统一提示词库对齐补丁版本。
+
+包含：
+
+- 将 `PROMPTS.zh-CN.md` 扩展为中文统一提示词库。
+- 将 `PROMPTS.zh-CN.md` 与 `QUICK_REFERENCE.zh-CN.md`、`USAGE.zh-CN.md` 中的五类高频入口对齐。
+- 新增中文可复用提示词：日常任务启动、任务完成收尾、失败处理、Git 状态异常、依赖安装失败、测试 / 构建失败、浏览器验证、人工介入、SOP 自我进化。
+- 轻量同步 `PROMPTS.md` 的英文提示词结构。
+- 更新一页速查、使用手册、文件索引、manifest、changelog、进化历史、Bash 完整性检查和包哈希。
+
+说明：
+
+- `QUICK_REFERENCE.zh-CN.md` 继续作为最短复制入口。
+- `PROMPTS.zh-CN.md` 现在作为完整中文可复用提示词库。
+- 这是补丁版本，因为它提升提示词一致性，不改变模板、脚本或目标项目初始化行为。
+
+### 0.7.1 - 2026-04-23
+
+一页速查与失败处理补丁版本。
+
+包含：
+
+- 新增 `QUICK_REFERENCE.zh-CN.md`，作为中文一页速查，集中放高频命令和提示词。
+- 在 `USAGE.zh-CN.md` 中新增更醒目的五类提示词索引：新项目、旧项目、日常任务、模型失忆 / session 恢复、长时间运行。
+- 在 `PLAYBOOK.zh-CN.md` 中新增失败场景处理，覆盖初始化失败、Git 异常、依赖安装失败、测试 / 构建失败、浏览器验证失败、AI 请求人工介入。
+- 更新 README、文件索引、manifest、Bash 完整性检查、changelog 和包哈希。
+
+说明：
+
+- 这是补丁版本，因为它提升文档可用性，不改变初始化行为或目标项目模板。
+- 失败处理规则强调暂停、记录、交接和人工介入，不允许隐藏失败或降低验收标准。
+
+### 0.7.0 - 2026-04-23
+
+首批 skills 与进化历史版本。
+
+包含：
+
+- 新增 `EVOLUTION_HISTORY.zh-CN.md`，记录包进化原因、采用方案、舍弃方案和后续进化规则。
+- 新增 skill：`skills/browser-runtime-verification`。
+- 新增 skill：`skills/debugging-error-recovery`。
+- 新增 skill：`skills/security-hardening`。
+- 新增 skill：`skills/git-versioning-discipline`。
+- 新增 skill：`skills/documentation-and-decision-records`。
+- 新增 skill：`skills/frontend-ui-quality`。
+- 更新 skills 索引、README、文件索引、manifest、changelog 和包哈希。
+
+说明：
+
+- 进化历史是叙事型记录，用来补充 `CHANGELOG.zh-CN.md` 的机械变更记录。
+- 首批 skill 吸收了 `agent-skills-main` 中有用的模式，并对齐本包的 `AGENTS.md`、`HANDOFF.md`、`WORK_REPORT.md`、`tasks.json` 和 `docs/` 工作流。
+- 本包不整体镜像外部仓库，只吸收可复用、项目无关的工作流。
+
+### 0.6.0 - 2026-04-23
+
+包哈希校验版本。
+
+包含：
+
+- 新增 `PACKAGE_HASHES.json`，作为 SOP 包文件的 SHA256 哈希清单。
+- 新增 Windows 哈希刷新脚本：`scripts/update-package-hashes.ps1`。
+- 新增 Linux/macOS 哈希刷新脚本：`scripts/update-package-hashes.sh`。
+- 增强 `scripts/test-package-integrity.ps1`，可校验 `PACKAGE_HASHES.json` 与当前文件是否一致。
+- 增强 `scripts/test-package-integrity.sh`，在存在 `python3` 时可校验哈希。
+- 更新 README、使用手册、文件索引、manifest 和 changelog，补充哈希更新流程。
+
+说明：
+
+- 每次有意修改 SOP 包后，应运行哈希刷新脚本。
+- 备份或把 SOP 包视为稳定版本前，应运行包完整性检查。
+- 本次用户口头写的是 `0.0.6`；为保持既有语义化版本顺序，实际记录为 `0.6.0`。
+
+### 0.5.0 - 2026-04-23
+
+跨平台清单与完整性检查版本。
+
+包含：
+
+- 新增 `PACKAGE_MANIFEST.json`，作为机器可读包清单。
+- 新增 Windows 包完整性检查脚本：`scripts/test-package-integrity.ps1`。
+- 新增 Linux/macOS Bash 初始化脚本：`scripts/init-agent-project.sh`。
+- 新增 Linux/macOS Bash 接管健康检查脚本：`scripts/test-takeover-readiness.sh`。
+- 新增 Linux/macOS Bash 包完整性检查脚本：`scripts/test-package-integrity.sh`。
+- 更新 README、使用手册和文件索引，补充 Windows 与 Linux/macOS 两套命令。
+
+说明：
+
+- Windows 使用 PowerShell 脚本。
+- Linux/macOS 可以直接使用 Bash 脚本，不要求安装 PowerShell。
+- Bash 脚本建议用 `bash ./AI-Coding-Takeover-SOP/scripts/<script>.sh` 方式执行；跨文件系统复制后，如需直接执行，可能需要自行设置可执行权限。
+- 备份或把 SOP 包视为稳定版本前，建议先运行包完整性检查。
+
+### 0.4.0 - 2026-04-23
+
+初始化预演版本。
+
+包含：
+
+- 给 `scripts/init-agent-project.ps1` 新增 `-DryRun`。
+- 预演会展示目标目录创建、接管文件创建、docs 目录创建、docs 文件创建、完整 SOP 包复制、Git 初始化 / 配置 / 状态检查等计划动作。
+- 目标路径不存在时也可以预演。
+- 预演不会创建目录、复制文件、初始化 Git 或修改 Git 配置。
+- 更新 README、使用手册和文件索引，补充预演命令。
+
+说明：
+
+- 接手旧项目、中途项目、状态不明项目之前，建议先用 `-DryRun` 预览。
+- 与 `0.3.0` 的接管健康检查流程保持兼容。
+
+### 0.3.0 - 2026-04-23
+
+项目接管健康检查版本。
+
+包含：
+
+- 新增 `scripts/test-takeover-readiness.ps1`。
+- 检查必需接管文件、推荐文档、AI Workbook 安全门禁、任务 JSON 结构、Git 状态、SOP 包是否存在、安全规范是否可用、handoff/report 字段和常见敏感文件跟踪风险。
+- 支持 `-RequirePackage`、`-FailOnWarning` 和 `-Json`。
+- 初始化脚本执行完成后会提示运行接管健康检查。
+- 更新 README、使用手册和文件索引，补充健康检查命令。
+
+说明：
+
+- 该脚本只读检查目标项目，不修改项目文件。
+- 这一版让新项目接入、旧项目接管、模型/工具恢复前的状态确认更自动化。
+
+### 0.2.1 - 2026-04-23
+
+安全入口统一补丁版本。
+
+包含：
+
+- 明确 `PERMISSIONS_AND_SAFETY.md` 是安全与权限边界的唯一权威入口。
+- 在工程规则、长时间运行 agent、Git、审查清单等规范顶部增加安全规范引用。
+- 在项目 agent 模板中加入首次接管启动指令。
+- 在 AI Workbook 模板中加入接管前强制检查。
+- 增强审查清单，检查未说明的 TODO、stub、mock-only 逻辑和未完成路径。
+- 补充最小权限、基础设施变更、受保护分支和外部泄露边界。
+
+说明：
+
+- 本次没有新增单独的 `SECURITY_BOUNDS.md`，避免形成重复权威入口。
+- 与 `0.2.0` 的包结构保持兼容。
+
+### 0.2.0 - 2026-04-23
+
+安全与验收增强版本。
+
+包含：
+
+- 新增集中式权限与安全规范。
+- 明确文件和命令的权限边界。
+- 明确安全检查清单和任务验收门禁。
+- 明确人工介入触发条件。
+- 明确环境隔离规则。
+- 增强任务模板字段，加入权限等级、运行环境、人工介入、验证证据、提交要求。
+- 增强工作汇报表，加入安全 / 权限审计区。
+
+说明：
+
+- 这一版更适合旧项目接管、模型切换、长时间自动编码循环。
+- 与 `0.1.0` 的目录结构保持兼容。
+
+### 0.1.0 - 2026-04-23
+
+第一个稳定的本地可复用 AI 编码接管 SOP 包。
+
+包含：
+
+- 包介绍和使用文档。
+- 中文 README、完整介绍、使用手册、场景化操作手册、文件索引。
+- SOP 包自身维护规则。
+- SOP 自我进化规则。
+- 常用提示词。
+- 工程规则、连续性恢复、项目文档体系、Git、长时间运行 agent、审查清单等规范。
+- 项目初始化模板。
+- PowerShell 项目初始化脚本。
+- skills 目录和 skill 模板。
+
+说明：
+
+- 这是第一版稳定包形态。
+- 后续应通过真实项目使用持续优化。
+- 所有文档都是活文档，允许持续进化。
+
+## 下一版本候选
+
+潜在 `0.8.0` 改进：
+
+- 增加第一个技术栈专用 skill。
+- 需要时补英文版 Playbook。
+- 在 CI 或便携验证环境中增加 Linux/macOS Bash 语法验证。

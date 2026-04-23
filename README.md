@@ -1,0 +1,175 @@
+# AI-Coding-Takeover-SOP
+
+AI-Coding-Takeover-SOP is a reusable AI coding project takeover package.
+
+Copy this directory into a new or existing project when you want an AI coding agent to take over work in a controlled, recoverable, auditable way.
+
+中文介绍见 `INTRO.zh-CN.md`.
+中文 README 见 `README.zh-CN.md`.
+中文一页速查见 `QUICK_REFERENCE.zh-CN.md`.
+中文文件说明索引见 `FILES.zh-CN.md`.
+中文进化历史见 `EVOLUTION_HISTORY.zh-CN.md`.
+Package version record: `VERSION.md`.
+Chinese version record: `VERSION.zh-CN.md`.
+
+In one sentence: this package helps an AI coding agent take over a project through file-based context recovery, small verified tasks, Git-backed traceability, human-facing reports, and continuously evolving skills.
+
+## What This Package Does
+
+It gives a project:
+
+- A project-level `AGENTS.md` entrypoint.
+- A standard `docs/00-10` documentation system.
+- File-based handoff for model/tool switching.
+- Long-running agent task state.
+- Git initialization and commit rules.
+- Human-facing work reports.
+- Permission boundaries, safety checks, acceptance gates, and human intervention triggers.
+- A local `skills/` folder for accumulating project-specific AI workflows.
+- Starter skills for browser verification, debugging, security, Git discipline, documentation decisions, and frontend UI quality.
+- A self-improvement process so the package can evolve after real project use.
+
+## Quick Start
+
+From the parent workspace:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project
+```
+
+Preview initialization without writing files:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit -DryRun
+```
+
+Check takeover readiness:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\test-takeover-readiness.ps1 -TargetPath E:\2026\Code\your-project
+```
+
+Linux/macOS Bash:
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project --copy-package --init-git --dry-run
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project --copy-package --init-git
+bash ./AI-Coding-Takeover-SOP/scripts/test-takeover-readiness.sh --target-path ./your-project
+bash ./AI-Coding-Takeover-SOP/scripts/test-package-integrity.sh --package-path ./AI-Coding-Takeover-SOP
+```
+
+After updating this SOP package, refresh hashes:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\update-package-hashes.ps1 -PackagePath .\AI-Coding-Takeover-SOP
+```
+
+Linux/macOS:
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/update-package-hashes.sh --package-path ./AI-Coding-Takeover-SOP
+```
+
+中文使用手册见 `USAGE.zh-CN.md`.
+中文一页速查见 `QUICK_REFERENCE.zh-CN.md`.
+中文场景化操作手册见 `PLAYBOOK.zh-CN.md`.
+
+第一次使用建议先看 `QUICK_REFERENCE.zh-CN.md`，再看 `USAGE.zh-CN.md` 的“最短路径速查”。
+
+If the whole `AI-Coding-Takeover-SOP/` directory has already been copied into a project root, see `USAGE.zh-CN.md` section “已经把 SOP 包复制进项目根目录后，第一次怎么执行”.
+
+Then start a new AI session in the target project and say:
+
+```text
+Read AGENTS.md and docs/00_AI_WORKBOOK.md. Do not edit code yet.
+Produce a takeover summary: current stage, git state, risks, blockers, and the safest next task.
+```
+
+## Package Structure
+
+```text
+AI-Coding-Takeover-SOP/
+  README.md
+  QUICK_REFERENCE.zh-CN.md
+  SOP_AGENTS.md
+  CHANGELOG.md
+  EVOLUTION_HISTORY.zh-CN.md
+  EVOLUTION.md
+  PROMPTS.md
+  PACKAGE_MANIFEST.json
+  PACKAGE_HASHES.json
+  VERSION.md
+  VERSION.zh-CN.md
+  specification/        -> reusable rules and SOPs
+  templates/            -> files copied into target projects
+  scripts/              -> Windows/Linux initialization, dry-run, readiness, integrity, and hash-update scripts
+  skills/               -> accumulated reusable skills and starter skills
+```
+
+## AGENTS File Layers
+
+There are three different AGENTS-style files. They should not be confused:
+
+- Workspace `AGENTS.md`: lives outside this package and points the current workspace to this SOP package.
+- `SOP_AGENTS.md`: lives inside this package and governs how agents maintain and evolve the SOP package itself.
+- `templates/AGENTS.md`: copied into target projects as the project-level AI entrypoint.
+
+## Target Project Structure
+
+After initialization, the target project should contain:
+
+```text
+project-root/
+  AGENTS.md
+  HANDOFF.md
+  WORK_REPORT.md
+  tasks.json
+  progress.md
+  docs/
+    00_AI_WORKBOOK.md
+    01_PRODUCT_SPEC.md
+    02_REQUIREMENTS.md
+    03_TECH_DESIGN.md
+    04_API_SPEC.md
+    05_DATA_MODEL.md
+    06_PROGRESS.md
+    07_CHANGELOG.md
+    08_TECH_NOTES.md
+    09_DEPLOY_GUIDE.md
+    10_GIT_WORKFLOW.md
+```
+
+## Core Rule
+
+Do not rely on conversation memory.
+
+Every important state must be written to:
+
+- `HANDOFF.md`
+- `WORK_REPORT.md`
+- `docs/06_PROGRESS.md`
+- `docs/07_CHANGELOG.md`
+- `docs/08_TECH_NOTES.md`
+- `tasks.json` / `progress.md` for long-running agents
+- Git commits
+
+## Documentation Evolves
+
+All documents in this package are living documents.
+
+When real project use reveals a better workflow, safer boundary, clearer template, or reusable skill, update the package. Do not treat any SOP, prompt, checklist, or template as frozen.
+
+Follow `EVOLUTION.md` for changes.
+
+## When To Update This Package
+
+Update AI-Coding-Takeover-SOP when:
+
+- A project reveals a repeated failure mode.
+- A prompt or workflow works reliably across projects.
+- A new model/tool needs special handling.
+- A new safety boundary is discovered.
+- A project-specific solution becomes generally reusable.
+
+Follow `EVOLUTION.md` before changing this package.
+

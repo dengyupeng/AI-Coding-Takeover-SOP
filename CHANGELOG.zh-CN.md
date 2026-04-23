@@ -1,0 +1,70 @@
+# 变更记录
+
+## 2026-04-23
+
+- 将 `PROMPTS.zh-CN.md` 扩展为中文统一提示词库，并与一页速查、使用手册、Playbook 中的提示词对齐。
+- 新增可复用提示词：日常任务启动、任务完成收尾、失败处理、Git 状态异常、依赖安装失败、测试 / 构建失败、浏览器验证、人工介入、SOP 自我进化。
+- 轻量同步 `PROMPTS.md` 的英文提示词结构。
+- 为 `0.7.2` 更新一页速查、使用手册、文件说明索引、manifest、版本记录、进化历史、Bash 完整性检查和包哈希。
+- 将包版本升级到 `0.7.2`。
+- 新增 `QUICK_REFERENCE.zh-CN.md`，作为中文一页速查，集中放高频命令、五类常用提示词、任务收尾和失败默认处理。
+- 在 `USAGE.zh-CN.md` 中新增更醒目的五类提示词索引：新项目、旧项目、日常任务、模型失忆 / session 恢复、长时间运行。
+- 在 `PLAYBOOK.zh-CN.md` 中新增失败场景处理，覆盖初始化失败、Git 异常、依赖安装失败、测试 / 构建失败、浏览器验证失败和人工介入。
+- 为 `0.7.1` 更新 README、文件说明索引、manifest、版本记录、Bash 完整性检查和包哈希。
+- 将包版本升级到 `0.7.1`。
+- 优化 `USAGE.zh-CN.md` 的阅读边界说明，明确日常项目开发应优先读取项目入口文件，只有初始化、恢复、维护 SOP 或调用专项 skill 时才按需读取 SOP 包相关文档。
+- 新增 `EVOLUTION_HISTORY.zh-CN.md`，记录包进化原因和关键取舍。
+- 新增首批 starter skills：浏览器运行时验证、调试/错误恢复、安全加固、Git 版本纪律、文档/决策记录、前端 UI 质量。
+- 为 `0.7.0` 更新 skills 索引、README、文件说明索引、manifest、版本记录和包哈希。
+- 将包版本升级到 `0.7.0`。
+- 新增 `PACKAGE_HASHES.json`，作为 SOP 包文件的 SHA256 哈希清单。
+- 新增哈希刷新脚本：`scripts/update-package-hashes.ps1` 和 `scripts/update-package-hashes.sh`。
+- 增强包完整性检查，支持校验包文件哈希。
+- 更新 README、使用手册、文件说明索引、manifest 和版本记录，补充哈希工作流。
+- 将包版本升级到 `0.6.0`。
+- 新增 `PACKAGE_MANIFEST.json`，作为机器可读包清单。
+- 新增 Windows 包完整性检查脚本：`scripts/test-package-integrity.ps1`。
+- 新增 Linux/macOS Bash 脚本：`scripts/init-agent-project.sh`、`scripts/test-takeover-readiness.sh`、`scripts/test-package-integrity.sh`。
+- 更新 README、使用手册和文件说明索引，补充 Windows 与 Linux/macOS 两套命令。
+- 将包版本升级到 `0.5.0`。
+- 给 `scripts/init-agent-project.ps1` 新增 `-DryRun`。
+- 初始化预演会展示目标目录创建、接管文件创建、docs 创建、完整 SOP 包复制、Git 初始化 / 配置 / 状态检查等计划动作。
+- 初始化预演不会写入文件、创建目录、初始化 Git 或修改 Git 配置。
+- 更新 README、使用手册和文件说明索引，补充预演命令。
+- 将包版本升级到 `0.4.0`。
+- 新增 `scripts/test-takeover-readiness.ps1`，用于只读检查目标项目是否具备 AI 接管条件。
+- 接管健康检查覆盖必需文件、推荐文档、AI Workbook 安全门禁、任务 JSON 结构、Git 状态、SOP 包是否存在、安全规范是否可用、handoff/report 字段和常见敏感文件跟踪风险。
+- 健康检查脚本支持 `-RequirePackage`、`-FailOnWarning` 和 `-Json`。
+- 初始化脚本执行完成后，会提示可运行接管健康检查。
+- 更新 README、使用手册和文件说明索引，补充健康检查命令。
+- 将包版本升级到 `0.3.0`。
+- 明确 `PERMISSIONS_AND_SAFETY.md` 是安全与权限边界的唯一权威入口，不新增重复的 `SECURITY_BOUNDS.md`。
+- 在工程规则、长时间运行 agent、Git、审查清单等规范顶部增加安全规范引用。
+- 在项目 agent 模板中加入首次接管启动指令。
+- 在 AI Workbook 模板中加入接管前强制检查。
+- 增强审查清单，检查未说明的 TODO、stub、mock-only 逻辑和未完成路径。
+- 补充最小权限、基础设施变更、受保护分支和外部泄露边界。
+- 将包版本升级到 `0.2.1`。
+- 新增 `PERMISSIONS_AND_SAFETY.md`，集中定义权限边界、安全检查、验收门禁、人工介入和环境隔离规则。
+- 增强项目模板 `AGENTS.md`、`docs/00_AI_WORKBOOK.md`、`tasks.json` 的安全和验收规则。
+- 增强任务模板字段，加入权限等级、运行环境、人工介入、验证证据、提交要求。
+- 增强工作汇报表模板，加入安全 / 权限审计区。
+- 将包版本升级到 `0.2.0`。
+- 新增包版本记录：`VERSION.md`、`VERSION.zh-CN.md`。
+- 新增中文版本文件：`EVOLUTION.zh-CN.md`、`PROMPTS.zh-CN.md`、`SOP_AGENTS.zh-CN.md`、`CHANGELOG.zh-CN.md`。
+- 更新文件说明索引和入口文档。
+
+## 2026-04-22
+
+- 创建 `AI-Coding-Takeover-SOP` 包。
+- 添加可复用 specification 规范集。
+- 添加项目初始化模板。
+- 添加 PowerShell 初始化脚本。
+- 添加 skills 目录和 skill 模板。
+- 添加 SOP 自我进化规则。
+- 明确 SOP 包手动复制进项目根目录后的第一次执行流程。
+- 添加中文场景化操作手册，覆盖项目接管、任务执行、迭代、恢复、上线检查和 SOP 进化。
+- 添加中文使用手册的最短路径和提示词速查。
+- 添加中文包介绍。
+- 添加中文 README。
+- 添加中文文件说明索引。

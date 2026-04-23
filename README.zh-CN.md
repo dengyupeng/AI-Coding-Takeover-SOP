@@ -1,0 +1,191 @@
+# AI-Coding-Takeover-SOP
+
+`AI-Coding-Takeover-SOP` 是一套可复用的 **AI 编码项目接管 SOP 包**。
+
+当你希望 AI 接手一个新项目、旧项目、半路项目，或者需要在 Codex、Gemini、Claude Code 等不同模型/工具之间切换时，可以把这套 SOP 放进项目，让 AI 按统一流程恢复上下文、拆任务、写代码、验证、记录、提交和交接。
+
+## 一句话说明
+
+这套包让 AI 从“会写代码”升级为“能接管项目、恢复上下文、执行小任务、验证结果、记录状态、提交 Git、支持换模型继续干活”的工程化协作系统。
+
+## 它解决的问题
+
+- 新 AI session 没有上下文。
+- 换模型后不知道项目做到哪里。
+- 中途接手旧项目时容易乱改代码。
+- AI 写完代码不更新文档、不做工作汇报。
+- 长时间运行后任务状态丢失。
+- 多个 AI 工具接力时互相覆盖。
+- 没有统一的 Git、handoff、progress、report 规范。
+- 缺少明确的权限边界、安全检查、验收门禁和人工介入条件。
+
+## 推荐先读
+
+- `QUICK_REFERENCE.zh-CN.md`：一页速查，高频命令和提示词。
+- `FILES.zh-CN.md`：文件说明索引。
+- `INTRO.zh-CN.md`：完整中文介绍。
+- `USAGE.zh-CN.md`：中文使用手册。
+- `PLAYBOOK.zh-CN.md`：按场景执行的操作手册。
+- `EVOLUTION_HISTORY.zh-CN.md`：SOP 包进化历史和关键取舍。
+- `VERSION.md`：版本记录。
+- `VERSION.zh-CN.md`：中文版本记录。
+
+## 快速开始
+
+从父级工作区初始化一个项目：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project
+```
+
+初始化前预览会创建和跳过哪些文件：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit -DryRun
+```
+
+把完整 SOP 包也复制进项目：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage
+```
+
+同时初始化 Git：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit
+```
+
+检查项目是否已具备 AI 接管条件：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\test-takeover-readiness.ps1 -TargetPath E:\2026\Code\your-project
+```
+
+Linux/macOS 使用 Bash：
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project --copy-package --init-git --dry-run
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project --copy-package --init-git
+bash ./AI-Coding-Takeover-SOP/scripts/test-takeover-readiness.sh --target-path ./your-project
+bash ./AI-Coding-Takeover-SOP/scripts/test-package-integrity.sh --package-path ./AI-Coding-Takeover-SOP
+```
+
+更新 SOP 包后重算哈希：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\update-package-hashes.ps1 -PackagePath .\AI-Coding-Takeover-SOP
+```
+
+Linux/macOS：
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/update-package-hashes.sh --package-path ./AI-Coding-Takeover-SOP
+```
+
+## 初始化后第一次提示词
+
+在目标项目根目录开启 AI 会话：
+
+```text
+请读取 AGENTS.md 和 docs/00_AI_WORKBOOK.md。先不要修改代码。
+请检查 HANDOFF.md、WORK_REPORT.md、docs/06_PROGRESS.md、docs/08_TECH_NOTES.md、
+git status 和最近 5 条 commit。
+然后输出项目接管摘要：项目类型、技术栈、当前阶段、未提交改动、风险、阻塞和最安全的下一步任务。
+```
+
+## 包结构
+
+```text
+AI-Coding-Takeover-SOP/
+  README.md                 -> 英文快速入口
+  README.zh-CN.md           -> 中文快速入口
+  QUICK_REFERENCE.zh-CN.md  -> 中文一页速查
+  FILES.zh-CN.md            -> 文件说明索引
+  INTRO.zh-CN.md            -> 中文介绍
+  EVOLUTION_HISTORY.zh-CN.md -> 包进化历史
+  USAGE.zh-CN.md            -> 中文使用手册
+  PLAYBOOK.zh-CN.md         -> 中文场景化操作手册
+  SOP_AGENTS.md             -> 维护 SOP 包自身的规则
+  SOP_AGENTS.zh-CN.md       -> SOP 包维护规则中文版
+  EVOLUTION.md              -> SOP 自我进化规则
+  EVOLUTION.zh-CN.md        -> SOP 自我进化规则中文版
+  PROMPTS.md                -> 常用提示词
+  PROMPTS.zh-CN.md          -> 中文常用提示词
+  PACKAGE_MANIFEST.json     -> 机器可读包清单
+  PACKAGE_HASHES.json       -> 包文件 SHA256 哈希清单
+  VERSION.md                -> 版本记录
+  VERSION.zh-CN.md          -> 中文版本记录
+  CHANGELOG.md              -> 变更记录
+  CHANGELOG.zh-CN.md        -> 中文变更记录
+  specification/            -> 通用规范
+  templates/                -> 初始化项目用模板
+  scripts/                  -> Windows/Linux 初始化、预演、健康检查、完整性检查和哈希更新脚本
+  skills/                   -> 可积累的通用技能，当前已含首批高频 skill
+```
+
+## 初始化后目标项目结构
+
+```text
+project-root/
+  AGENTS.md
+  HANDOFF.md
+  WORK_REPORT.md
+  tasks.json
+  progress.md
+  docs/
+    00_AI_WORKBOOK.md
+    01_PRODUCT_SPEC.md
+    02_REQUIREMENTS.md
+    03_TECH_DESIGN.md
+    04_API_SPEC.md
+    05_DATA_MODEL.md
+    06_PROGRESS.md
+    07_CHANGELOG.md
+    08_TECH_NOTES.md
+    09_DEPLOY_GUIDE.md
+    10_GIT_WORKFLOW.md
+```
+
+## 三类 AGENTS 文件
+
+不要混淆：
+
+- 工作区 `AGENTS.md`：告诉当前工作区 AI，SOP 包在哪里。
+- `SOP_AGENTS.md`：维护 `AI-Coding-Takeover-SOP` 包本身时使用。
+- `templates/AGENTS.md`：复制到目标项目根目录，成为项目级 AI 入口。
+
+## 核心规则
+
+不要依赖对话记忆。
+
+关键状态必须写入：
+
+- `HANDOFF.md`
+- `WORK_REPORT.md`
+- `docs/06_PROGRESS.md`
+- `docs/07_CHANGELOG.md`
+- `docs/08_TECH_NOTES.md`
+- `tasks.json` / `progress.md`
+- Git commit
+
+## 文档会持续进化
+
+这套 SOP 不是一次性文档。
+
+当真实项目暴露出更好的流程、更安全的边界、更清晰的模板或可复用技能时，应更新本包。
+
+进化流程：
+
+```text
+项目经验 -> 抽象通用规则 -> 更新 SOP/模板/提示词 -> 必要时新增 skill -> 更新 CHANGELOG
+```
+
+## 更多文档
+
+- `QUICK_REFERENCE.zh-CN.md`：一页速查，高频命令和提示词。
+- `INTRO.zh-CN.md`：中文完整介绍。
+- `USAGE.zh-CN.md`：中文使用手册。
+- `PLAYBOOK.zh-CN.md`：场景化操作手册。
+- `EVOLUTION.md`：如何让 SOP 自我进化。
+- `skills/README.md`：如何沉淀自己的 skills。

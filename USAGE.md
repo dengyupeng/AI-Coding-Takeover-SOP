@@ -1,0 +1,368 @@
+# Usage Manual
+
+This manual explains how to use AI-Coding-Takeover-SOP on a new or existing coding project.
+
+## Core Idea
+
+AI-Coding-Takeover-SOP is copied into or used against a project so an AI coding agent can take over safely.
+
+The system assumes:
+
+- The AI may lose conversation context.
+- The model/tool may change.
+- The project may be inherited halfway through.
+- Work must be recoverable through files and Git, not memory.
+- All documents evolve as the workflow improves.
+
+## AGENTS File Layers
+
+There are three AGENTS-style files, and they have different responsibilities.
+
+### 1. Workspace `AGENTS.md`
+
+Example:
+
+```text
+E:\2026\Code\AGENTS.md
+```
+
+Purpose: tells agents in the current workspace where the SOP package lives.
+
+This file is workspace-local. It is not the reusable project template.
+
+### 2. SOP Package `SOP_AGENTS.md`
+
+Path:
+
+```text
+AI-Coding-Takeover-SOP/SOP_AGENTS.md
+```
+
+Purpose: governs how agents maintain and evolve the SOP package itself.
+
+Use it when editing this package.
+
+### 3. Project Template `templates/AGENTS.md`
+
+Path:
+
+```text
+AI-Coding-Takeover-SOP/templates/AGENTS.md
+```
+
+Purpose: copied into the target project root as:
+
+```text
+your-project/AGENTS.md
+```
+
+This is the project-level AI entrypoint used for actual project takeover.
+
+Short version:
+
+```text
+workspace AGENTS.md     -> current workspace entrypoint
+SOP_AGENTS.md           -> maintain this SOP package
+templates/AGENTS.md     -> copied into projects
+```
+
+## Recommended Modes
+
+### Mode A: Initialize A Project From Outside
+
+Use this when `AI-Coding-Takeover-SOP` lives in a parent workspace and you want to initialize a target project.
+
+Windows / PowerShell:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project
+```
+
+Preview first without writing files:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -DryRun
+```
+
+Linux/macOS / Bash:
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project --dry-run
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project
+```
+
+This creates:
+
+```text
+AGENTS.md
+HANDOFF.md
+WORK_REPORT.md
+tasks.json
+progress.md
+docs/00_AI_WORKBOOK.md
+docs/01_PRODUCT_SPEC.md
+...
+docs/10_GIT_WORKFLOW.md
+```
+
+### Mode B: Copy The Whole Package Into A Project
+
+Use this when the target project should carry its own full SOP package.
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage
+```
+
+The target project will contain:
+
+```text
+AI-Coding-Takeover-SOP/
+AGENTS.md
+HANDOFF.md
+WORK_REPORT.md
+tasks.json
+progress.md
+docs/
+```
+
+### Mode C: Initialize Git Too
+
+Use this for new projects or old projects that need Git setup.
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit
+```
+
+The script checks/sets project-level Git user config if missing.
+
+Add `-DryRun` to preview directory creation, file copy, package copy, and Git initialization actions without changing the target project:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit -DryRun
+```
+
+### Mode D: Check Takeover Readiness
+
+Use this before first takeover, existing-project intake, or model/tool recovery.
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\test-takeover-readiness.ps1 -TargetPath E:\2026\Code\your-project
+```
+
+Require the full SOP package to be copied into the target project:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\test-takeover-readiness.ps1 -TargetPath E:\2026\Code\your-project -RequirePackage
+```
+
+Emit JSON for automation:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\test-takeover-readiness.ps1 -TargetPath E:\2026\Code\your-project -Json
+```
+
+The check covers required takeover files, workbook safety gates, task JSON shape, Git state, safety specification availability, handoff/report fields, and common tracked sensitive-file patterns.
+
+Exit codes:
+
+- `0`: ready, or ready with warnings.
+- `1`: errors found. With `-FailOnWarning`, warnings also return `1`.
+
+Linux/macOS equivalent:
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/test-takeover-readiness.sh --target-path ./your-project
+bash ./AI-Coding-Takeover-SOP/scripts/test-takeover-readiness.sh --target-path ./your-project --json
+```
+
+### Mode E: Check Package Integrity
+
+Use this before backing up, copying, or treating the SOP package as a stable version.
+
+Windows / PowerShell:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\test-package-integrity.ps1 -PackagePath .\AI-Coding-Takeover-SOP
+```
+
+Linux/macOS / Bash:
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/test-package-integrity.sh --package-path ./AI-Coding-Takeover-SOP
+```
+
+The integrity check covers `PACKAGE_MANIFEST.json`, required files/directories, version sync, JSON templates, script syntax, and duplicate safety-entrypoint risks.
+
+### Mode F: Update Package Hashes
+
+After changing SOP docs, templates, scripts, or the manifest, refresh `PACKAGE_HASHES.json`.
+
+Windows / PowerShell:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\update-package-hashes.ps1 -PackagePath .\AI-Coding-Takeover-SOP
+```
+
+Linux/macOS / Bash:
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/update-package-hashes.sh --package-path ./AI-Coding-Takeover-SOP
+```
+
+Recommended release flow:
+
+```text
+edit SOP -> update VERSION/CHANGELOG/FILES -> run update-package-hashes -> run test-package-integrity
+```
+
+## First AI Prompt After Initialization
+
+Use this after files are created:
+
+```text
+Read AGENTS.md and docs/00_AI_WORKBOOK.md. Do not edit code yet.
+Check HANDOFF.md, WORK_REPORT.md, docs/06_PROGRESS.md, docs/08_TECH_NOTES.md,
+git status, and recent commits.
+Produce a takeover summary: current stage, tech stack, uncommitted changes,
+risks, blockers, and the safest next task.
+```
+
+## First Run After Copying The SOP Package Into A Project
+
+If the project already contains:
+
+```text
+your-project/
+  AI-Coding-Takeover-SOP/
+```
+
+do not ask the AI to edit code immediately. First ask it to initialize takeover state.
+
+Step 1:
+
+```text
+This project root already contains AI-Coding-Takeover-SOP.
+Read AI-Coding-Takeover-SOP/USAGE.md and AI-Coding-Takeover-SOP/README.md.
+Do not edit application code.
+Check whether AGENTS.md, HANDOFF.md, WORK_REPORT.md, tasks.json, progress.md,
+and docs/00-10 exist in this project.
+Report missing takeover files and propose an initialization plan.
+```
+
+Step 2:
+
+```text
+Using AI-Coding-Takeover-SOP/templates/, create missing takeover files:
+AGENTS.md, HANDOFF.md, WORK_REPORT.md, tasks.json, progress.md, and docs/00-10.
+Do not overwrite existing files. If a file exists, explain the difference and ask before merging.
+Then check git status and report what was created.
+```
+
+Or run:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath .
+```
+
+Step 3:
+
+```text
+Read AGENTS.md and docs/00_AI_WORKBOOK.md. Do not edit code yet.
+Check HANDOFF.md, WORK_REPORT.md, docs/06_PROGRESS.md, docs/08_TECH_NOTES.md,
+git status, and the latest 5 commits.
+Produce a takeover summary: project type, tech stack, current phase,
+uncommitted changes, risks, blockers, and the safest next task.
+```
+
+Only after this summary is clear should the AI start implementation.
+
+## Daily AI Session Startup
+
+For normal sessions:
+
+```text
+Read AGENTS.md and docs/00_AI_WORKBOOK.md.
+Restore context from HANDOFF.md and docs/06_PROGRESS.md.
+Report current phase, recent work, blockers, and the safest next task.
+```
+
+## Completing A Task
+
+Every completed task should update:
+
+- `HANDOFF.md`
+- `WORK_REPORT.md`
+- `progress.md`, if using long-running mode
+- `tasks.json`, if using long-running mode
+- `docs/06_PROGRESS.md`, when project progress changes
+- `docs/07_CHANGELOG.md`, when behavior/docs/config changed
+- `docs/08_TECH_NOTES.md`, when a decision/risk/fix matters later
+- Git commit history
+
+## Long-Running Mode
+
+For autonomous multi-session coding:
+
+1. Break work into small tasks in `tasks.json`.
+2. Each AI session picks one pending unblocked task.
+3. The AI implements, verifies, updates state files, commits, and exits.
+4. The next session starts fresh and reads state from files.
+
+Useful prompt:
+
+```text
+Read AGENTS.md, HANDOFF.md, tasks.json, progress.md, and docs/06_PROGRESS.md.
+Pick the next pending unblocked task.
+Implement only that task, verify it, update records, commit, and report the commit hash.
+```
+
+## Evolving The SOP
+
+All documents evolve.
+
+When a project teaches a reusable lesson:
+
+1. Record project-specific details in the project, not in the SOP package.
+2. Extract the reusable principle.
+3. Update the smallest relevant SOP file.
+4. If it is a repeatable workflow, add a skill under `skills/`.
+5. Update `CHANGELOG.md`.
+
+Do not add secrets, client data, private URLs, or one-off project details to the SOP package.
+
+If real use shows that a manual, prompt, template, or script is unclear, update the SOP immediately:
+
+```text
+Extract the reusable lesson from this takeover.
+Do not include project-specific business details.
+Update the smallest relevant AI-Coding-Takeover-SOP file, template, script, or skill,
+and add a CHANGELOG.md entry.
+```
+
+## Skill Accumulation
+
+Use `skills/` to store reusable workflows.
+
+Create a new skill when a workflow repeats across projects, for example:
+
+- Taking over a Laravel project.
+- Recovering a broken browser E2E setup.
+- Setting up Supabase safely.
+- Debugging auth/session issues.
+- Auditing AI tool schemas.
+
+Start from:
+
+```text
+skills/_template/SKILL.md
+```
+
+## Safety Rules
+
+- Do not trust conversation memory.
+- Do not overwrite uncommitted changes.
+- Do not commit `.env`, keys, tokens, or production secrets.
+- Do not run destructive Git commands unless explicitly requested.
+- Do not change confirmed technical decisions without user approval.
+- Do not let a generic SOP override the project `AGENTS.md` or `docs/00_AI_WORKBOOK.md`.
+

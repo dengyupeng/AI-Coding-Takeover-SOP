@@ -1,0 +1,38 @@
+# Skills
+
+This directory stores reusable, project-neutral AI takeover skills.
+
+A skill is a workflow that has proven useful across projects. Do not add project-specific facts here.
+
+## When To Add A Skill
+
+Add a skill when you have a repeatable process for:
+
+- Taking over a specific tech stack.
+- Debugging a recurring class of failure.
+- Setting up a third-party service safely.
+- Running browser or API verification.
+- Migrating project documentation.
+- Auditing model/tool outputs.
+
+## Structure
+
+```text
+skills/
+  skill-name/
+    SKILL.md
+    scripts/
+    references/
+```
+
+Use `_template/SKILL.md`.
+
+## Current Skills
+
+- `_template`: template for creating new skills.
+- `browser-runtime-verification`: verify browser-facing features with real runtime evidence.
+- `debugging-error-recovery`: systematically reproduce, isolate, fix, and guard against failures.
+- `security-hardening`: review and harden auth, permissions, input, dependencies, external services, and secrets handling.
+- `git-versioning-discipline`: keep AI work small, reviewable, reversible, and traceable through Git.
+- `documentation-and-decision-records`: record decisions, tradeoffs, docs updates, and handoff context.
+- `frontend-ui-quality`: build and review production-quality browser UI.

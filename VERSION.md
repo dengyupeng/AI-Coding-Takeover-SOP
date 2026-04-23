@@ -1,0 +1,224 @@
+# Version
+
+This file tracks package versions for `AI-Coding-Takeover-SOP`.
+
+Use `CHANGELOG.md` for detailed change history. Use this file for release/version-level records.
+
+## Current Version
+
+```text
+0.7.2
+```
+
+Status: unified prompt library alignment patch
+
+Release date: 2026-04-23
+
+## Versioning Rules
+
+Use semantic versioning:
+
+```text
+MAJOR.MINOR.PATCH
+```
+
+- `MAJOR`: Breaking changes to package structure, initialization flow, required files, or project integration behavior.
+- `MINOR`: New reusable capability, new template set, new script, new skill category, or major documentation workflow improvement.
+- `PATCH`: Fixes, wording improvements, prompt improvements, small template adjustments, typo fixes.
+
+## Release Records
+
+### 0.7.2 - 2026-04-23
+
+Unified prompt library alignment patch.
+
+Includes:
+
+- Expanded `PROMPTS.zh-CN.md` into the Chinese unified prompt library.
+- Aligned `PROMPTS.zh-CN.md` with the five high-frequency entries from `QUICK_REFERENCE.zh-CN.md` and `USAGE.zh-CN.md`.
+- Added reusable Chinese prompts for daily task start, task closeout, failure handling, Git abnormal state, dependency install failure, test/build failure, browser verification, human intervention, and SOP evolution.
+- Lightly synchronized `PROMPTS.md` with the same reusable prompt structure.
+- Updated quick reference, usage manual, file index, manifest, changelog, evolution history, Bash integrity checker, and package hashes.
+
+Notes:
+
+- `QUICK_REFERENCE.zh-CN.md` remains the shortest copy-paste entry.
+- `PROMPTS.zh-CN.md` is now the full Chinese reusable prompt library.
+- This is a patch release because it improves prompt consistency without changing templates, scripts, or target project initialization behavior.
+
+### 0.7.1 - 2026-04-23
+
+Usage quick reference and failure handling patch.
+
+Includes:
+
+- Added `QUICK_REFERENCE.zh-CN.md` as a one-page Chinese quick reference for high-frequency commands and prompts.
+- Added a prominent five-scenario prompt index to `USAGE.zh-CN.md`: new project, existing project, daily task, session/model recovery, and long-running mode.
+- Added failure handling to `PLAYBOOK.zh-CN.md` for initialization failure, Git issues, dependency install failure, test/build failure, browser verification failure, and human intervention.
+- Updated README, file index, manifest, Bash integrity checker, changelog, and package hashes.
+
+Notes:
+
+- This is a patch release because it improves documentation usability without changing initialization behavior or target project templates.
+- Failure handling rules intentionally require pause and handoff updates instead of hiding failures or lowering acceptance standards.
+
+### 0.7.0 - 2026-04-23
+
+Starter skills and evolution history release.
+
+Includes:
+
+- Added `EVOLUTION_HISTORY.zh-CN.md` to record package evolution rationale, adopted ideas, rejected ideas, and future evolution rules.
+- Added starter skill: `skills/browser-runtime-verification`.
+- Added starter skill: `skills/debugging-error-recovery`.
+- Added starter skill: `skills/security-hardening`.
+- Added starter skill: `skills/git-versioning-discipline`.
+- Added starter skill: `skills/documentation-and-decision-records`.
+- Added starter skill: `skills/frontend-ui-quality`.
+- Updated skills index, README, file index, manifest, changelog, and package hashes.
+
+Notes:
+
+- The evolution history is intentionally narrative. It complements `CHANGELOG.md`, which remains the mechanical change log.
+- Starter skills were adapted from the useful patterns in `agent-skills-main` and aligned with this package's `AGENTS.md`, `HANDOFF.md`, `WORK_REPORT.md`, `tasks.json`, and `docs/` workflow.
+- The package does not mirror external repositories wholesale; only reusable, project-neutral workflows are absorbed.
+
+### 0.6.0 - 2026-04-23
+
+Package hash validation release.
+
+Includes:
+
+- Added `PACKAGE_HASHES.json` as the SHA256 hash manifest for package files.
+- Added Windows hash refresh script: `scripts/update-package-hashes.ps1`.
+- Added Linux/macOS hash refresh script: `scripts/update-package-hashes.sh`.
+- Extended `scripts/test-package-integrity.ps1` to validate `PACKAGE_HASHES.json` against current files.
+- Extended `scripts/test-package-integrity.sh` to validate hashes when `python3` is available.
+- Updated README, usage manuals, file index, manifest, and changelog with hash update workflow.
+
+Notes:
+
+- Run the hash update script after intentional SOP package edits.
+- Run package integrity checks before backing up or treating the SOP package as stable.
+- This release was requested as `0.0.6`; it is recorded as `0.6.0` to preserve the existing semantic version sequence.
+
+### 0.5.0 - 2026-04-23
+
+Cross-platform manifest and integrity release.
+
+Includes:
+
+- Added `PACKAGE_MANIFEST.json` as the machine-readable package manifest.
+- Added Windows package integrity checker: `scripts/test-package-integrity.ps1`.
+- Added Linux/macOS Bash initialization script: `scripts/init-agent-project.sh`.
+- Added Linux/macOS Bash takeover readiness checker: `scripts/test-takeover-readiness.sh`.
+- Added Linux/macOS Bash package integrity checker: `scripts/test-package-integrity.sh`.
+- Updated README, usage manuals, and file index with Windows and Linux/macOS commands.
+
+Notes:
+
+- Windows uses PowerShell scripts.
+- Linux/macOS can use Bash scripts directly without installing PowerShell.
+- Bash scripts should be run with `bash ./AI-Coding-Takeover-SOP/scripts/<script>.sh`; executable bits may need to be set after copying across filesystems.
+- Package integrity checks should be run before backing up or treating the SOP package as a stable version.
+
+### 0.4.0 - 2026-04-23
+
+Initialization dry-run release.
+
+Includes:
+
+- Added `-DryRun` to `scripts/init-agent-project.ps1`.
+- Dry-run previews target directory creation, takeover file creation, docs directory creation, docs file creation, full package copy, and Git initialization/config/status actions.
+- Dry-run works even when the target path does not exist.
+- Dry-run does not create directories, copy files, initialize Git, or change Git config.
+- Updated README, usage manuals, and file index with dry-run commands.
+
+Notes:
+
+- Use this before touching existing projects, inherited projects, or projects with unknown local changes.
+- This release remains compatible with the `0.3.0` readiness-check flow.
+
+### 0.3.0 - 2026-04-23
+
+Project takeover readiness release.
+
+Includes:
+
+- Added `scripts/test-takeover-readiness.ps1`.
+- Checks required takeover files, recommended docs, AI workbook safety gates, task JSON shape, Git state, SOP package presence, safety specification availability, handoff/report fields, and common tracked sensitive-file patterns.
+- Supports `-RequirePackage`, `-FailOnWarning`, and `-Json`.
+- Initialization script now suggests running the readiness check after setup.
+- Updated README, usage manuals, and file index with readiness-check commands.
+
+Notes:
+
+- The script is read-only against the target project.
+- This release makes new-project intake, existing-project takeover, and model/tool recovery easier to verify before code edits.
+
+### 0.2.1 - 2026-04-23
+
+Safety entrypoint consolidation patch.
+
+Includes:
+
+- Marked `PERMISSIONS_AND_SAFETY.md` as the single authoritative safety and permission entrypoint.
+- Added safety-spec references to engineering, long-running agent, Git, and review specifications.
+- Added first-takeover startup directive to project agent templates.
+- Added takeover preflight checks to the AI workbook template.
+- Strengthened review checks for unfinished TODO/stub/mock-only logic.
+- Added least-privilege, infrastructure-change, protected-branch, and external-leakage safety boundaries.
+
+Notes:
+
+- This release intentionally does not add a separate `SECURITY_BOUNDS.md`, because that would create duplicate authority.
+- Existing `0.2.0` package structure remains compatible.
+
+### 0.2.0 - 2026-04-23
+
+Safety and acceptance hardening release.
+
+Includes:
+
+- Centralized permissions and safety specification.
+- Explicit file and command permission boundaries.
+- Security checklist and task acceptance gate.
+- Human intervention triggers.
+- Environment isolation rules.
+- Structured task template fields for permission level, environment, human intervention, verification evidence, and commit requirements.
+- Work report safety/permission audit section.
+
+Notes:
+
+- This release makes the SOP safer for existing-project takeover, model switching, and longer autonomous coding loops.
+- The package remains backward-compatible with the `0.1.0` directory shape.
+
+### 0.1.0 - 2026-04-23
+
+Initial reusable AI coding takeover SOP package.
+
+Includes:
+
+- Package introduction and usage docs.
+- Chinese README, introduction, usage manual, playbook, and file index.
+- SOP package maintenance rules.
+- Evolution protocol.
+- Reusable prompts.
+- Engineering, continuity, project docs, Git, long-running agent, and review specifications.
+- Project initialization templates.
+- PowerShell project initialization script.
+- Skills directory and skill template.
+
+Notes:
+
+- This is the first stable local package shape.
+- Future real-project use should drive refinements.
+- All documents are living documents and may evolve.
+
+## Next Version Candidates
+
+Potential `0.8.0` improvements:
+
+- Add first tech-stack-specific skill.
+- Add English playbook if needed.
+- Add Linux/macOS Bash syntax verification in CI or a portable validation environment.
