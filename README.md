@@ -27,6 +27,8 @@ It gives a project:
 - Permission boundaries, safety checks, acceptance gates, and human intervention triggers.
 - A local `skills/` folder for accumulating project-specific AI workflows.
 - Starter skills for browser verification, debugging, security, Git discipline, documentation decisions, and frontend UI quality.
+- Additional skills for autonomous coding loops and command allowlist safety.
+- A reusable command allowlist template for autonomous shell safety.
 - A self-improvement process so the package can evolve after real project use.
 
 ## Quick Start

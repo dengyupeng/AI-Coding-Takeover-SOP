@@ -7,10 +7,10 @@ Use `CHANGELOG.md` for detailed change history. Use this file for release/versio
 ## Current Version
 
 ```text
-0.7.2
+0.8.1
 ```
 
-Status: unified prompt library alignment patch
+Status: long-running harness and command safety release
 
 Release date: 2026-04-23
 
@@ -27,6 +27,52 @@ MAJOR.MINOR.PATCH
 - `PATCH`: Fixes, wording improvements, prompt improvements, small template adjustments, typo fixes.
 
 ## Release Records
+
+### 0.8.1 - 2026-04-23
+
+Command allowlist template and safety skill release.
+
+Includes:
+
+- Added `specification/COMMAND_ALLOWLIST_TEMPLATE.md`.
+- Added skill: `skills/command-allowlist-safety`.
+- Added command allowlist guidance for deny-by-default, argument validation, command-segment validation, and injection-test coverage.
+- Updated manifest, file index, README, changelog, evolution history, Bash integrity checker, and package hashes.
+
+Notes:
+
+- This release turns command safety from a rule into a reusable template plus skill.
+- Allowing a command name is not enough; risky commands must be validated at the argument level.
+
+### 0.8.0 - 2026-04-23
+
+Autonomous coding loop skill release.
+
+Includes:
+
+- Added skill: `skills/autonomous-coding-loop`.
+- Added a reusable workflow for initializer/coding-agent role split, persistent task state, regression sentinels, one-task-per-session execution, verification evidence, and Git-backed handoff.
+- Updated skills index, manifest, changelog, and package hashes.
+
+Notes:
+
+- This is the first long-running harness skill extracted specifically for autonomous multi-session coding.
+
+### 0.7.3 - 2026-04-23
+
+Long-running agent harness hardening patch.
+
+Includes:
+
+- Strengthened `specification/LONG_RUNNING_AGENT.md`.
+- Added regression sentinel rules: verify 1-2 already passing core paths before new work.
+- Added stricter task-source-of-truth rules: do not delete or weaken tasks/tests; only update status/evidence by default.
+- Added initializer-agent vs coding-agent role split.
+- Added stronger browser verification and command allowlist guidance.
+
+Notes:
+
+- This patch focuses on preventing silent regressions and task-list corruption in long autonomous runs.
 
 ### 0.7.2 - 2026-04-23
 
@@ -217,7 +263,7 @@ Notes:
 
 ## Next Version Candidates
 
-Potential `0.8.0` improvements:
+Potential `0.9.0` improvements:
 
 - Add first tech-stack-specific skill.
 - Add English playbook if needed.

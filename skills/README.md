@@ -36,3 +36,5 @@ Use `_template/SKILL.md`.
 - `git-versioning-discipline`: keep AI work small, reviewable, reversible, and traceable through Git.
 - `documentation-and-decision-records`: record decisions, tradeoffs, docs updates, and handoff context.
 - `frontend-ui-quality`: build and review production-quality browser UI.
+- `autonomous-coding-loop`: operate long-running multi-session coding loops with persistent state and regression sentinels.
+- `command-allowlist-safety`: design and test safe shell command allowlists for autonomous agents.

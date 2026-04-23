@@ -59,6 +59,7 @@
 | `TASKS_TEMPLATE.json` | `tasks.json` 模板，包含任务、验收、验证证据、权限等级、运行环境、人工介入和提交要求。 |
 | `PROGRESS_TEMPLATE.md` | `progress.md` 模板。 |
 | `REVIEW_CHECKLIST.md` | 审查和上线前检查清单。 |
+| `COMMAND_ALLOWLIST_TEMPLATE.md` | 命令 allowlist 模板。用于设计 deny-by-default、参数级校验、命令拆分和测试用例。 |
 
 ## templates/ 目录
 
@@ -148,6 +149,8 @@ bash ./AI-Coding-Takeover-SOP/scripts/update-package-hashes.sh --package-path ./
 | `skills/git-versioning-discipline/SKILL.md` | Git 版本纪律 skill。 |
 | `skills/documentation-and-decision-records/SKILL.md` | 文档和决策记录 skill。 |
 | `skills/frontend-ui-quality/SKILL.md` | 前端 UI 质量 skill。 |
+| `skills/autonomous-coding-loop/SKILL.md` | 长时间自动编码循环 skill。 |
+| `skills/command-allowlist-safety/SKILL.md` | 命令 allowlist 安全 skill。 |
 
 当一个流程跨项目反复出现，就可以沉淀成 skill。
 

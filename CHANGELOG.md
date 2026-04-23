@@ -2,6 +2,12 @@
 
 ## 2026-04-23
 
+- Added `specification/COMMAND_ALLOWLIST_TEMPLATE.md` for deny-by-default shell policy, argument validation, segmented command validation, and allowlist test design.
+- Added skill: `skills/command-allowlist-safety`.
+- Added skill: `skills/autonomous-coding-loop`.
+- Strengthened `specification/LONG_RUNNING_AGENT.md` with regression sentinels, stricter task-source-of-truth rules, initializer vs coding-agent role split, and stronger browser/allowlist guidance.
+- Updated README, file index, skills index, manifest, version records, evolution history, Bash integrity checker, and package hashes for `0.8.1`.
+- Bumped package version to `0.8.1`.
 - Expanded `PROMPTS.zh-CN.md` into the Chinese unified prompt library aligned with quick reference, usage manual, and playbook prompts.
 - Added reusable prompt entries for daily task start, task closeout, failure handling, Git abnormal state, dependency install failure, test/build failure, browser verification, human intervention, and SOP evolution.
 - Lightly synchronized `PROMPTS.md` with the same reusable prompt structure.

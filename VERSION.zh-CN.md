@@ -7,10 +7,10 @@
 ## 当前版本
 
 ```text
-0.7.2
+0.8.1
 ```
 
-状态：统一提示词库对齐补丁版本
+状态：长时间运行 harness 与命令安全版本
 
 发布日期：2026-04-23
 
@@ -27,6 +27,52 @@ MAJOR.MINOR.PATCH
 - `PATCH`：修复和小改进，例如措辞优化、提示词优化、模板字段小调整、错别字修复。
 
 ## 发布记录
+
+### 0.8.1 - 2026-04-23
+
+命令 allowlist 模板与安全 skill 版本。
+
+包含：
+
+- 新增 `specification/COMMAND_ALLOWLIST_TEMPLATE.md`。
+- 新增 skill：`skills/command-allowlist-safety`。
+- 新增命令 allowlist 指南，覆盖 deny-by-default、参数级校验、命令分段校验和注入测试覆盖。
+- 更新 manifest、文件索引、README、changelog、进化历史、Bash 完整性检查和包哈希。
+
+说明：
+
+- 这一版把命令安全从“规则”提升为“可复用模板 + skill”。
+- 允许命令名不等于允许所有参数；高风险命令必须做参数级校验。
+
+### 0.8.0 - 2026-04-23
+
+长时间自动编码循环 skill 版本。
+
+包含：
+
+- 新增 skill：`skills/autonomous-coding-loop`。
+- 新增可复用工作流：initializer / coding-agent 分工、持久化任务状态、回归哨兵、每轮单任务执行、验证证据和 Git 交接。
+- 更新 skills 索引、manifest、changelog 和包哈希。
+
+说明：
+
+- 这是第一个专门为多轮自主编码沉淀的长运行 harness skill。
+
+### 0.7.3 - 2026-04-23
+
+长时间运行 agent harness 加固补丁版本。
+
+包含：
+
+- 增强 `specification/LONG_RUNNING_AGENT.md`。
+- 新增回归哨兵规则：做新任务前先验证 1-2 个已通过的核心路径。
+- 新增更严格的任务事实源规则：默认不能删除或降低任务 / 测试，只能更新状态和证据。
+- 新增 initializer agent 与 coding agent 分工说明。
+- 增强浏览器验证和命令 allowlist 指导。
+
+说明：
+
+- 这一版主要防止长时间自动运行中出现静默回归和任务清单被破坏。
 
 ### 0.7.2 - 2026-04-23
 
@@ -217,7 +263,7 @@ MAJOR.MINOR.PATCH
 
 ## 下一版本候选
 
-潜在 `0.8.0` 改进：
+潜在 `0.9.0` 改进：
 
 - 增加第一个技术栈专用 skill。
 - 需要时补英文版 Playbook。

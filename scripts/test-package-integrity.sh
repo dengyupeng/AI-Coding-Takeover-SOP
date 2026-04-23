@@ -72,6 +72,7 @@ else
 
   required_dirs=(
     specification templates templates/docs scripts skills skills/_template
+    skills/autonomous-coding-loop skills/command-allowlist-safety
     skills/browser-runtime-verification skills/debugging-error-recovery
     skills/documentation-and-decision-records skills/frontend-ui-quality
     skills/git-versioning-discipline skills/security-hardening
@@ -81,12 +82,14 @@ else
     SOP_AGENTS.md SOP_AGENTS.zh-CN.md EVOLUTION.md EVOLUTION.zh-CN.md PROMPTS.md PROMPTS.zh-CN.md
     VERSION.md VERSION.zh-CN.md CHANGELOG.md CHANGELOG.zh-CN.md PACKAGE_MANIFEST.json PACKAGE_HASHES.json
     specification/PERMISSIONS_AND_SAFETY.md specification/TASKS_TEMPLATE.json specification/ENGINEERING_RULES.md
+    specification/COMMAND_ALLOWLIST_TEMPLATE.md
     templates/AGENTS.md templates/HANDOFF.md templates/WORK_REPORT.md templates/tasks.json templates/docs/00_AI_WORKBOOK.md
     scripts/init-agent-project.ps1 scripts/test-takeover-readiness.ps1 scripts/test-package-integrity.ps1
     scripts/update-package-hashes.ps1
     scripts/init-agent-project.sh scripts/test-takeover-readiness.sh scripts/test-package-integrity.sh
     scripts/update-package-hashes.sh
     skills/README.md skills/_template/SKILL.md
+    skills/autonomous-coding-loop/SKILL.md skills/command-allowlist-safety/SKILL.md
     skills/browser-runtime-verification/SKILL.md skills/debugging-error-recovery/SKILL.md
     skills/documentation-and-decision-records/SKILL.md skills/frontend-ui-quality/SKILL.md
     skills/git-versioning-discipline/SKILL.md skills/security-hardening/SKILL.md
@@ -106,11 +109,11 @@ else
     else
       add_result "warning" "manifest" "json" "python3 is unavailable; skipped manifest JSON validation." "PACKAGE_MANIFEST.json" "Validate JSON with another tool."
     fi
-    grep -q '"version"[[:space:]]*:[[:space:]]*"0.7.2"' "$package_root/PACKAGE_MANIFEST.json" && add_result "pass" "version" "manifest" "Manifest version is 0.7.2." "PACKAGE_MANIFEST.json" || add_result "error" "version" "manifest" "Manifest version is not 0.7.2." "PACKAGE_MANIFEST.json" "Keep manifest version in sync."
+    grep -q '"version"[[:space:]]*:[[:space:]]*"0.8.1"' "$package_root/PACKAGE_MANIFEST.json" && add_result "pass" "version" "manifest" "Manifest version is 0.8.1." "PACKAGE_MANIFEST.json" || add_result "error" "version" "manifest" "Manifest version is not 0.8.1." "PACKAGE_MANIFEST.json" "Keep manifest version in sync."
   fi
 
-  grep -q '0.7.2' "$package_root/VERSION.md" 2>/dev/null && add_result "pass" "version" "VERSION.md" "VERSION.md contains 0.7.2." "VERSION.md" || add_result "error" "version" "VERSION.md" "VERSION.md does not contain 0.7.2." "VERSION.md" "Keep VERSION.md and PACKAGE_MANIFEST.json in sync."
-  grep -q '0.7.2' "$package_root/VERSION.zh-CN.md" 2>/dev/null && add_result "pass" "version" "VERSION.zh-CN.md" "VERSION.zh-CN.md contains 0.7.2." "VERSION.zh-CN.md" || add_result "error" "version" "VERSION.zh-CN.md" "VERSION.zh-CN.md does not contain 0.7.2." "VERSION.zh-CN.md" "Keep VERSION.zh-CN.md and PACKAGE_MANIFEST.json in sync."
+  grep -q '0.8.1' "$package_root/VERSION.md" 2>/dev/null && add_result "pass" "version" "VERSION.md" "VERSION.md contains 0.8.1." "VERSION.md" || add_result "error" "version" "VERSION.md" "VERSION.md does not contain 0.8.1." "VERSION.md" "Keep VERSION.md and PACKAGE_MANIFEST.json in sync."
+  grep -q '0.8.1' "$package_root/VERSION.zh-CN.md" 2>/dev/null && add_result "pass" "version" "VERSION.zh-CN.md" "VERSION.zh-CN.md contains 0.8.1." "VERSION.zh-CN.md" || add_result "error" "version" "VERSION.zh-CN.md" "VERSION.zh-CN.md does not contain 0.8.1." "VERSION.zh-CN.md" "Keep VERSION.zh-CN.md and PACKAGE_MANIFEST.json in sync."
 
   for file in PACKAGE_HASHES.json templates/tasks.json specification/TASKS_TEMPLATE.json; do
     if [[ -f "$package_root/$file" ]]; then

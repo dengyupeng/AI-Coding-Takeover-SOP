@@ -18,6 +18,7 @@
 - 多个 AI 工具接力时互相覆盖。
 - 没有统一的 Git、handoff、progress、report 规范。
 - 缺少明确的权限边界、安全检查、验收门禁和人工介入条件。
+- 缺少适合长时间自动编码的 harness 规则，以及命令 allowlist 模板和测试思路。
 
 ## 推荐先读
 
@@ -121,7 +122,7 @@ AI-Coding-Takeover-SOP/
   specification/            -> 通用规范
   templates/                -> 初始化项目用模板
   scripts/                  -> Windows/Linux 初始化、预演、健康检查、完整性检查和哈希更新脚本
-  skills/                   -> 可积累的通用技能，当前已含首批高频 skill
+  skills/                   -> 可积累的通用技能，当前已含首批高频 skill、长时间自动编码循环和命令 allowlist 安全 skill
 ```
 
 ## 初始化后目标项目结构

@@ -194,6 +194,27 @@ AI 接管编码 SOP 本身会持续变化。只看最终文件，后来的 AI �
 - `PLAYBOOK.zh-CN.md` 负责场景流程和失败路径。
 - 三者应互相引用，但不能各自演化成三套互相冲突的提示词。
 
+### 0.7.3 / 0.8.0 / 0.8.1：把 long-running harness 和命令安全做实
+
+学习 `claude-quickstarts-main` 后，判断最有价值的不是它的 Claude 示例应用，而是两个工程模式：
+
+1. 长时间运行 agent 需要更强的 harness。
+2. 命令 allowlist 不能只写一句规则，必须有模板和测试思路。
+
+采用：
+
+- 在 `LONG_RUNNING_AGENT.md` 中加入回归哨兵、任务事实源规则、initializer / coding-agent 分工。
+- 新增 `skills/autonomous-coding-loop`。
+- 新增 `specification/COMMAND_ALLOWLIST_TEMPLATE.md`。
+- 新增 `skills/command-allowlist-safety`。
+
+关键判断：
+
+- 长运行 agent 每轮做新任务前，必须先验证 1-2 个已通过核心路径。
+- 任务清单是跨 session 的事实源，不能随意删除或降低验收。
+- 允许命令名不等于允许所有参数；`chmod`、进程终止、初始化脚本、Git 高风险子命令等都要做参数级校验。
+- allowlist 必须配测试，否则容易被命令链或注入绕过。
+
 ## 外部资料吸收情况
 
 ### `agent-skills-main`

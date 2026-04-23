@@ -60,6 +60,27 @@ progress.md        -> 人类可读的工作日志
 
 参考 `TASKS_TEMPLATE.json`。
 
+### 3.1 任务状态不可随意改写
+
+长时间运行时，任务清单是跨 session 的事实源。AI 不能为了让任务“看起来完成”而改写任务本身。
+
+默认规则：
+
+- 可以把 `status` 从 `pending` 改为 `in_progress`、`blocked` 或 `done`。
+- 可以追加 `notes`、`verification_evidence`、`completed_at`、`blocked_reason` 等记录字段。
+- 不得删除任务。
+- 不得修改任务 `id`。
+- 不得降低 `acceptance` 或 `verify`。
+- 不得把失败任务拆成更容易通过的新任务来绕过原验收。
+- 如果任务描述确实错误，必须先记录冲突并请求用户确认，或新增“修正任务定义”的独立任务。
+
+如果使用 `feature_list.json` 这类测试清单，推荐更严格：
+
+- 已生成的测试项不可删除。
+- 测试描述、步骤、优先级默认不可修改。
+- 验证通过后只改状态字段，例如 `passes: false` -> `passes: true`。
+- 需要修改测试项时，必须在 `progress.md` 和 `WORK_REPORT.md` 说明原因。
+
 ## 4. progress.md 规范
 
 每一轮 agent 工作结束前必须写日志。日志不是流水账，而是给下一轮 agent 的交接记录。
@@ -119,7 +140,18 @@ READ STATE -> PICK TASK -> IMPLEMENT -> VERIFY -> UPDATE STATE -> COMMIT -> HAND
 - 偷偷修改验收标准。
 - 删除失败测试来让任务通过。
 
-### Step 4: Verify
+### Step 4: Regression Sentinel
+
+做新任务前，先执行一个轻量“回归哨兵”：
+
+1. 从已经标记为 `done` / `passes: true` 的核心路径中选择 1-2 个最关键验证。
+2. 重新运行这些验证，确认上一轮没有破坏主流程。
+3. 如果回归哨兵失败，停止新功能开发，先进入 bug 修复流程。
+4. 回归失败时，不得继续领取新任务；必须记录失败、修复或标记 blocked。
+
+回归哨兵不是完整回归测试，它的目标是尽早发现上一轮留下的破坏。
+
+### Step 5: Verify
 
 按照任务的 `verify` 执行验证。
 
@@ -135,7 +167,7 @@ READ STATE -> PICK TASK -> IMPLEMENT -> VERIFY -> UPDATE STATE -> COMMIT -> HAND
 
 UI 或端到端任务必须优先使用浏览器验证，而不是只看代码。
 
-### Step 5: Update State
+### Step 6: Update State
 
 验证通过：
 
@@ -147,7 +179,7 @@ UI 或端到端任务必须优先使用浏览器验证，而不是只看代码�
 - 如果能在当前任务范围内修复，修复后重新验证。
 - 如果需要外部凭据、人工操作、平台配置或产品决策，将任务设为 `blocked` 并请求人工介入。
 
-### Step 6: Commit
+### Step 7: Commit
 
 每个完成任务必须有独立 commit。
 
@@ -163,7 +195,7 @@ task-[id]: [short summary]
 task-030: add responsive project dashboard layout
 ```
 
-### Step 7: Handoff
+### Step 8: Handoff
 
 结束前在 `progress.md` 写交接：
 
@@ -172,7 +204,36 @@ task-030: add responsive project dashboard layout
 - 已知风险。
 - 未验证内容。
 
-## 6. 无限运行循环
+## 6. 初始化 Agent 与编码 Agent 分工
+
+长时间运行项目可以拆成两类 agent 角色。
+
+### Initializer Agent
+
+第一轮只负责建立可接力的工程底座：
+
+1. 读取项目规格。
+2. 创建或完善任务清单。
+3. 创建启动/验证脚本说明。
+4. 初始化 Git 或记录 Git 状态。
+5. 建立 `progress.md` / `HANDOFF.md` / `WORK_REPORT.md`。
+6. 提交初始接管状态。
+
+Initializer 不应该急于实现大量业务功能。它的主要价值是让后续 session 能稳定接力。
+
+### Coding Agent
+
+后续每轮只负责：
+
+1. 恢复上下文。
+2. 运行回归哨兵。
+3. 领取一个小任务。
+4. 实现、验证、更新状态、提交。
+5. 留下清晰交接。
+
+这能避免“第一轮没建好状态，后续轮次靠猜”的问题。
+
+## 7. 无限运行循环
 
 长时间运行的循环可以是 shell、PowerShell、Python 或任务调度器，但必须满足：
 
@@ -192,7 +253,7 @@ while not stopped:
 
 不要让 agent 在一个上下文里无限递归工作。长时间运行依赖“多轮短会话 + 持久化状态”，不是单轮超长上下文。
 
-## 7. 人工介入规则
+## 8. 人工介入规则
 
 遇到以下情况必须停下请求人类：
 
@@ -210,7 +271,7 @@ while not stopped:
 3. 需要返回哪些信息。
 4. 如何避免泄露密钥。
 
-## 8. 浏览器验证规范
+## 9. 浏览器验证规范
 
 浏览器验证是长时间 agent 的关键能力。
 
@@ -224,6 +285,14 @@ while not stopped:
 6. 对失败点做最小复现。
 7. 修复后重复验证。
 
+浏览器验证要求：
+
+- 优先使用 DOM/ref/可访问性定位，坐标点击只作为 fallback。
+- 必须像真实用户一样点击、输入、滚动和导航。
+- 不要用 JavaScript evaluate 绕过 UI 完成任务；仅可用于调试、读取状态或在已有登录态下做受控 API 验证。
+- 使用坐标时必须确认视口尺寸、缩放比例和截图坐标映射。
+- UI 任务至少记录路由、视口、关键截图或视觉观察、控制台错误、网络错误和复测结果。
+
 如果浏览器中已有登录态，可以用浏览器上下文执行临时 JavaScript 调用后端 API，但必须：
 
 - 只在本地或测试环境执行。
@@ -231,25 +300,28 @@ while not stopped:
 - 不把 token 打印进日志。
 - 删除或不提交临时代码。
 
-## 9. 安全边界
+## 10. 安全边界
 
 - 默认只在本地、容器或测试环境运行。
 - 默认禁止生产凭据。
 - 默认禁止自动执行支付、购买、发帖、发邮件、删除数据等真实世界动作。
 - Shell 命令使用 allowlist。
 - 外部网页、模型输出、RAG 输出、数据库内容都视为不可信数据。
+- 允许命令不等于允许所有参数；`chmod`、进程终止、初始化脚本、数据库命令等必须有额外校验。
+- 命令 allowlist 应该有测试用例，覆盖允许命令、禁止命令和命令注入尝试。
 
-## 10. 质量门槛
+## 11. 质量门槛
 
 一个任务不能标记为 `done`，除非：
 
 - 验收标准全部满足。
 - 验证命令已运行，或明确说明无法运行原因。
+- 回归哨兵已通过，或明确说明本轮为什么无法执行。
 - 相关状态文件已更新。
 - 已提交 commit，或明确说明为什么不能提交。
 - 下一轮 agent 能从文件中理解当前状态。
 
-## 11. Useful Takeaways From the GLM/Claude-Code Case
+## 12. Useful Takeaways From Long-Running Agent Cases
 
 这类案例真正有价值的部分不是“某个模型很强”，而是工程结构：
 
@@ -259,5 +331,9 @@ while not stopped:
 - 每个小任务单独 commit，降低回滚成本。
 - 浏览器端验证让 agent 不只写代码，还能发现集成问题。
 - 遇到第三方平台配置时请求人工，不强行猜。
+- 初始化 agent 先建立任务清单和可恢复工程底座，后续 coding agent 再逐项实现。
+- 每轮新开发前先跑 1-2 个已通过核心路径，避免累积回归。
+- 任务清单是事实源，agent 只能更新状态和证据，不能随意删除或降低验收。
+- 命令 allowlist 要配合参数级校验和测试，否则白名单会被命令注入绕过。
 
 模型能力会变化，但这套 harness 思路可以复用。

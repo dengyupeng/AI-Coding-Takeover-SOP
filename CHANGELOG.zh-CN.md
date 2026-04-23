@@ -2,6 +2,12 @@
 
 ## 2026-04-23
 
+- 新增 `specification/COMMAND_ALLOWLIST_TEMPLATE.md`，用于命令 allowlist 的 deny-by-default、参数级校验、命令分段校验和测试设计。
+- 新增 skill：`skills/command-allowlist-safety`。
+- 新增 skill：`skills/autonomous-coding-loop`。
+- 增强 `specification/LONG_RUNNING_AGENT.md`，加入回归哨兵、更严格的任务事实源规则、initializer / coding-agent 分工，以及更强的浏览器 / allowlist 指导。
+- 为 `0.8.1` 更新 README、文件说明索引、skills 索引、manifest、版本记录、进化历史、Bash 完整性检查和包哈希。
+- 将包版本升级到 `0.8.1`。
 - 将 `PROMPTS.zh-CN.md` 扩展为中文统一提示词库，并与一页速查、使用手册、Playbook 中的提示词对齐。
 - 新增可复用提示词：日常任务启动、任务完成收尾、失败处理、Git 状态异常、依赖安装失败、测试 / 构建失败、浏览器验证、人工介入、SOP 自我进化。
 - 轻量同步 `PROMPTS.md` 的英文提示词结构。
