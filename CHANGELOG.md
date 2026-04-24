@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-04-24
+
+- Added `specification/MULTI_PROJECT_WORKSPACE.md` for workspace-level takeover across multiple repos, independent projects, and frontend/backend split systems.
+- Added `specification/WORKSPACE_PROJECT_MAP_TEMPLATE.md` for workspace-wide project inventory and routing.
+- Added `specification/SYSTEM_RELATION_TEMPLATE.md` for cross-repo system contracts, integration order, and compatibility notes.
+- Updated README, specification index, file index, manifest, version records, evolution history, and package hashes for `0.9.0`.
+- Bumped package version to `0.9.0`.
+
 ## 2026-04-23
 
 - Added `specification/COMMAND_ALLOWLIST_TEMPLATE.md` for deny-by-default shell policy, argument validation, segmented command validation, and allowlist test design.

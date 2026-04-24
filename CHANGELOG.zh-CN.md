@@ -1,5 +1,13 @@
 # 变更记录
 
+## 2026-04-24
+
+- 新增 `specification/MULTI_PROJECT_WORKSPACE.md`，用于多个仓库、独立项目与前后端分仓系统的工作区级接管。
+- 新增 `specification/WORKSPACE_PROJECT_MAP_TEMPLATE.md`，用于维护工作区项目地图和路由入口。
+- 新增 `specification/SYSTEM_RELATION_TEMPLATE.md`，用于维护跨仓系统的契约、联调顺序和兼容性记录。
+- 为 `0.9.0` 更新 README、specification 索引、文件说明索引、manifest、版本记录、进化历史和包哈希。
+- 将包版本升级到 `0.9.0`。
+
 ## 2026-04-23
 
 - 新增 `specification/COMMAND_ALLOWLIST_TEMPLATE.md`，用于命令 allowlist 的 deny-by-default、参数级校验、命令分段校验和测试设计。

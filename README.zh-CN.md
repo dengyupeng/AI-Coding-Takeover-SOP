@@ -19,6 +19,7 @@
 - 没有统一的 Git、handoff、progress、report 规范。
 - 缺少明确的权限边界、安全检查、验收门禁和人工介入条件。
 - 缺少适合长时间自动编码的 harness 规则，以及命令 allowlist 模板和测试思路。
+- 一个工作区里同时有多个独立项目、前后端分仓项目时，AI 容易混淆边界。
 
 ## 推荐先读
 
@@ -155,6 +156,22 @@ project-root/
 - 工作区 `AGENTS.md`：告诉当前工作区 AI，SOP 包在哪里。
 - `SOP_AGENTS.md`：维护 `AI-Coding-Takeover-SOP` 包本身时使用。
 - `templates/AGENTS.md`：复制到目标项目根目录，成为项目级 AI 入口。
+
+## 多项目工作区
+
+如果你的 `Code/` 这类目录下面同时挂着多个项目，不要把它当成单一项目仓库。
+
+现在这套 SOP 额外支持三层接管：
+
+- 工作区层：管理项目地图和系统关系
+- 项目层：单个仓库自己的接管文件、Git 和日常任务
+- 系统层：前后端分仓或多仓系统的联调关系
+
+对应规范见：
+
+- `specification/MULTI_PROJECT_WORKSPACE.md`
+- `specification/WORKSPACE_PROJECT_MAP_TEMPLATE.md`
+- `specification/SYSTEM_RELATION_TEMPLATE.md`
 
 ## 核心规则
 

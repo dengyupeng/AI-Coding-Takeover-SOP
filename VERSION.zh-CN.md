@@ -7,12 +7,12 @@
 ## 当前版本
 
 ```text
-0.8.1
+0.9.0
 ```
 
-状态：长时间运行 harness 与命令安全版本
+状态：多项目工作区接管版本
 
-发布日期：2026-04-23
+发布日期：2026-04-24
 
 ## 版本规则
 
@@ -27,6 +27,24 @@ MAJOR.MINOR.PATCH
 - `PATCH`：修复和小改进，例如措辞优化、提示词优化、模板字段小调整、错别字修复。
 
 ## 发布记录
+
+### 0.9.0 - 2026-04-24
+
+多项目工作区接管版本。
+
+包含：
+
+- 新增 `specification/MULTI_PROJECT_WORKSPACE.md`。
+- 新增 `specification/WORKSPACE_PROJECT_MAP_TEMPLATE.md`。
+- 新增 `specification/SYSTEM_RELATION_TEMPLATE.md`。
+- 正式加入工作区层 / 项目层 / 系统层三层接管模型，覆盖多个独立仓库与前后端分仓系统。
+- 更新 README、specification 索引、文件说明索引、manifest、变更记录、进化历史和包哈希。
+
+说明：
+
+- 工作区根目录不自动等于 Git 仓库。
+- commit 仍然在具体项目仓库内执行。
+- 跨仓协作应通过系统关系文档协调，而不是偷偷塞进某一个仓库的任务文件。
 
 ### 0.8.1 - 2026-04-23
 

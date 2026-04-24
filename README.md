@@ -19,6 +19,7 @@ In one sentence: this package helps an AI coding agent take over a project throu
 It gives a project:
 
 - A project-level `AGENTS.md` entrypoint.
+- A workspace/project/system takeover model for multi-repo environments.
 - A standard `docs/00-10` documentation system.
 - File-based handoff for model/tool switching.
 - Long-running agent task state.
@@ -29,6 +30,7 @@ It gives a project:
 - Starter skills for browser verification, debugging, security, Git discipline, documentation decisions, and frontend UI quality.
 - Additional skills for autonomous coding loops and command allowlist safety.
 - A reusable command allowlist template for autonomous shell safety.
+- A multi-project workspace spec plus workspace-map and system-relation templates for independent repos and frontend/backend split systems.
 - A self-improvement process so the package can evolve after real project use.
 
 ## Quick Start

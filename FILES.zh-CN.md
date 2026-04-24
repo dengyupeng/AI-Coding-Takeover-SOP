@@ -47,11 +47,14 @@
 | `ENGINEERING_RULES.md` | 通用工程规则，约束 AI 如何开发、验证、交付。 |
 | `AGENT_CONTINUITY.md` | 中途接手、模型切换、session 失忆的恢复规范。 |
 | `PROJECT_DOCS_SYSTEM.md` | 项目级 `docs/00-10` 文档体系规范。 |
+| `MULTI_PROJECT_WORKSPACE.md` | 多项目工作区、独立项目和前后端分仓系统的接管规范。 |
 | `GIT_PROJECT_SETUP.md` | Git 初始化、配置、提交、远程仓库规则。 |
 | `PERMISSIONS_AND_SAFETY.md` | 权限边界、安全检查、验收门禁、人工介入和环境隔离规则。 |
 | `LONG_RUNNING_AGENT.md` | 长时间运行 AI 开发系统规范。 |
 | `Ai-Coding-Sop.md` | 通用 AI 编码协作 SOP 原始文档，适合首次建项或调整规范时参考。 |
 | `PROJECT_AGENTS_TEMPLATE.md` | 项目级 `AGENTS.md` 的说明模板。 |
+| `WORKSPACE_PROJECT_MAP_TEMPLATE.md` | 工作区项目地图模板。 |
+| `SYSTEM_RELATION_TEMPLATE.md` | 多仓系统关系模板。 |
 | `HANDOFF_TEMPLATE.md` | `HANDOFF.md` 模板。 |
 | `WORK_REPORT_TEMPLATE.md` | `WORK_REPORT.md` 模板，包含工作事项、验证记录、风险和安全 / 权限审计。 |
 | `SPEC_TEMPLATE.md` | 项目/功能规格模板。 |

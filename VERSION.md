@@ -7,12 +7,12 @@ Use `CHANGELOG.md` for detailed change history. Use this file for release/versio
 ## Current Version
 
 ```text
-0.8.1
+0.9.0
 ```
 
-Status: long-running harness and command safety release
+Status: multi-project workspace takeover release
 
-Release date: 2026-04-23
+Release date: 2026-04-24
 
 ## Versioning Rules
 
@@ -27,6 +27,24 @@ MAJOR.MINOR.PATCH
 - `PATCH`: Fixes, wording improvements, prompt improvements, small template adjustments, typo fixes.
 
 ## Release Records
+
+### 0.9.0 - 2026-04-24
+
+Multi-project workspace takeover release.
+
+Includes:
+
+- Added `specification/MULTI_PROJECT_WORKSPACE.md`.
+- Added `specification/WORKSPACE_PROJECT_MAP_TEMPLATE.md`.
+- Added `specification/SYSTEM_RELATION_TEMPLATE.md`.
+- Added a formal workspace/project/system takeover model for directories that contain multiple independent repos and frontend/backend split systems.
+- Updated README, specification index, file index, manifest, changelog, evolution history, and package hashes.
+
+Notes:
+
+- A workspace root is not automatically a Git repo.
+- Commits still belong in the concrete project repos.
+- Cross-repo work should be coordinated through system-level docs, not hidden inside one repo's task files.
 
 ### 0.8.1 - 2026-04-23
 
