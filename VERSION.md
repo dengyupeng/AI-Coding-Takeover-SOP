@@ -7,10 +7,10 @@ Use `CHANGELOG.md` for detailed change history. Use this file for release/versio
 ## Current Version
 
 ```text
-0.11.0
+0.12.0
 ```
 
-Status: workspace initialization script release
+Status: workspace config and readiness release
 
 Release date: 2026-04-24
 
@@ -27,6 +27,24 @@ MAJOR.MINOR.PATCH
 - `PATCH`: Fixes, wording improvements, prompt improvements, small template adjustments, typo fixes.
 
 ## Release Records
+
+### 0.12.0 - 2026-04-24
+
+Workspace config and readiness release.
+
+Includes:
+
+- Added `specification/WORKSPACE_CONFIG.md`.
+- Added `scripts/test-workspace-readiness.ps1`.
+- Added `scripts/test-workspace-readiness.sh`.
+- Expanded workspace initialization to always create `workspace.config.json` and support explicit workspace modes.
+- Connected workspace setup to a read-only readiness check that validates workspace mode, required workspace files, repo paths, Git profile references, repo-local Git identity, system docs, and misplaced project docs.
+- Updated README, usage docs, quick reference, playbook, file index, specification index, manifest, changelog, evolution history, and package hashes.
+
+Notes:
+
+- `workspace.config.json` is now the machine-readable workspace fact source for scripts and future takeover-pack generation.
+- Workspace readiness is intentionally read-only; it verifies structure before child-repo work starts.
 
 ### 0.11.0 - 2026-04-24
 
@@ -365,8 +383,8 @@ Notes:
 
 ## Next Version Candidates
 
-Potential `0.12.0` improvements:
+Potential `0.13.0` improvements:
 
-- Add a workspace-level readiness check script.
+- Add a generated takeover-pack / handoff-brief capability for model and editor switching.
 - Add the first tech-stack-specific skill.
 - Add migration guidance for mixed workspace/project documentation when needed.

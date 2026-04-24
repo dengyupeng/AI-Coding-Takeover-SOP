@@ -24,7 +24,7 @@ Windows / PowerShell：
 工作区层初始化：
 
 ```powershell
-.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -WorkspaceMode multi_project_systems -CreateWorkspaceAgents -CreateSystemsDir
 ```
 
 预演，不写文件：
@@ -36,14 +36,14 @@ Windows / PowerShell：
 工作区预演：
 
 ```powershell
-.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir -DryRun
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -WorkspaceMode multi_project_systems -CreateWorkspaceAgents -CreateSystemsDir -DryRun
 ```
 
 Linux/macOS：
 
 ```bash
 bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project --copy-package --init-git
-bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --create-workspace-agents --create-systems-dir
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --workspace-mode multi_project_systems --create-workspace-agents --create-systems-dir
 ```
 
 ## 2. 接管健康检查
@@ -52,12 +52,14 @@ Windows / PowerShell：
 
 ```powershell
 .\AI-Coding-Takeover-SOP\scripts\test-takeover-readiness.ps1 -TargetPath E:\2026\Code\your-project
+.\AI-Coding-Takeover-SOP\scripts\test-workspace-readiness.ps1 -WorkspacePath E:\2026\Code
 ```
 
 Linux/macOS：
 
 ```bash
 bash ./AI-Coding-Takeover-SOP/scripts/test-takeover-readiness.sh --target-path ./your-project
+bash ./AI-Coding-Takeover-SOP/scripts/test-workspace-readiness.sh --workspace-path ./Code
 ```
 
 ## 3. 五个高频提示词

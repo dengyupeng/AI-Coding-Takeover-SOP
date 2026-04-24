@@ -75,29 +75,37 @@ Use this when one directory contains multiple projects and you want workspace-le
 Windows / PowerShell:
 
 ```powershell
-.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -WorkspaceMode multi_project_systems -CreateWorkspaceAgents -CreateSystemsDir
 ```
 
 Preview first without writing files:
 
 ```powershell
-.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir -DryRun
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -WorkspaceMode multi_project_systems -CreateWorkspaceAgents -CreateSystemsDir -DryRun
 ```
 
 Linux/macOS / Bash:
 
 ```bash
-bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --create-workspace-agents --create-systems-dir --dry-run
-bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --create-workspace-agents --create-systems-dir
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --workspace-mode multi_project_systems --create-workspace-agents --create-systems-dir --dry-run
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --workspace-mode multi_project_systems --create-workspace-agents --create-systems-dir
 ```
 
-This creates by default:
+This always creates:
 
 ```text
-docs/WORKSPACE_PROJECT_MAP.md
+workspace.config.json
 ```
 
-Optional switches create:
+Mode defaults then decide the rest:
+
+```text
+single_project               -> workspace.config.json
+multi_project_independent    -> workspace.config.json + docs/WORKSPACE_PROJECT_MAP.md
+multi_project_systems        -> workspace.config.json + AGENTS.md + docs/WORKSPACE_PROJECT_MAP.md + docs/systems/
+```
+
+Optional switches can still force:
 
 ```text
 AGENTS.md
@@ -105,6 +113,20 @@ docs/systems/
 ```
 
 It does not create project-level `HANDOFF.md`, `WORK_REPORT.md`, `tasks.json`, `progress.md`, or `docs/00-10`.
+
+After editing `workspace.config.json`, verify the workspace layer before entering child repos:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\test-workspace-readiness.ps1 -WorkspacePath E:\2026\Code
+```
+
+Linux/macOS:
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/test-workspace-readiness.sh --workspace-path ./Code
+```
+
+The workspace readiness check covers `workspace.config.json`, workspace mode consistency, required workspace files, repo paths, Git profile references, repo-local Git identity, system docs, and misplaced project-level docs at the workspace root.
 
 ### Mode A: Initialize A Project From Outside
 

@@ -19,6 +19,7 @@
 - `AGENT_CONTINUITY.md`：中途接手、模型切换、session 失忆的恢复规范。
 - `PROJECT_DOCS_SYSTEM.md`：项目级 `docs/` 文档体系规范。
 - `CONTEXT_RETRIEVAL.md`：上下文分层检索、渐进式披露和长期记忆边界规范。
+- `WORKSPACE_CONFIG.md`：工作区级机器配置规范，定义工作区模式、Git profiles 和仓库清单。
 - `WORKSPACE_INITIALIZATION.md`：工作区层初始化规范，明确什么时候需要工作区级文档，以及未来工作区初始化脚本应创建哪些文件。
 - `MULTI_PROJECT_WORKSPACE.md`：多项目工作区和前后端分仓系统接管规范。
 - `GIT_PROJECT_SETUP.md`：项目 Git 初始化、配置、提交和远程规则。

@@ -104,34 +104,63 @@ progress.md（如果存在）、docs/06_PROGRESS.md、docs/08_TECH_NOTES.md，
 Windows / PowerShell：
 
 ```powershell
-.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -WorkspaceMode multi_project_systems -CreateWorkspaceAgents -CreateSystemsDir
 ```
 
 如果想先预览工作区初始化动作：
 
 ```powershell
-.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir -DryRun
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -WorkspaceMode multi_project_systems -CreateWorkspaceAgents -CreateSystemsDir -DryRun
 ```
 
 Linux/macOS / Bash：
 
 ```bash
-bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --create-workspace-agents --create-systems-dir --dry-run
-bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --create-workspace-agents --create-systems-dir
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --workspace-mode multi_project_systems --create-workspace-agents --create-systems-dir --dry-run
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --workspace-mode multi_project_systems --create-workspace-agents --create-systems-dir
 ```
 
-默认只创建：
+始终会创建：
 
 ```text
-docs/WORKSPACE_PROJECT_MAP.md
+workspace.config.json
 ```
 
-可选开关再创建：
+模式决定其余默认输出：
+
+```text
+single_project               -> workspace.config.json
+multi_project_independent    -> workspace.config.json + docs/WORKSPACE_PROJECT_MAP.md
+multi_project_systems        -> workspace.config.json + AGENTS.md + docs/WORKSPACE_PROJECT_MAP.md + docs/systems/
+```
+
+可选开关仍可显式追加：
 
 ```text
 AGENTS.md
 docs/systems/
 ```
+
+编辑完 `workspace.config.json` 后，建议先跑一次工作区级健康检查，再进入子仓库：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\test-workspace-readiness.ps1 -WorkspacePath E:\2026\Code
+```
+
+Linux/macOS：
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/test-workspace-readiness.sh --workspace-path ./Code
+```
+
+检查内容包括：
+
+- `workspace.config.json` 是否可解析
+- 工作区模式和 `workspace_layer` 是否一致
+- `AGENTS.md`、`docs/WORKSPACE_PROJECT_MAP.md`、`docs/systems/` 是否齐全
+- repo 路径、Git profile、repo-local Git 身份是否匹配
+- `takeover_enabled` 的 repo 是否具备最小项目级入口
+- 是否把项目级 `docs/00-10` 错放在工作区根目录
 
 ### 新项目
 

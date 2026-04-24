@@ -35,6 +35,7 @@ It gives a project:
 - Additional skills for autonomous coding loops and command allowlist safety.
 - A reusable command allowlist template for autonomous shell safety.
 - A multi-project workspace spec plus workspace-map and system-relation templates for independent repos and frontend/backend split systems.
+- A machine-readable `workspace.config.json` convention plus workspace readiness checks for multi-repo routing and repo-local Git identity expectations.
 - A workspace-initialization spec that keeps workspace-level setup separate from project-level setup.
 - A self-improvement process so the package can evolve after real project use.
 
@@ -70,20 +71,27 @@ bash ./AI-Coding-Takeover-SOP/scripts/test-package-integrity.sh --package-path .
 Initialize workspace-layer routing files:
 
 ```powershell
-.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -WorkspaceMode multi_project_systems -CreateWorkspaceAgents -CreateSystemsDir
 ```
 
 Preview workspace initialization:
 
 ```powershell
-.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir -DryRun
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -WorkspaceMode multi_project_systems -CreateWorkspaceAgents -CreateSystemsDir -DryRun
+```
+
+Check workspace routing readiness:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\test-workspace-readiness.ps1 -WorkspacePath E:\2026\Code
 ```
 
 Linux/macOS:
 
 ```bash
-bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --create-workspace-agents --create-systems-dir --dry-run
-bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --create-workspace-agents --create-systems-dir
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --workspace-mode multi_project_systems --create-workspace-agents --create-systems-dir --dry-run
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --workspace-mode multi_project_systems --create-workspace-agents --create-systems-dir
+bash ./AI-Coding-Takeover-SOP/scripts/test-workspace-readiness.sh --workspace-path ./Code
 ```
 
 After updating this SOP package, refresh hashes:
@@ -149,7 +157,9 @@ Workspace-level setup is intentionally separate from project-level setup.
 
 If you need to decide whether a workspace should have its own map and system docs, or what a future workspace initializer should create, see:
 
+- `specification/WORKSPACE_CONFIG.md`
 - `specification/WORKSPACE_INITIALIZATION.md`
+- `scripts/test-workspace-readiness.ps1`
 
 ## Target Project Structure
 

@@ -2,6 +2,9 @@ param(
     [Parameter(Mandatory=$true)]
     [string]$WorkspacePath,
 
+    [ValidateSet("single_project", "multi_project_independent", "multi_project_systems")]
+    [string]$WorkspaceMode = "multi_project_independent",
+
     [switch]$CreateWorkspaceAgents,
     [switch]$CreateSystemsDir,
     [switch]$InitGit,
@@ -15,16 +18,41 @@ $PackageRoot = Resolve-Path (Join-Path $ScriptDir "..")
 $Templates = Join-Path $PackageRoot "templates"
 $WorkspaceTemplates = Join-Path $Templates "workspace"
 
+function Get-ResolvedWorkspacePath($Path) {
+    if (Test-Path -LiteralPath $Path) {
+        return (Resolve-Path -LiteralPath $Path).Path
+    }
+    return [System.IO.Path]::GetFullPath($Path)
+}
+
+function Get-PreferredGitValue([string[]]$Arguments, [string]$Fallback) {
+    try {
+        $Value = (& git @Arguments 2>$null | Select-Object -First 1)
+        if ($LASTEXITCODE -eq 0 -and $Value) {
+            return "$Value".Trim()
+        }
+    } catch {}
+    return $Fallback
+}
+
+$Workspace = Get-ResolvedWorkspacePath $WorkspacePath
+$WorkspaceName = Split-Path $Workspace -Leaf
+
+$ShouldCreateWorkspaceAgents = $CreateWorkspaceAgents -or ($WorkspaceMode -eq "multi_project_systems")
+$ShouldCreateSystemsDir = $CreateSystemsDir -or ($WorkspaceMode -eq "multi_project_systems")
+$ShouldCreateProjectMap = ($WorkspaceMode -ne "single_project") -or $ShouldCreateWorkspaceAgents -or $ShouldCreateSystemsDir
+$WorkspaceLayerEnabled = $ShouldCreateProjectMap -or $ShouldCreateWorkspaceAgents -or $ShouldCreateSystemsDir
+
+if ($WorkspaceMode -eq "single_project" -and ($CreateWorkspaceAgents -or $CreateSystemsDir)) {
+    Write-Host "single_project mode usually does not need workspace-layer files; creating explicitly requested files anyway."
+}
+
 if (!(Test-Path -LiteralPath $WorkspacePath)) {
     if ($DryRun) {
-        $Workspace = [System.IO.Path]::GetFullPath($WorkspacePath)
         Write-Host "[dry-run] Would create workspace directory $Workspace"
     } else {
         New-Item -ItemType Directory -Path $WorkspacePath | Out-Null
-        $Workspace = (Resolve-Path -LiteralPath $WorkspacePath).Path
     }
-} else {
-    $Workspace = (Resolve-Path -LiteralPath $WorkspacePath).Path
 }
 
 if ($DryRun) {
@@ -57,25 +85,71 @@ function Copy-IfMissing($Source, $Destination) {
     }
 }
 
-$DocsTarget = Join-Path $Workspace "docs"
-Ensure-Directory $DocsTarget
+function Write-JsonIfMissing($Destination, $Payload) {
+    if (!(Test-Path -LiteralPath $Destination)) {
+        if ($DryRun) {
+            Write-Host "[dry-run] Would create $Destination"
+        } else {
+            $Json = $Payload | ConvertTo-Json -Depth 8
+            [System.IO.File]::WriteAllText($Destination, ($Json + [Environment]::NewLine), [System.Text.Encoding]::UTF8)
+            Write-Host "Created $Destination"
+        }
+    } else {
+        Write-Host "Skipped existing $Destination"
+    }
+}
 
-Copy-IfMissing (Join-Path $WorkspaceTemplates "docs\WORKSPACE_PROJECT_MAP.md") (Join-Path $DocsTarget "WORKSPACE_PROJECT_MAP.md")
+$DefaultGitName = Get-PreferredGitValue @("config", "--global", "user.name") "AI Assistant"
+$DefaultGitEmail = Get-PreferredGitValue @("config", "--global", "user.email") "ai-assistant@example.local"
 
-if ($CreateWorkspaceAgents) {
+$WorkspaceConfig = [ordered]@{
+    schema_version = 1
+    workspace_name = $WorkspaceName
+    root_path = $Workspace
+    workspace_mode = $WorkspaceMode
+    workspace_layer = [ordered]@{
+        enabled = $WorkspaceLayerEnabled
+        agents_required = $ShouldCreateWorkspaceAgents
+        project_map_required = $ShouldCreateProjectMap
+        systems_dir_required = $ShouldCreateSystemsDir
+        git_repo = $InitGit.IsPresent
+    }
+    git_profiles = [ordered]@{
+        default = [ordered]@{
+            name = $DefaultGitName
+            email = $DefaultGitEmail
+        }
+    }
+    repos = @()
+}
+
+Write-JsonIfMissing (Join-Path $Workspace "workspace.config.json") $WorkspaceConfig
+
+if ($ShouldCreateProjectMap -or $ShouldCreateSystemsDir) {
+    $DocsTarget = Join-Path $Workspace "docs"
+    Ensure-Directory $DocsTarget
+
+    if ($ShouldCreateProjectMap) {
+        Copy-IfMissing (Join-Path $WorkspaceTemplates "docs\WORKSPACE_PROJECT_MAP.md") (Join-Path $DocsTarget "WORKSPACE_PROJECT_MAP.md")
+    }
+
+    if ($ShouldCreateSystemsDir) {
+        Ensure-Directory (Join-Path $DocsTarget "systems")
+    } elseif (Test-Path -LiteralPath (Join-Path $DocsTarget "systems")) {
+        Write-Host "Directory exists $(Join-Path $DocsTarget 'systems')"
+    } else {
+        Write-Host "Skipped docs/systems (use -CreateSystemsDir or multi_project_systems mode to create it)"
+    }
+} else {
+    Write-Host "Skipped workspace docs (single_project mode does not require workspace-layer files by default)"
+}
+
+if ($ShouldCreateWorkspaceAgents) {
     Copy-IfMissing (Join-Path $Templates "WORKSPACE_AGENTS.md") (Join-Path $Workspace "AGENTS.md")
 } elseif (Test-Path -LiteralPath (Join-Path $Workspace "AGENTS.md")) {
     Write-Host "Workspace AGENTS.md already exists"
 } else {
-    Write-Host "Skipped workspace AGENTS.md (use -CreateWorkspaceAgents to create it)"
-}
-
-if ($CreateSystemsDir) {
-    Ensure-Directory (Join-Path $DocsTarget "systems")
-} elseif (Test-Path -LiteralPath (Join-Path $DocsTarget "systems")) {
-    Write-Host "Directory exists $(Join-Path $DocsTarget 'systems')"
-} else {
-    Write-Host "Skipped docs/systems (use -CreateSystemsDir to create it)"
+    Write-Host "Skipped workspace AGENTS.md (use -CreateWorkspaceAgents or multi_project_systems mode to create it)"
 }
 
 if ($InitGit) {
@@ -98,12 +172,12 @@ if ($InitGit) {
 
             $userName = git config user.name
             if (!$userName) {
-                git config user.name "AI Assistant"
+                git config user.name $DefaultGitName
             }
 
             $userEmail = git config user.email
             if (!$userEmail) {
-                git config user.email "ai-assistant@example.local"
+                git config user.email $DefaultGitEmail
             }
 
             git status
@@ -117,8 +191,8 @@ Write-Host ""
 if ($DryRun) {
     Write-Host "[dry-run] Preview completed for workspace $Workspace"
     Write-Host "[dry-run] No files were changed."
-    Write-Host "Next: rerun without -DryRun to initialize workspace routing files."
+    Write-Host "Next: rerun without -DryRun to initialize workspace routing files and workspace.config.json."
 } else {
     Write-Host "Workspace takeover files initialized at $Workspace"
-    Write-Host "Next: fill docs/WORKSPACE_PROJECT_MAP.md, add docs/systems/<system>.md when cross-repo systems exist, and run init-agent-project for each real project repo."
+    Write-Host "Next: edit workspace.config.json, fill docs/WORKSPACE_PROJECT_MAP.md when created, add docs/systems/<system>.md when needed, then run test-workspace-readiness before entering project repos."
 }

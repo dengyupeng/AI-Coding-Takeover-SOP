@@ -27,6 +27,7 @@ WORKSPACE -> PROJECT -> SYSTEM
 ```text
 Code/
   AGENTS.md
+  workspace.config.json
   AI-Coding-Takeover-SOP/
   docs/
     WORKSPACE_PROJECT_MAP.md
@@ -40,6 +41,7 @@ Code/
 - 哪些项目彼此独立。
 - 哪些项目属于同一业务系统。
 - 接手某类任务时，应该进入哪个仓库。
+- 各仓库预期使用哪个 Git 身份。
 
 ### 1.2 Project Layer
 
@@ -126,7 +128,27 @@ project-root/
 
 ## 5. 推荐文件
 
-### 5.1 工作区项目地图
+### 5.1 工作区机器配置
+
+推荐创建：
+
+```text
+Code/workspace.config.json
+```
+
+可用 `WORKSPACE_CONFIG.md` 理解字段结构，或用 `init-agent-workspace` 自动生成初始文件。
+
+它应该至少包含：
+
+- 工作区模式
+- 工作区层是否启用
+- 是否要求 `AGENTS.md`
+- 是否要求 `docs/WORKSPACE_PROJECT_MAP.md`
+- 是否要求 `docs/systems/`
+- 可复用 `git_profiles`
+- 工作区内仓库列表
+
+### 5.2 工作区项目地图
 
 推荐创建：
 
@@ -147,7 +169,7 @@ Code/docs/WORKSPACE_PROJECT_MAP.md
 - 当前负责人或接手状态
 - 备注
 
-### 5.2 系统关系文档
+### 5.3 系统关系文档
 
 对于多仓协作系统，推荐创建：
 
@@ -184,10 +206,11 @@ WORKSPACE INTAKE -> IDENTIFY TARGET PROJECT OR SYSTEM -> ENTER RELEVANT REPO -> 
 先做：
 
 1. 读取工作区 `AGENTS.md`。
-2. 读取 `docs/WORKSPACE_PROJECT_MAP.md`，如果存在。
-3. 如为跨仓系统任务，读取对应 `docs/systems/<system>.md`。
-4. 确认当前任务属于哪个项目或哪个系统。
-5. 只进入相关仓库继续项目级接管。
+2. 读取 `workspace.config.json`，如果存在。
+3. 读取 `docs/WORKSPACE_PROJECT_MAP.md`，如果存在。
+4. 如为跨仓系统任务，读取对应 `docs/systems/<system>.md`。
+5. 确认当前任务属于哪个项目或哪个系统。
+6. 只进入相关仓库继续项目级接管。
 
 ### 6.2 单仓任务
 
@@ -234,7 +257,8 @@ READ SYSTEM DOC -> SPLIT FE/BE TASKS -> EXECUTE REPO BY REPO -> VERIFY INTEGRATI
 3. 当前项目仓库的 `docs/00_AI_WORKBOOK.md`。
 4. 当前系统关系文档。
 5. 工作区项目地图。
-6. 通用 SOP 包规范。
+6. `workspace.config.json`。
+7. 通用 SOP 包规范。
 
 如果冲突，必须明确指出，不能自行拍板覆盖。
 
@@ -250,6 +274,7 @@ READ SYSTEM DOC -> SPLIT FE/BE TASKS -> EXECUTE REPO BY REPO -> VERIFY INTEGRATI
 
 一个多项目工作区达到“可被 AI 稳定接管”的最低标准：
 
+- [ ] 工作区有 `workspace.config.json`。
 - [ ] 工作区有 `AGENTS.md`。
 - [ ] 工作区有 `docs/WORKSPACE_PROJECT_MAP.md`。
 - [ ] 每个活跃项目仓库有自己的项目级接管文件。
@@ -257,4 +282,4 @@ READ SYSTEM DOC -> SPLIT FE/BE TASKS -> EXECUTE REPO BY REPO -> VERIFY INTEGRATI
 - [ ] AI 知道当前任务属于工作区层、项目层还是系统层。
 - [ ] Git 操作只在具体仓库执行。
 
-如果未达到，优先补地图和系统关系，再继续跨仓任务。
+如果未达到，优先补 `workspace.config.json`、地图和系统关系，再继续跨仓任务。

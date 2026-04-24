@@ -2,6 +2,12 @@
 
 ## 2026-04-24
 
+- Added `specification/WORKSPACE_CONFIG.md` for machine-readable workspace mode, repo inventory, and Git profile configuration.
+- Added `scripts/test-workspace-readiness.ps1` and `scripts/test-workspace-readiness.sh` for read-only workspace routing checks.
+- Expanded workspace initialization so `init-agent-workspace` always creates `workspace.config.json` and supports explicit workspace modes.
+- Updated workspace templates and specs to treat `workspace.config.json` as the machine-readable workspace fact source.
+- Updated README, usage docs, quick reference, playbook, file index, specification index, manifest, version records, evolution history, and package hashes for `0.12.0`.
+- Bumped package version to `0.12.0`.
 - Added `templates/WORKSPACE_AGENTS.md` as the workspace-level `AGENTS.md` template.
 - Added `templates/workspace/docs/WORKSPACE_PROJECT_MAP.md` as the workspace-map initialization template.
 - Added `scripts/init-agent-workspace.ps1` and `scripts/init-agent-workspace.sh` for dedicated workspace-layer initialization.

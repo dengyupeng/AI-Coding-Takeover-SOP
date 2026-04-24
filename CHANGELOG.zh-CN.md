@@ -2,6 +2,12 @@
 
 ## 2026-04-24
 
+- 新增 `specification/WORKSPACE_CONFIG.md`，定义机器可读的工作区模式、仓库清单和 Git profile 配置。
+- 新增 `scripts/test-workspace-readiness.ps1` 和 `scripts/test-workspace-readiness.sh`，提供只读的工作区接管健康检查。
+- 扩展 `init-agent-workspace`：始终创建 `workspace.config.json`，并正式支持工作区模式。
+- 更新工作区模板和规范，明确 `workspace.config.json` 是工作区级机器事实源。
+- 为 `0.12.0` 更新 README、使用手册、速查、Playbook、文件说明索引、specification 索引、manifest、版本记录、进化历史和包哈希。
+- 将包版本升级到 `0.12.0`。
 - 新增 `templates/WORKSPACE_AGENTS.md`，作为工作区级 `AGENTS.md` 模板。
 - 新增 `templates/workspace/docs/WORKSPACE_PROJECT_MAP.md`，作为工作区地图初始化模板。
 - 新增 `scripts/init-agent-workspace.ps1` 和 `scripts/init-agent-workspace.sh`，用于独立初始化工作区层文档。

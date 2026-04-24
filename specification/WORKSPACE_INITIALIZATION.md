@@ -14,6 +14,7 @@
 - 工作区初始化不是项目初始化。
 - 工作区层默认不承载项目级 `docs/00-10`。
 - 工作区层是可选能力，只在多项目导航或跨仓协作场景下启用。
+- `workspace.config.json` 应作为工作区级机器事实源。
 
 ## 1. 什么时候用这份规范
 
@@ -54,6 +55,7 @@ project-root -> AGENTS.md / HANDOFF.md / WORK_REPORT.md / tasks.json / progress.
 
 推荐最小工作区层：
 
+- `workspace.config.json`，记录工作区模式、仓库列表和 Git 身份配置。
 - `AGENTS.md`，说明这是工作区入口，不是项目根目录。
 - `docs/WORKSPACE_PROJECT_MAP.md`，记录有哪些项目、各自路径和类型。
 
@@ -67,6 +69,7 @@ project-root -> AGENTS.md / HANDOFF.md / WORK_REPORT.md / tasks.json / progress.
 
 推荐工作区层：
 
+- `workspace.config.json`
 - `AGENTS.md`
 - `docs/WORKSPACE_PROJECT_MAP.md`
 - `docs/systems/`
@@ -76,22 +79,38 @@ project-root -> AGENTS.md / HANDOFF.md / WORK_REPORT.md / tasks.json / progress.
 
 ## 4. 当前脚本的默认输出
 
-当前工作区初始化脚本默认只创建：
+当前工作区初始化脚本默认总会创建：
 
 ```text
 workspace-root/
-  docs/
-    WORKSPACE_PROJECT_MAP.md
+  workspace.config.json
 ```
 
-以下内容为可选开关：
+根据模式和开关，再决定是否创建：
+
+```text
+workspace-root/
+  AGENTS.md
+  docs/
+    WORKSPACE_PROJECT_MAP.md
+    systems/
+```
+
+模式规则：
+
+- `single_project`：默认只创建 `workspace.config.json`
+- `multi_project_independent`：默认创建 `workspace.config.json` 和 `docs/WORKSPACE_PROJECT_MAP.md`
+- `multi_project_systems`：默认创建 `workspace.config.json`、`AGENTS.md`、`docs/WORKSPACE_PROJECT_MAP.md`、`docs/systems/`
+
+以下内容仍可显式开关：
 
 - `AGENTS.md`：使用 `-CreateWorkspaceAgents` / `--create-workspace-agents`
 - `docs/systems/`：使用 `-CreateSystemsDir` / `--create-systems-dir`
 
 原因：
 
-- `WORKSPACE_PROJECT_MAP.md` 是最小工作区路由入口。
+- `workspace.config.json` 是最小机器入口。
+- `WORKSPACE_PROJECT_MAP.md` 是最小人工路由入口。
 - `AGENTS.md` 和 `docs/systems/` 很常用，但不是每个工作区都需要。
 
 ## 5. 工作区初始化脚本绝不能默认创建的内容
@@ -148,6 +167,7 @@ workspace-root/
 当前 `init-agent-workspace` 支持：
 
 - `-WorkspacePath` / `--workspace-path`
+- `-WorkspaceMode` / `--workspace-mode`
 - `-DryRun` / `--dry-run`
 - `-InitGit` / `--init-git`
 - `-CreateWorkspaceAgents` / `--create-workspace-agents`
@@ -155,6 +175,7 @@ workspace-root/
 
 其中：
 
+- `-WorkspaceMode`：支持 `single_project`、`multi_project_independent`、`multi_project_systems`
 - `-DryRun`：只预览动作，不写文件。
 - `-InitGit`：默认关闭。
 - `-CreateWorkspaceAgents`：默认关闭，按需创建工作区入口 `AGENTS.md`。
@@ -179,11 +200,13 @@ workspace-root/
 
 工作区层初始化完成后，至少做这些事：
 
-1. 填写 `docs/WORKSPACE_PROJECT_MAP.md`。
-2. 确认哪些目录是真实项目，哪些只是资料或依赖目录。
-3. 对存在跨仓关系的系统建立 `docs/systems/<system>.md`。
-4. 明确哪些项目已完成项目级初始化，哪些还没有。
-5. 后续单仓任务只进入对应项目，不在工作区层直接改业务代码。
+1. 编辑 `workspace.config.json`，确认工作区模式、`git_profiles`、`repos` 和 `takeover_enabled`。
+2. 填写 `docs/WORKSPACE_PROJECT_MAP.md`，如果当前模式需要它。
+3. 确认哪些目录是真实项目，哪些只是资料或依赖目录。
+4. 对存在跨仓关系的系统建立 `docs/systems/<system>.md`。
+5. 明确哪些项目已完成项目级初始化，哪些还没有。
+6. 运行 `test-workspace-readiness`，确认工作区层状态可被其他模型稳定接手。
+7. 后续单仓任务只进入对应项目，不在工作区层直接改业务代码。
 
 ## 10. 已有混放文档时的处理
 
@@ -207,6 +230,7 @@ workspace-root/
 
 未来工作区初始化脚本至少应满足：
 
+- [ ] 默认创建 `workspace.config.json`
 - [ ] 默认不创建项目级 `docs/00-10`
 - [ ] 默认不触碰子项目仓库
 - [ ] 支持 `DryRun`
@@ -214,3 +238,4 @@ workspace-root/
 - [ ] 工作区 Git 初始化默认关闭
 - [ ] 可选创建 `docs/systems/`
 - [ ] 初始化后的文件能直接支撑 `MULTI_PROJECT_WORKSPACE.md` 的读取顺序
+- [ ] 能与工作区级健康检查脚本配套使用

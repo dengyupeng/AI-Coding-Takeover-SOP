@@ -321,6 +321,28 @@ AI 接管编码 SOP 本身会持续变化。只看最终文件，后来的 AI �
 - `init-agent-project` 不应继续膨胀成“项目 + 工作区通吃”的脚本。
 - 包完整性检查如果长期使用 Bash，也必须跟 manifest 对齐，否则将来每次发版都会悄悄失真。
 
+### 0.12.0：把工作区配置和健康检查接上
+
+在 `0.11.0` 有了工作区初始化脚本后，新的真实问题变成了：
+
+- 工作区层到底该如何声明“我是单项目、多个独立项目，还是多仓系统”。
+- 多仓库 Git 身份应该放在哪个统一入口里。
+- 其他模型或编辑器接手时，如何不用重扫所有 Markdown，就先知道工作区边界和 repo 路由。
+
+采用：
+
+- 新增 `WORKSPACE_CONFIG.md`，正式定义 `workspace.config.json`。
+- 让 `init-agent-workspace` 始终创建 `workspace.config.json`，并支持 `WorkspaceMode`。
+- 新增 `test-workspace-readiness.ps1` 和 `.sh`，只读检查工作区模式、工作区文件、repo 路径、Git profiles、repo-local Git 身份、系统文档和误放的项目文档。
+- 把 `workspace.config.json` 明确成后续接管器的机器事实源。
+
+关键判断：
+
+- 只靠 Markdown 很难稳定驱动工作区脚本、Git 账号映射和后续接管器。
+- 工作区健康检查必须是只读检查，不能边检查边帮用户改子仓库。
+- Git 仓库检测不能只看“是否在某个 work tree 里”，否则父仓库里的普通目录会被误判成独立仓库；仓库根路径必须比对到位。
+- 先把工作区模式、repo 清单和 Git profile 收到一个机器事实源里，后面的生成式接管器才有稳定输入。
+
 ## 外部资料吸收情况
 
 ### `agent-skills-main`

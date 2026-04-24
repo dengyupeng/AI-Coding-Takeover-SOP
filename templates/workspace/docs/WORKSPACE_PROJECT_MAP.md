@@ -4,6 +4,8 @@ This file is the workspace-level routing map.
 
 It is not a project requirements document and not a project progress log.
 
+Keep this file aligned with `workspace.config.json` when that config exists. The JSON file is the machine-readable source for scripts; this Markdown map is the human-readable route summary.
+
 Use it to answer:
 
 1. Which projects exist in this workspace.

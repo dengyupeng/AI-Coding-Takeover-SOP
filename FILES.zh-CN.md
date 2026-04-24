@@ -49,6 +49,7 @@
 | `AGENT_CONTINUITY.md` | 中途接手、模型切换、session 失忆的恢复规范。 |
 | `PROJECT_DOCS_SYSTEM.md` | 项目级 `docs/00-10` 文档体系规范。 |
 | `CONTEXT_RETRIEVAL.md` | 上下文分层检索、渐进式披露和长期记忆边界规范。 |
+| `WORKSPACE_CONFIG.md` | 工作区级机器配置规范。定义 `workspace.config.json`、工作区模式、Git profiles 和仓库清单。 |
 | `WORKSPACE_INITIALIZATION.md` | 工作区层初始化规范。明确什么时候需要工作区级文档、默认创建哪些文件，以及未来工作区初始化脚本的边界。 |
 | `MULTI_PROJECT_WORKSPACE.md` | 多项目工作区、独立项目和前后端分仓系统的接管规范。 |
 | `GIT_PROJECT_SETUP.md` | Git 初始化、配置、提交、远程仓库规则。 |
@@ -99,12 +100,14 @@
 | 文件 | 作用 |
 | --- | --- |
 | `scripts/init-agent-project.ps1` | 初始化目标项目的 AI 接管文件，可选复制完整 SOP 包、初始化 Git，并支持 `-DryRun` 只预览不写入。 |
-| `scripts/init-agent-workspace.ps1` | 初始化工作区层文件，只创建工作区地图，并可选创建工作区 `AGENTS.md`、`docs/systems/` 和工作区 Git。 |
+| `scripts/init-agent-workspace.ps1` | 初始化工作区层文件。始终创建 `workspace.config.json`，并根据 `WorkspaceMode` 决定是否创建工作区地图、`AGENTS.md`、`docs/systems/` 和工作区 Git。 |
+| `scripts/test-workspace-readiness.ps1` | 只读检查工作区层是否具备稳定接管条件，覆盖 `workspace.config.json`、工作区模式、工作区文件、repo 路径、Git profiles、repo-local Git 身份和系统文档。 |
 | `scripts/test-takeover-readiness.ps1` | 只读检查目标项目是否具备 AI 接管条件，覆盖必需文件、Git、任务字段、安全规范和敏感文件风险。 |
 | `scripts/test-package-integrity.ps1` | Windows / PowerShell 下检查 SOP 包自身是否完整。 |
 | `scripts/update-package-hashes.ps1` | Windows / PowerShell 下根据 manifest 重算 `PACKAGE_HASHES.json`。 |
 | `scripts/init-agent-project.sh` | Linux/macOS / Bash 下初始化目标项目，支持 `--copy-package`、`--init-git`、`--dry-run`。 |
-| `scripts/init-agent-workspace.sh` | Linux/macOS / Bash 下初始化工作区层文件，支持 `--create-workspace-agents`、`--create-systems-dir`、`--init-git`、`--dry-run`。 |
+| `scripts/init-agent-workspace.sh` | Linux/macOS / Bash 下初始化工作区层文件，支持 `--workspace-mode`、`--create-workspace-agents`、`--create-systems-dir`、`--init-git`、`--dry-run`。 |
+| `scripts/test-workspace-readiness.sh` | Linux/macOS / Bash 下只读检查工作区层是否具备稳定接管条件。 |
 | `scripts/test-takeover-readiness.sh` | Linux/macOS / Bash 下只读检查目标项目是否具备 AI 接管条件。 |
 | `scripts/test-package-integrity.sh` | Linux/macOS / Bash 下检查 SOP 包自身是否完整。 |
 | `scripts/update-package-hashes.sh` | Linux/macOS / Bash 下根据 manifest 重算 `PACKAGE_HASHES.json`。 |
@@ -144,6 +147,7 @@ Linux/macOS 初始化和检查：
 ```bash
 bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project --copy-package --init-git --dry-run
 bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project --copy-package --init-git
+bash ./AI-Coding-Takeover-SOP/scripts/test-workspace-readiness.sh --workspace-path ./Code
 bash ./AI-Coding-Takeover-SOP/scripts/test-takeover-readiness.sh --target-path ./your-project
 bash ./AI-Coding-Takeover-SOP/scripts/test-package-integrity.sh --package-path ./AI-Coding-Takeover-SOP
 bash ./AI-Coding-Takeover-SOP/scripts/update-package-hashes.sh --package-path ./AI-Coding-Takeover-SOP
@@ -152,13 +156,19 @@ bash ./AI-Coding-Takeover-SOP/scripts/update-package-hashes.sh --package-path ./
 初始化工作区层：
 
 ```powershell
-.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -WorkspaceMode multi_project_systems -CreateWorkspaceAgents -CreateSystemsDir
 ```
 
 预览工作区初始化动作：
 
 ```powershell
-.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir -DryRun
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -WorkspaceMode multi_project_systems -CreateWorkspaceAgents -CreateSystemsDir -DryRun
+```
+
+检查工作区接管健康状态：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\test-workspace-readiness.ps1 -WorkspacePath E:\2026\Code
 ```
 
 ## skills/ 目录

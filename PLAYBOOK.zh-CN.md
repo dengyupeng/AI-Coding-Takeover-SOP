@@ -19,20 +19,23 @@
 先初始化工作区层，而不是直接把工作区根目录当成项目根目录：
 
 ```powershell
-.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -WorkspaceMode multi_project_systems -CreateWorkspaceAgents -CreateSystemsDir
 ```
 
 如果想先预览：
 
 ```powershell
-.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir -DryRun
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -WorkspaceMode multi_project_systems -CreateWorkspaceAgents -CreateSystemsDir -DryRun
 ```
 
 ### 完成标准
 
+- [ ] 工作区已有 `workspace.config.json`
 - [ ] 工作区已有 `docs/WORKSPACE_PROJECT_MAP.md`
 - [ ] 需要时已有 `AGENTS.md`
 - [ ] 需要时已有 `docs/systems/`
+- [ ] 已编辑 `workspace.config.json`，填入模式、repos、git profiles 和 `takeover_enabled`
+- [ ] 已运行 `test-workspace-readiness`
 - [ ] 没有在工作区根目录生成项目级 `docs/00-10`
 - [ ] 后续按真实仓库逐个执行项目级初始化
 

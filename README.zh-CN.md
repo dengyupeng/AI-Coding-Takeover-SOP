@@ -79,20 +79,27 @@ bash ./AI-Coding-Takeover-SOP/scripts/test-package-integrity.sh --package-path .
 初始化工作区层文档：
 
 ```powershell
-.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -WorkspaceMode multi_project_systems -CreateWorkspaceAgents -CreateSystemsDir
 ```
 
 预演工作区初始化：
 
 ```powershell
-.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir -DryRun
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -WorkspaceMode multi_project_systems -CreateWorkspaceAgents -CreateSystemsDir -DryRun
+```
+
+检查工作区层是否已具备稳定接管条件：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\test-workspace-readiness.ps1 -WorkspacePath E:\2026\Code
 ```
 
 Linux/macOS：
 
 ```bash
-bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --create-workspace-agents --create-systems-dir --dry-run
-bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --create-workspace-agents --create-systems-dir
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --workspace-mode multi_project_systems --create-workspace-agents --create-systems-dir --dry-run
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --workspace-mode multi_project_systems --create-workspace-agents --create-systems-dir
+bash ./AI-Coding-Takeover-SOP/scripts/test-workspace-readiness.sh --workspace-path ./Code
 ```
 
 更新 SOP 包后重算哈希：
@@ -208,8 +215,14 @@ project-root/
 - 项目层：单个仓库自己的接管文件、Git 和日常任务
 - 系统层：前后端分仓或多仓系统的联调关系
 
+其中工作区层现在有两个固定入口：
+
+- `workspace.config.json`：机器可读事实源，给脚本和后续接管器使用
+- `docs/WORKSPACE_PROJECT_MAP.md`：人类可读地图，给 AI 和维护者快速理解使用
+
 对应规范见：
 
+- `specification/WORKSPACE_CONFIG.md`
 - `specification/WORKSPACE_INITIALIZATION.md`
 - `specification/MULTI_PROJECT_WORKSPACE.md`
 - `specification/WORKSPACE_PROJECT_MAP_TEMPLATE.md`

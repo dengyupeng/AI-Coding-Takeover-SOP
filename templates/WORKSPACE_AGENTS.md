@@ -17,8 +17,9 @@ Use this file to decide:
 Before editing anything from the workspace root, read:
 
 1. `AGENTS.md`
-2. `docs/WORKSPACE_PROJECT_MAP.md`, if present
-3. `docs/systems/<system>.md`, if the task spans multiple repos
+2. `workspace.config.json`, if present
+3. `docs/WORKSPACE_PROJECT_MAP.md`, if present
+4. `docs/systems/<system>.md`, if the task spans multiple repos
 
 If the full SOP package exists in this workspace, also read when relevant:
 
@@ -31,6 +32,7 @@ When starting from the workspace root:
 
 ```text
 Read AGENTS.md and docs/WORKSPACE_PROJECT_MAP.md.
+Check workspace.config.json first when it exists so mode, repo paths, and git profiles are not guessed.
 If the task spans multiple repos, read the relevant docs/systems/<system>.md.
 Do not edit code yet.
 Produce a workspace intake summary with target repo or system, git boundaries, risks, blockers, and safest next step.
