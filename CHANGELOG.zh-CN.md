@@ -2,6 +2,17 @@
 
 ## 2026-04-24
 
+- 新增 `EVOLUTION_BACKLOG.zh-CN.md`，用于记录暂未进入主规范的未来能力候选。
+- 新增 `specification/WORKSPACE_INITIALIZATION.md`，用于定义工作区层初始化边界、默认输出和未来脚本要求。
+- 为 `0.10.0` 更新 README、specification 索引、文件说明索引、manifest、版本记录、进化历史和包哈希。
+- 将包版本升级到 `0.10.0`。
+- 新增 `specification/CONTEXT_RETRIEVAL.md`，用于分层上下文加载、渐进式披露和长期记忆边界。
+- 新增 `specification/SUBAGENT_TEMPLATE.md`，用于窄职责、证据驱动的子代理定义。
+- 为 `0.9.2` 和 `0.9.3` 更新连续性、项目文档体系、安全规范、README、specification 索引、文件说明索引、manifest、版本记录、进化历史和包哈希。
+- 将包版本升级到 `0.9.3`。
+- 新增 `specification/HANDOFF_PATTERNS.md`，用于标准任务交接、QA 通过 / 打回、升级、阶段门禁、Sprint 和事故交接。
+- 为 `0.9.1` 更新 README、specification 索引、文件说明索引、manifest、版本记录、进化历史和包哈希。
+- 将包版本升级到 `0.9.1`。
 - 新增 `specification/MULTI_PROJECT_WORKSPACE.md`，用于多个仓库、独立项目与前后端分仓系统的工作区级接管。
 - 新增 `specification/WORKSPACE_PROJECT_MAP_TEMPLATE.md`，用于维护工作区项目地图和路由入口。
 - 新增 `specification/SYSTEM_RELATION_TEMPLATE.md`，用于维护跨仓系统的契约、联调顺序和兼容性记录。

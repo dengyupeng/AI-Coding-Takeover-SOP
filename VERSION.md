@@ -7,10 +7,10 @@ Use `CHANGELOG.md` for detailed change history. Use this file for release/versio
 ## Current Version
 
 ```text
-0.9.0
+0.10.0
 ```
 
-Status: multi-project workspace takeover release
+Status: workspace initialization planning and evolution backlog release
 
 Release date: 2026-04-24
 
@@ -27,6 +27,70 @@ MAJOR.MINOR.PATCH
 - `PATCH`: Fixes, wording improvements, prompt improvements, small template adjustments, typo fixes.
 
 ## Release Records
+
+### 0.10.0 - 2026-04-24
+
+Workspace initialization planning and evolution backlog release.
+
+Includes:
+
+- Added `EVOLUTION_BACKLOG.zh-CN.md`.
+- Added `specification/WORKSPACE_INITIALIZATION.md`.
+- Split future advanced-capability candidates out of the main specifications into a dedicated backlog document.
+- Formalized the workspace-initialization boundary: workspace setup is optional, separate from project setup, and should not generate project-level `docs/00-10` by default.
+- Updated README, specification index, file index, manifest, changelog, evolution history, and package hashes.
+
+Notes:
+
+- This release intentionally defines the rules first; it does not yet add a dedicated workspace initialization script.
+- If a future `init-agent-workspace` is added, it should remain separate from `init-agent-project`.
+
+### 0.9.3 - 2026-04-24
+
+Subagent template release.
+
+Includes:
+
+- Added `specification/SUBAGENT_TEMPLATE.md`.
+- Added a reusable template for narrow, evidence-driven subagent delegation.
+- Updated README, specification index, file index, manifest, changelog, evolution history, and package hashes.
+
+Notes:
+
+- This template is intentionally lightweight and tool-neutral.
+- It is meant for your own specialized project agents or orchestrated helper roles, not a giant role library.
+
+### 0.9.2 - 2026-04-24
+
+Context retrieval release.
+
+Includes:
+
+- Added `specification/CONTEXT_RETRIEVAL.md`.
+- Formalized layered context retrieval: entrypoints first, working set second, deep context last.
+- Added long-term memory boundary guidance for sensitive information.
+- Updated continuity, project docs, safety rules, manifest, and indexes.
+
+Notes:
+
+- This release absorbs the useful part of persistent-memory systems without making the SOP depend on any specific plugin.
+- Reading more documents is not inherently better; the goal is minimum sufficient context.
+
+### 0.9.1 - 2026-04-24
+
+Handoff patterns release.
+
+Includes:
+
+- Added `specification/HANDOFF_PATTERNS.md`.
+- Added reusable patterns for task handoff, QA pass/fail, escalation, phase gates, sprint handoff, and incident handoff.
+- Clarified that `HANDOFF.md` remains the project-wide current-state entrypoint, while event-specific handoffs should use structured patterns.
+- Updated README, specification index, file index, manifest, changelog, evolution history, and package hashes.
+
+Notes:
+
+- This release improves long-running multi-agent coordination without changing project initialization templates.
+- The default escalation rule is now explicit: stop and escalate after 3 failed attempts on the same problem.
 
 ### 0.9.0 - 2026-04-24
 
@@ -281,8 +345,8 @@ Notes:
 
 ## Next Version Candidates
 
-Potential `0.9.0` improvements:
+Potential `0.11.0` improvements:
 
-- Add first tech-stack-specific skill.
-- Add English playbook if needed.
-- Add Linux/macOS Bash syntax verification in CI or a portable validation environment.
+- Add a dedicated workspace initialization script.
+- Add the first tech-stack-specific skill.
+- Add migration guidance for mixed workspace/project documentation when needed.

@@ -18,12 +18,16 @@
 - `ENGINEERING_RULES.md`：统一工程规则，约束 agent 和人工开发行为。
 - `AGENT_CONTINUITY.md`：中途接手、模型切换、session 失忆的恢复规范。
 - `PROJECT_DOCS_SYSTEM.md`：项目级 `docs/` 文档体系规范。
+- `CONTEXT_RETRIEVAL.md`：上下文分层检索、渐进式披露和长期记忆边界规范。
+- `WORKSPACE_INITIALIZATION.md`：工作区层初始化规范，明确什么时候需要工作区级文档，以及未来工作区初始化脚本应创建哪些文件。
 - `MULTI_PROJECT_WORKSPACE.md`：多项目工作区和前后端分仓系统接管规范。
 - `GIT_PROJECT_SETUP.md`：项目 Git 初始化、配置、提交和远程规则。
+- `HANDOFF_PATTERNS.md`：标准任务交接、QA 打回、升级、阶段门禁和事故交接模式。
 - `PERMISSIONS_AND_SAFETY.md`：权限边界、安全检查、验收门禁、人工介入和环境隔离规则。
 - `LONG_RUNNING_AGENT.md`：长时间运行 AI 开发系统规范。
 - `Ai-Coding-Sop.md`：通用 AI 编码协作 SOP，适合首次建项或调整协作规范时参考。
 - `PROJECT_AGENTS_TEMPLATE.md`：可复制到项目根目录的项目级 `AGENTS.md` 模板。
+- `SUBAGENT_TEMPLATE.md`：可复用子代理模板。
 - `WORKSPACE_PROJECT_MAP_TEMPLATE.md`：工作区项目地图模板。
 - `SYSTEM_RELATION_TEMPLATE.md`：前后端分仓或多仓系统关系模板。
 - `SPEC_TEMPLATE.md`：需求规格模板，用于新项目、新功能或较大改动。

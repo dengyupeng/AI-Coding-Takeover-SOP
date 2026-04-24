@@ -2,6 +2,17 @@
 
 ## 2026-04-24
 
+- Added `EVOLUTION_BACKLOG.zh-CN.md` to track future capabilities that are not yet part of the main package rules.
+- Added `specification/WORKSPACE_INITIALIZATION.md` to define workspace-level initialization boundaries, default outputs, and future script requirements.
+- Updated README, specification index, file index, manifest, version records, evolution history, and package hashes for `0.10.0`.
+- Bumped package version to `0.10.0`.
+- Added `specification/CONTEXT_RETRIEVAL.md` for layered context loading, progressive disclosure, and long-term memory boundaries.
+- Added `specification/SUBAGENT_TEMPLATE.md` for narrow, evidence-driven subagent definitions.
+- Updated continuity, docs-system, safety rules, README, specification index, file index, manifest, version records, evolution history, and package hashes for `0.9.2` and `0.9.3`.
+- Bumped package version to `0.9.3`.
+- Added `specification/HANDOFF_PATTERNS.md` for structured task handoff, QA pass/fail, escalation, phase gate, sprint, and incident handoff patterns.
+- Updated README, specification index, file index, manifest, version records, evolution history, and package hashes for `0.9.1`.
+- Bumped package version to `0.9.1`.
 - Added `specification/MULTI_PROJECT_WORKSPACE.md` for workspace-level takeover across multiple repos, independent projects, and frontend/backend split systems.
 - Added `specification/WORKSPACE_PROJECT_MAP_TEMPLATE.md` for workspace-wide project inventory and routing.
 - Added `specification/SYSTEM_RELATION_TEMPLATE.md` for cross-repo system contracts, integration order, and compatibility notes.

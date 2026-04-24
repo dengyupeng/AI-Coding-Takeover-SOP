@@ -9,6 +9,7 @@ Copy this directory into a new or existing project when you want an AI coding ag
 中文一页速查见 `QUICK_REFERENCE.zh-CN.md`.
 中文文件说明索引见 `FILES.zh-CN.md`.
 中文进化历史见 `EVOLUTION_HISTORY.zh-CN.md`.
+中文进化候选池见 `EVOLUTION_BACKLOG.zh-CN.md`.
 Package version record: `VERSION.md`.
 Chinese version record: `VERSION.zh-CN.md`.
 
@@ -22,15 +23,19 @@ It gives a project:
 - A workspace/project/system takeover model for multi-repo environments.
 - A standard `docs/00-10` documentation system.
 - File-based handoff for model/tool switching.
+- Structured handoff patterns for QA pass/fail, escalation, phase gates, sprint summaries, and incident transfer.
+- Layered context retrieval rules so agents read entrypoints first, then working-set files, then deep context only when needed.
 - Long-running agent task state.
 - Git initialization and commit rules.
 - Human-facing work reports.
 - Permission boundaries, safety checks, acceptance gates, and human intervention triggers.
 - A local `skills/` folder for accumulating project-specific AI workflows.
+- A reusable subagent template for narrow, evidence-driven delegation.
 - Starter skills for browser verification, debugging, security, Git discipline, documentation decisions, and frontend UI quality.
 - Additional skills for autonomous coding loops and command allowlist safety.
 - A reusable command allowlist template for autonomous shell safety.
 - A multi-project workspace spec plus workspace-map and system-relation templates for independent repos and frontend/backend split systems.
+- A workspace-initialization spec that keeps workspace-level setup separate from project-level setup.
 - A self-improvement process so the package can evolve after real project use.
 
 ## Quick Start
@@ -98,6 +103,7 @@ AI-Coding-Takeover-SOP/
   SOP_AGENTS.md
   CHANGELOG.md
   EVOLUTION_HISTORY.zh-CN.md
+  EVOLUTION_BACKLOG.zh-CN.md
   EVOLUTION.md
   PROMPTS.md
   PACKAGE_MANIFEST.json
@@ -117,6 +123,14 @@ There are three different AGENTS-style files. They should not be confused:
 - Workspace `AGENTS.md`: lives outside this package and points the current workspace to this SOP package.
 - `SOP_AGENTS.md`: lives inside this package and governs how agents maintain and evolve the SOP package itself.
 - `templates/AGENTS.md`: copied into target projects as the project-level AI entrypoint.
+
+## Workspace Initialization Boundary
+
+Workspace-level setup is intentionally separate from project-level setup.
+
+If you need to decide whether a workspace should have its own map and system docs, or what a future workspace initializer should create, see:
+
+- `specification/WORKSPACE_INITIALIZATION.md`
 
 ## Target Project Structure
 

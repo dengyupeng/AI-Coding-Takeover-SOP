@@ -17,9 +17,11 @@
 - 长时间运行后任务状态丢失。
 - 多个 AI 工具接力时互相覆盖。
 - 没有统一的 Git、handoff、progress、report 规范。
+- 单一 `HANDOFF.md` 难以覆盖 QA 打回、升级、事故和阶段门禁这些交接场景。
 - 缺少明确的权限边界、安全检查、验收门禁和人工介入条件。
 - 缺少适合长时间自动编码的 harness 规则，以及命令 allowlist 模板和测试思路。
 - 一个工作区里同时有多个独立项目、前后端分仓项目时，AI 容易混淆边界。
+- AI 容易一次性读满所有文档，导致上下文浪费、重点丢失，甚至把敏感信息写进长期记录。
 
 ## 推荐先读
 
@@ -29,6 +31,7 @@
 - `USAGE.zh-CN.md`：中文使用手册。
 - `PLAYBOOK.zh-CN.md`：按场景执行的操作手册。
 - `EVOLUTION_HISTORY.zh-CN.md`：SOP 包进化历史和关键取舍。
+- `EVOLUTION_BACKLOG.zh-CN.md`：未来能力候选池。
 - `VERSION.md`：版本记录。
 - `VERSION.zh-CN.md`：中文版本记录。
 
@@ -106,6 +109,7 @@ AI-Coding-Takeover-SOP/
   FILES.zh-CN.md            -> 文件说明索引
   INTRO.zh-CN.md            -> 中文介绍
   EVOLUTION_HISTORY.zh-CN.md -> 包进化历史
+  EVOLUTION_BACKLOG.zh-CN.md -> 未来能力候选池
   USAGE.zh-CN.md            -> 中文使用手册
   PLAYBOOK.zh-CN.md         -> 中文场景化操作手册
   SOP_AGENTS.md             -> 维护 SOP 包自身的规则
@@ -157,6 +161,24 @@ project-root/
 - `SOP_AGENTS.md`：维护 `AI-Coding-Takeover-SOP` 包本身时使用。
 - `templates/AGENTS.md`：复制到目标项目根目录，成为项目级 AI 入口。
 
+## 分层上下文检索
+
+现在这套 SOP 明确要求：
+
+- 先读入口文件
+- 再读当前任务工作集
+- 最后才读深层背景文档
+
+对应规范见：
+
+- `specification/CONTEXT_RETRIEVAL.md`
+
+## 子代理模板
+
+如果后续要沉淀自己的专项子代理，可使用：
+
+- `specification/SUBAGENT_TEMPLATE.md`
+
 ## 多项目工作区
 
 如果你的 `Code/` 这类目录下面同时挂着多个项目，不要把它当成单一项目仓库。
@@ -169,6 +191,7 @@ project-root/
 
 对应规范见：
 
+- `specification/WORKSPACE_INITIALIZATION.md`
 - `specification/MULTI_PROJECT_WORKSPACE.md`
 - `specification/WORKSPACE_PROJECT_MAP_TEMPLATE.md`
 - `specification/SYSTEM_RELATION_TEMPLATE.md`
@@ -206,4 +229,5 @@ project-root/
 - `USAGE.zh-CN.md`：中文使用手册。
 - `PLAYBOOK.zh-CN.md`：场景化操作手册。
 - `EVOLUTION.md`：如何让 SOP 自我进化。
+- `EVOLUTION_BACKLOG.zh-CN.md`：未来能力候选池。
 - `skills/README.md`：如何沉淀自己的 skills。

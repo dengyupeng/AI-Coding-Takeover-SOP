@@ -8,6 +8,8 @@
 
 核心原则：不要依赖模型记忆。所有可恢复状态都必须落到文件、git、测试结果和明确的交接记录里。
 
+上下文恢复时，读取顺序和读取范围遵守 `CONTEXT_RETRIEVAL.md`，不要一次性加载全部文档。
+
 ## 1. Continuity Files
 
 每个需要长期维护或多人/多模型接力的项目，建议具备：
@@ -75,6 +77,12 @@ INTAKE -> INVENTORY -> RESTORE CONTEXT -> IDENTIFY NEXT SAFE TASK -> PLAN -> ACT
 - 相关接口/数据模型文档。
 - 最近相关变更记录。
 - 已确认技术决策。
+
+优先按三层读取：
+
+1. L1 入口文件。
+2. L2 当前任务工作集。
+3. L3 深层背景文档，仅在需要时读取。
 
 如果上下文冲突，以优先级处理：
 
@@ -187,6 +195,8 @@ INTAKE -> INVENTORY -> RESTORE CONTEXT -> IDENTIFY NEXT SAFE TASK -> PLAN -> ACT
 3. 查看 `git status` 和最近 commit。
 4. 复述当前状态和下一步。
 5. 等用户确认或执行低风险下一步。
+
+不要在接手时通读整个 `docs/` 或所有历史文档；先按 `CONTEXT_RETRIEVAL.md` 的渐进式披露规则恢复最小充分上下文。
 
 ## 4. Session 失效/失忆恢复流程
 

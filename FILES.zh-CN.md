@@ -29,6 +29,7 @@
 | `CHANGELOG.zh-CN.md` | 变更记录中文版。 | 中文查看 SOP 演进历史时。 | 每次修改 SOP 包后都要更新。 |
 | `FILES.zh-CN.md` | 当前文件。说明包内文件用途。 | 想快速知道每个文件干什么时。 | 新增、删除、改名文件或目录时。 |
 | `EVOLUTION_HISTORY.zh-CN.md` | SOP 包进化历史。记录版本演进、关键取舍、外部资料吸收情况和被舍弃方案。 | 想理解这套 SOP 为什么这样设计、后续 AI 接手维护本包时。 | 包演进路径、关键决策、外部资料吸收或舍弃方案变化时。 |
+| `EVOLUTION_BACKLOG.zh-CN.md` | SOP 包进化候选池。记录暂未进入主规范、但未来可能采纳的能力候选。 | 想判断某个高级能力为什么还没进主规范，或准备规划下一阶段演进时。 | 新增、调整、采纳或放弃未来候选能力时。 |
 
 ## 顶层目录
 
@@ -47,12 +48,16 @@
 | `ENGINEERING_RULES.md` | 通用工程规则，约束 AI 如何开发、验证、交付。 |
 | `AGENT_CONTINUITY.md` | 中途接手、模型切换、session 失忆的恢复规范。 |
 | `PROJECT_DOCS_SYSTEM.md` | 项目级 `docs/00-10` 文档体系规范。 |
+| `CONTEXT_RETRIEVAL.md` | 上下文分层检索、渐进式披露和长期记忆边界规范。 |
+| `WORKSPACE_INITIALIZATION.md` | 工作区层初始化规范。明确什么时候需要工作区级文档、默认创建哪些文件，以及未来工作区初始化脚本的边界。 |
 | `MULTI_PROJECT_WORKSPACE.md` | 多项目工作区、独立项目和前后端分仓系统的接管规范。 |
 | `GIT_PROJECT_SETUP.md` | Git 初始化、配置、提交、远程仓库规则。 |
+| `HANDOFF_PATTERNS.md` | 标准任务交接、QA 打回、升级、阶段门禁、Sprint 与事故交接模式。 |
 | `PERMISSIONS_AND_SAFETY.md` | 权限边界、安全检查、验收门禁、人工介入和环境隔离规则。 |
 | `LONG_RUNNING_AGENT.md` | 长时间运行 AI 开发系统规范。 |
 | `Ai-Coding-Sop.md` | 通用 AI 编码协作 SOP 原始文档，适合首次建项或调整规范时参考。 |
 | `PROJECT_AGENTS_TEMPLATE.md` | 项目级 `AGENTS.md` 的说明模板。 |
+| `SUBAGENT_TEMPLATE.md` | 可复用子代理模板。 |
 | `WORKSPACE_PROJECT_MAP_TEMPLATE.md` | 工作区项目地图模板。 |
 | `SYSTEM_RELATION_TEMPLATE.md` | 多仓系统关系模板。 |
 | `HANDOFF_TEMPLATE.md` | `HANDOFF.md` 模板。 |
@@ -187,8 +192,9 @@ bash ./AI-Coding-Takeover-SOP/scripts/update-package-hashes.sh --package-path ./
 1. `SOP_AGENTS.md`
 2. `EVOLUTION.md`
 3. `EVOLUTION_HISTORY.zh-CN.md`
-4. `FILES.zh-CN.md`
-5. `CHANGELOG.md`
+4. `EVOLUTION_BACKLOG.zh-CN.md`
+5. `FILES.zh-CN.md`
+6. `CHANGELOG.md`
 
 ## 维护规则
 
