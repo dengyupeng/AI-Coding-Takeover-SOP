@@ -300,6 +300,25 @@ READ -> SELECT -> PLAN -> IMPLEMENT -> VERIFY -> RECORD -> COMMIT -> NEXT
 
 ### 当前模型结束前
 
+先生成一个接管包，给下一个模型或编辑器最小读取顺序：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project
+```
+
+如果当前处在工作区层，而且要明确交给某个 repo 或 system：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code -FocusRepo your-project
+```
+
+输出会写到：
+
+```text
+takeover-pack/TAKEOVER_BRIEF.md
+takeover-pack/TAKEOVER_MANIFEST.json
+```
+
 ```text
 请准备模型切换交接。
 更新 HANDOFF.md、WORK_REPORT.md、progress.md（如果存在）。
@@ -311,9 +330,10 @@ READ -> SELECT -> PLAN -> IMPLEMENT -> VERIFY -> RECORD -> COMMIT -> NEXT
 
 ```text
 你正在接手另一个模型留下的项目状态。不要直接改代码。
-请读取 AGENTS.md、HANDOFF.md、WORK_REPORT.md、docs/06_PROGRESS.md、docs/08_TECH_NOTES.md，
-并检查 git status 和最近 5 条 commit。
-然后复述当前状态、风险、未提交改动和下一步建议。
+请先读取 takeover-pack/TAKEOVER_BRIEF.md。
+然后按 takeover-pack/TAKEOVER_MANIFEST.json 中的 read_order 增量读取原始文件。
+必要时再补读 optional_reads。
+最后检查 git status 和最近 5 条 commit，并复述当前状态、风险、未提交改动和下一步建议。
 ```
 
 ## 场景 10：Session 失效或模型失忆

@@ -37,7 +37,7 @@
 | --- | --- | --- | --- |
 | `specification/` | 通用规范目录。存放工程规则、接手恢复、长运行 agent、Git、项目文档体系等规范。 | 需要理解某类规则细节时。 | 通用规则变化时。 |
 | `templates/` | 项目和工作区初始化模板。初始化脚本会按场景复制这里的文件。 | 想知道新项目或新工作区会生成什么文件时。 | 目标项目结构、工作区结构、默认模板变化时。 |
-| `scripts/` | 自动化脚本目录。包含 Windows/Linux 项目初始化、工作区初始化、初始化预演、接管健康检查、包完整性检查和哈希更新脚本。 | 需要一键初始化项目/工作区、预览初始化动作、检查项目是否可接管、检查 SOP 包自身完整性或更新哈希时。 | 初始化逻辑、预演输出、检查规则、Git、安全检查、跨平台脚本、哈希策略变化时。 |
+| `scripts/` | 自动化脚本目录。包含 Windows/Linux 项目初始化、工作区初始化、接管包生成、初始化预演、接管健康检查、包完整性检查和哈希更新脚本。 | 需要一键初始化项目/工作区、为模型或编辑器切换生成接管包、预览初始化动作、检查项目是否可接管、检查 SOP 包自身完整性或更新哈希时。 | 初始化逻辑、预演输出、接管摘要输出、检查规则、Git、安全检查、跨平台脚本、哈希策略变化时。 |
 | `skills/` | 可复用 skill 沉淀目录。 | 某个 workflow 跨项目反复出现时。 | 新增或优化可复用 AI 工作流时。 |
 
 ## specification/ 目录
@@ -49,6 +49,7 @@
 | `AGENT_CONTINUITY.md` | 中途接手、模型切换、session 失忆的恢复规范。 |
 | `PROJECT_DOCS_SYSTEM.md` | 项目级 `docs/00-10` 文档体系规范。 |
 | `CONTEXT_RETRIEVAL.md` | 上下文分层检索、渐进式披露和长期记忆边界规范。 |
+| `TAKEOVER_PACK.md` | 生成式接管包规范。定义 `TAKEOVER_BRIEF.md`、`TAKEOVER_MANIFEST.json`、最小读取顺序和摘要边界。 |
 | `WORKSPACE_CONFIG.md` | 工作区级机器配置规范。定义 `workspace.config.json`、工作区模式、Git profiles 和仓库清单。 |
 | `WORKSPACE_INITIALIZATION.md` | 工作区层初始化规范。明确什么时候需要工作区级文档、默认创建哪些文件，以及未来工作区初始化脚本的边界。 |
 | `MULTI_PROJECT_WORKSPACE.md` | 多项目工作区、独立项目和前后端分仓系统的接管规范。 |
@@ -102,12 +103,14 @@
 | `scripts/init-agent-project.ps1` | 初始化目标项目的 AI 接管文件，可选复制完整 SOP 包、初始化 Git，并支持 `-DryRun` 只预览不写入。 |
 | `scripts/init-agent-workspace.ps1` | 初始化工作区层文件。始终创建 `workspace.config.json`，并根据 `WorkspaceMode` 决定是否创建工作区地图、`AGENTS.md`、`docs/systems/` 和工作区 Git。 |
 | `scripts/test-workspace-readiness.ps1` | 只读检查工作区层是否具备稳定接管条件，覆盖 `workspace.config.json`、工作区模式、工作区文件、repo 路径、Git profiles、repo-local Git 身份和系统文档。 |
+| `scripts/generate-takeover-pack.ps1` | 生成项目级或工作区级接管包，输出 `TAKEOVER_BRIEF.md` 和 `TAKEOVER_MANIFEST.json`，供 Gemini、Claude、Codex 和不同 IDE 快速接手。 |
 | `scripts/test-takeover-readiness.ps1` | 只读检查目标项目是否具备 AI 接管条件，覆盖必需文件、Git、任务字段、安全规范和敏感文件风险。 |
 | `scripts/test-package-integrity.ps1` | Windows / PowerShell 下检查 SOP 包自身是否完整。 |
 | `scripts/update-package-hashes.ps1` | Windows / PowerShell 下根据 manifest 重算 `PACKAGE_HASHES.json`。 |
 | `scripts/init-agent-project.sh` | Linux/macOS / Bash 下初始化目标项目，支持 `--copy-package`、`--init-git`、`--dry-run`。 |
 | `scripts/init-agent-workspace.sh` | Linux/macOS / Bash 下初始化工作区层文件，支持 `--workspace-mode`、`--create-workspace-agents`、`--create-systems-dir`、`--init-git`、`--dry-run`。 |
 | `scripts/test-workspace-readiness.sh` | Linux/macOS / Bash 下只读检查工作区层是否具备稳定接管条件。 |
+| `scripts/generate-takeover-pack.sh` | Linux/macOS / Bash 下生成项目级或工作区级接管包，默认要求 `python3`。 |
 | `scripts/test-takeover-readiness.sh` | Linux/macOS / Bash 下只读检查目标项目是否具备 AI 接管条件。 |
 | `scripts/test-package-integrity.sh` | Linux/macOS / Bash 下检查 SOP 包自身是否完整。 |
 | `scripts/update-package-hashes.sh` | Linux/macOS / Bash 下根据 manifest 重算 `PACKAGE_HASHES.json`。 |
@@ -169,6 +172,13 @@ bash ./AI-Coding-Takeover-SOP/scripts/update-package-hashes.sh --package-path ./
 
 ```powershell
 .\AI-Coding-Takeover-SOP\scripts\test-workspace-readiness.ps1 -WorkspacePath E:\2026\Code
+```
+
+生成项目或工作区接管包：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project
+.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code -FocusRepo your-project
 ```
 
 ## skills/ 目录

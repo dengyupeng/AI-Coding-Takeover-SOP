@@ -128,6 +128,32 @@ bash ./AI-Coding-Takeover-SOP/scripts/test-workspace-readiness.sh --workspace-pa
 
 The workspace readiness check covers `workspace.config.json`, workspace mode consistency, required workspace files, repo paths, Git profile references, repo-local Git identity, system docs, and misplaced project-level docs at the workspace root.
 
+Before switching models or editors, you can generate a takeover pack so the next AI reads only the minimum necessary context:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project
+.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code -FocusRepo your-project
+```
+
+Linux/macOS:
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/generate-takeover-pack.sh --target-path ./your-project
+bash ./AI-Coding-Takeover-SOP/scripts/generate-takeover-pack.sh --target-path ./Code --focus-repo your-project
+```
+
+Default output:
+
+```text
+takeover-pack/TAKEOVER_BRIEF.md
+takeover-pack/TAKEOVER_MANIFEST.json
+```
+
+Recommended handoff order for the next AI:
+
+1. Read `TAKEOVER_BRIEF.md`.
+2. Follow the `read_order` from `TAKEOVER_MANIFEST.json`.
+
 ### Mode A: Initialize A Project From Outside
 
 Use this when `AI-Coding-Takeover-SOP` lives in a parent workspace and you want to initialize a target project.

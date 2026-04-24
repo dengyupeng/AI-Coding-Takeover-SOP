@@ -7,10 +7,10 @@ Use `CHANGELOG.md` for detailed change history. Use this file for release/versio
 ## Current Version
 
 ```text
-0.12.0
+0.13.0
 ```
 
-Status: workspace config and readiness release
+Status: takeover pack generation release
 
 Release date: 2026-04-24
 
@@ -27,6 +27,25 @@ MAJOR.MINOR.PATCH
 - `PATCH`: Fixes, wording improvements, prompt improvements, small template adjustments, typo fixes.
 
 ## Release Records
+
+### 0.13.0 - 2026-04-24
+
+Takeover pack generation release.
+
+Includes:
+
+- Added `specification/TAKEOVER_PACK.md`.
+- Added `scripts/generate-takeover-pack.ps1`.
+- Added `scripts/generate-takeover-pack.sh`.
+- Turned the cross-model / cross-editor handoff concept into a generated takeover pack that outputs `TAKEOVER_BRIEF.md` and `TAKEOVER_MANIFEST.json`.
+- Supports project scope, workspace scope, and focused `repo` / `system` routing inside a workspace.
+- Updated README, usage docs, quick reference, playbook, specification index, file index, manifest, changelog, evolution history, backlog, and package hashes.
+
+Notes:
+
+- The takeover pack is a generated artifact, not a new source of truth.
+- Source of truth remains `AGENTS.md`, `HANDOFF.md`, `WORK_REPORT.md`, `docs/`, `tasks.json`, `progress.md`, `workspace.config.json`, and Git.
+- This release verifies the PowerShell path end to end; Bash usage is shipped in parallel and should still be syntax-checked in a real Bash environment.
 
 ### 0.12.0 - 2026-04-24
 
@@ -383,8 +402,8 @@ Notes:
 
 ## Next Version Candidates
 
-Potential `0.13.0` improvements:
+Potential `0.14.0` improvements:
 
-- Add a generated takeover-pack / handoff-brief capability for model and editor switching.
+- Add automatic takeover-pack refresh before task closeout or model switching.
 - Add the first tech-stack-specific skill.
 - Add migration guidance for mixed workspace/project documentation when needed.

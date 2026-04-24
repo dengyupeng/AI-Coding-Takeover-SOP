@@ -36,6 +36,7 @@ It gives a project:
 - A reusable command allowlist template for autonomous shell safety.
 - A multi-project workspace spec plus workspace-map and system-relation templates for independent repos and frontend/backend split systems.
 - A machine-readable `workspace.config.json` convention plus workspace readiness checks for multi-repo routing and repo-local Git identity expectations.
+- Generated takeover packs for model/editor switching so the next AI does not have to re-scan everything from scratch.
 - A workspace-initialization spec that keeps workspace-level setup separate from project-level setup.
 - A self-improvement process so the package can evolve after real project use.
 
@@ -86,12 +87,20 @@ Check workspace routing readiness:
 .\AI-Coding-Takeover-SOP\scripts\test-workspace-readiness.ps1 -WorkspacePath E:\2026\Code
 ```
 
+Generate a takeover pack for the next model or editor:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project
+.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code -FocusRepo your-project
+```
+
 Linux/macOS:
 
 ```bash
 bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --workspace-mode multi_project_systems --create-workspace-agents --create-systems-dir --dry-run
 bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --workspace-mode multi_project_systems --create-workspace-agents --create-systems-dir
 bash ./AI-Coding-Takeover-SOP/scripts/test-workspace-readiness.sh --workspace-path ./Code
+bash ./AI-Coding-Takeover-SOP/scripts/generate-takeover-pack.sh --target-path ./your-project
 ```
 
 After updating this SOP package, refresh hashes:
@@ -139,7 +148,7 @@ AI-Coding-Takeover-SOP/
   VERSION.zh-CN.md
   specification/        -> reusable rules and SOPs
   templates/            -> files copied into target projects and workspaces
-  scripts/              -> Windows/Linux project init, workspace init, dry-run, readiness, integrity, and hash-update scripts
+  scripts/              -> Windows/Linux project init, workspace init, takeover-pack generation, dry-run, readiness, integrity, and hash-update scripts
   skills/               -> accumulated reusable skills and starter skills
 ```
 
@@ -159,6 +168,7 @@ If you need to decide whether a workspace should have its own map and system doc
 
 - `specification/WORKSPACE_CONFIG.md`
 - `specification/WORKSPACE_INITIALIZATION.md`
+- `specification/TAKEOVER_PACK.md`
 - `scripts/test-workspace-readiness.ps1`
 
 ## Target Project Structure

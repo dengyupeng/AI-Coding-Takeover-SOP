@@ -1,0 +1,222 @@
+# Takeover Pack
+
+这份规范定义“生成式接管包”能力。
+
+它解决的问题是：
+
+- 模型切换时，不想每次从头阅读全部工作区和项目文档。
+- 编辑器切换时，不希望新工具靠聊天记录猜测当前状态。
+- 工作区 / 项目 / 系统三层同时存在时，需要一个稳定的最小读取顺序。
+
+核心原则：
+
+- 接管包是**生成物**，不是新的事实源。
+- 原始事实源仍然是 `AGENTS.md`、`HANDOFF.md`、`WORK_REPORT.md`、`docs/`、`tasks.json`、`progress.md`、`workspace.config.json` 和 Git。
+- 接管包负责“先读什么、当前状态是什么、下一步是什么”，不负责代替原始文档。
+
+## 1. 输出文件
+
+推荐生成到目标目录下的独立目录，例如：
+
+```text
+takeover-pack/
+  TAKEOVER_BRIEF.md
+  TAKEOVER_MANIFEST.json
+```
+
+其中：
+
+- `TAKEOVER_BRIEF.md`：给人和模型看的最小可读摘要。
+- `TAKEOVER_MANIFEST.json`：给脚本和工具看的机器可读读取顺序和状态摘要。
+
+## 2. 作用边界
+
+接管包应该回答：
+
+- 当前是工作区、系统还是项目接管。
+- 当前目标是什么。
+- 必须先读哪些文件。
+- 当前 Git 状态、最近提交、关键风险和下一步是什么。
+
+接管包不应该做：
+
+- 代替原始项目文档。
+- 写入新的业务事实。
+- 自动修改项目代码或子仓库状态。
+- 把敏感信息从原始文档重新复制到新的长期文件里。
+
+## 3. 支持的作用域
+
+### 3.1 Project Scope
+
+当目标目录是单个项目根目录时，生成项目接管包。
+
+最小事实源：
+
+- `AGENTS.md`
+- `docs/00_AI_WORKBOOK.md`
+- `HANDOFF.md`
+- `docs/06_PROGRESS.md`
+- `docs/08_TECH_NOTES.md`
+- `tasks.json`
+- `progress.md`
+- Git
+
+### 3.2 Workspace Scope
+
+当目标目录包含 `workspace.config.json` 时，生成工作区接管包。
+
+最小事实源：
+
+- `AGENTS.md`，如果存在
+- `workspace.config.json`
+- `docs/WORKSPACE_PROJECT_MAP.md`，如果存在
+- `docs/systems/*.md`，按目标 system 读取
+- 相关 repo 的项目级入口文件
+
+### 3.3 Focus Types
+
+工作区级接管包可以进一步聚焦到：
+
+- `workspace`
+- `system`
+- `repo`
+
+推荐规则：
+
+- 用户明确指定 `repo` 时，聚焦该 repo。
+- 用户明确指定 `system` 时，聚焦该 system。
+- `single_project` 模式且只有一个 repo 时，可自动聚焦该 repo。
+- `multi_project_systems` 模式且只有一个 system 时，可自动聚焦该 system。
+- 其他情况默认保持 `workspace` 级摘要，不替用户猜目标。
+
+## 4. `TAKEOVER_BRIEF.md` 推荐结构
+
+```markdown
+# Takeover Brief
+
+- Generated at:
+- Generator version:
+- Scope:
+- Focus:
+- Root path:
+
+## Current State
+
+- Current phase:
+- Current task:
+- Git branch:
+- Last commit:
+- Working tree:
+
+## Minimal Read Order
+
+1. ...
+2. ...
+
+## Known Risks
+
+- ...
+
+## Safe Next Step
+
+- ...
+
+## Notes
+
+- This pack is generated. Source of truth remains the original files and Git.
+```
+
+要求：
+
+- 控制在 1-2 屏内。
+- 优先写“最小必须知道”的事实。
+- 不复制大量原文。
+
+## 5. `TAKEOVER_MANIFEST.json` 推荐字段
+
+```json
+{
+  "schema_version": 1,
+  "generated_at": "2026-04-24T10:00:00+08:00",
+  "generator_version": "0.13.0",
+  "scope": "workspace",
+  "focus": {
+    "type": "system",
+    "name": "example-system"
+  },
+  "root_path": "E:/2026/Code",
+  "summary": {
+    "current_phase": "",
+    "current_task": "",
+    "branch": "",
+    "last_commit": "",
+    "working_tree": "clean"
+  },
+  "read_order": [
+    {
+      "path": "AGENTS.md",
+      "reason": "workspace entrypoint"
+    }
+  ],
+  "optional_reads": [],
+  "warnings": [],
+  "next_step": ""
+}
+```
+
+## 6. 读取顺序规则
+
+接管包输出的 `read_order` 必须遵守 `CONTEXT_RETRIEVAL.md`：
+
+- 先 L1 入口文件
+- 再 L2 当前工作集入口
+- 深层背景文档只进入 `optional_reads`
+
+坏做法：
+
+- 把整个 `docs/` 全塞进 `read_order`
+- 把所有历史归档默认列为“必须读取”
+
+## 7. Git 规则
+
+接管包可以读取并摘要 Git 状态，但不能自动提交。
+
+可包含：
+
+- 当前分支
+- 最近提交
+- 工作区是否有未提交改动
+
+不应包含：
+
+- 敏感 diff 内容
+- 大段 patch
+
+## 8. 安全规则
+
+- 不把 `.env`、token、密钥、客户数据写进接管包。
+- 不大段复制原始文档内容。
+- 如果原始文档有 `<private>` 或等价敏感标记，不进入接管包。
+- 接管包允许写“需要人工提供凭据”，不允许写真实值。
+
+## 9. 生成时机
+
+推荐在这些时机生成或刷新：
+
+- 模型切换前
+- 编辑器切换前
+- 工作区初始化完成后
+- 进入长期阻塞，需要明确交接时
+- 准备交给其他 agent / IDE 继续执行时
+
+## 10. 与其他文件的关系
+
+- `AGENT_CONTINUITY.md`：定义中断恢复和模型切换原则。
+- `CONTEXT_RETRIEVAL.md`：定义最小读取顺序。
+- `WORKSPACE_CONFIG.md`：提供工作区级机器事实源。
+- `HANDOFF.md`：项目级当前状态事实源。
+- `WORK_REPORT.md`：人类汇报事实源。
+- `TAKEOVER_BRIEF.md` / `TAKEOVER_MANIFEST.json`：生成式接管输出。
+
+它们互相配合，但接管包不能替代原始文档。

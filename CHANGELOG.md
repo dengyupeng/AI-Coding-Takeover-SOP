@@ -2,6 +2,11 @@
 
 ## 2026-04-24
 
+- Added `specification/TAKEOVER_PACK.md` to define takeover-pack outputs, minimal read order, and safety boundaries.
+- Added `scripts/generate-takeover-pack.ps1` and `scripts/generate-takeover-pack.sh` to emit `TAKEOVER_BRIEF.md` and `TAKEOVER_MANIFEST.json`.
+- Added support for project-scope, workspace-scope, and focused workspace `repo` / `system` takeover-pack generation.
+- Updated README, usage docs, quick reference, playbook, specification index, file index, manifest, version records, evolution history, backlog, and package hashes for `0.13.0`.
+- Bumped package version to `0.13.0`.
 - Added `specification/WORKSPACE_CONFIG.md` for machine-readable workspace mode, repo inventory, and Git profile configuration.
 - Added `scripts/test-workspace-readiness.ps1` and `scripts/test-workspace-readiness.sh` for read-only workspace routing checks.
 - Expanded workspace initialization so `init-agent-workspace` always creates `workspace.config.json` and supports explicit workspace modes.

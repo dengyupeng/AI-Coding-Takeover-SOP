@@ -2,6 +2,11 @@
 
 ## 2026-04-24
 
+- 新增 `specification/TAKEOVER_PACK.md`，定义生成式接管包的输出边界、最小读取顺序和安全规则。
+- 新增 `scripts/generate-takeover-pack.ps1` 和 `scripts/generate-takeover-pack.sh`，生成 `TAKEOVER_BRIEF.md` 与 `TAKEOVER_MANIFEST.json`。
+- 支持项目级、工作区级、工作区 `repo` / `system` 聚焦三类接管包生成。
+- 更新 README、使用手册、速查、Playbook、specification 索引、文件说明索引、manifest、版本记录、进化历史、进化候选池和包哈希，发布 `0.13.0`。
+- 将包版本升级到 `0.13.0`。
 - 新增 `specification/WORKSPACE_CONFIG.md`，定义机器可读的工作区模式、仓库清单和 Git profile 配置。
 - 新增 `scripts/test-workspace-readiness.ps1` 和 `scripts/test-workspace-readiness.sh`，提供只读的工作区接管健康检查。
 - 扩展 `init-agent-workspace`：始终创建 `workspace.config.json`，并正式支持工作区模式。

@@ -7,10 +7,10 @@
 ## 当前版本
 
 ```text
-0.12.0
+0.13.0
 ```
 
-状态：工作区配置与健康检查版本
+状态：接管包生成版本
 
 发布日期：2026-04-24
 
@@ -27,6 +27,25 @@ MAJOR.MINOR.PATCH
 - `PATCH`：修复和小改进，例如措辞优化、提示词优化、模板字段小调整、错别字修复。
 
 ## 发布记录
+
+### 0.13.0 - 2026-04-24
+
+接管包生成版本。
+
+包含：
+
+- 新增 `specification/TAKEOVER_PACK.md`。
+- 新增 `scripts/generate-takeover-pack.ps1`。
+- 新增 `scripts/generate-takeover-pack.sh`。
+- 正式把“其他模型 / IDE 接手时的接管器”落成生成式接管包：输出 `TAKEOVER_BRIEF.md` 和 `TAKEOVER_MANIFEST.json`。
+- 支持项目级接管、工作区级接管、工作区下 `repo` / `system` 聚焦，以及最小读取顺序输出。
+- 更新 README、使用手册、速查、Playbook、specification 索引、文件说明索引、manifest、变更记录、进化历史、进化候选池和包哈希。
+
+说明：
+
+- 接管包是生成物，不是新的事实源。
+- 原始事实仍然以 `AGENTS.md`、`HANDOFF.md`、`WORK_REPORT.md`、`docs/`、`tasks.json`、`progress.md`、`workspace.config.json` 和 Git 为准。
+- 这版优先保证 PowerShell 路径可用；Bash 入口同步给出，但仍建议在有 `bash` 的环境下做语法复核。
 
 ### 0.12.0 - 2026-04-24
 
@@ -383,8 +402,8 @@ MAJOR.MINOR.PATCH
 
 ## 下一版本候选
 
-潜在 `0.13.0` 改进：
+潜在 `0.14.0` 改进：
 
-- 增加生成式接管包 / 接管摘要能力，服务模型和编辑器切换。
+- 增加接管包自动刷新机制，挂到任务收尾或模型切换前流程。
 - 增加第一个技术栈专用 skill。
 - 需要时补工作区 / 项目混放文档迁移指南。

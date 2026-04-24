@@ -62,7 +62,32 @@ bash ./AI-Coding-Takeover-SOP/scripts/test-takeover-readiness.sh --target-path .
 bash ./AI-Coding-Takeover-SOP/scripts/test-workspace-readiness.sh --workspace-path ./Code
 ```
 
-## 3. 五个高频提示词
+## 3. 接管包生成
+
+Windows / PowerShell：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project
+.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code -FocusRepo your-project
+```
+
+Linux/macOS：
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/generate-takeover-pack.sh --target-path ./your-project
+bash ./AI-Coding-Takeover-SOP/scripts/generate-takeover-pack.sh --target-path ./Code --focus-repo your-project
+```
+
+默认输出：
+
+```text
+takeover-pack/TAKEOVER_BRIEF.md
+takeover-pack/TAKEOVER_MANIFEST.json
+```
+
+切换模型或 IDE 时，先读 `TAKEOVER_BRIEF.md`，再按 manifest 的 `read_order` 增量读取。
+
+## 4. 五个高频提示词
 
 ### 新项目
 
@@ -109,7 +134,7 @@ progress.md（如果存在）、docs/06_PROGRESS.md、docs/08_TECH_NOTES.md，
 只实现这个任务，完成验证，更新记录，提交 commit，并汇报 commit hash。
 ```
 
-## 4. 任务完成收尾
+## 5. 任务完成收尾
 
 ```text
 请收尾当前任务。
@@ -118,7 +143,7 @@ progress.md（如果存在）、docs/06_PROGRESS.md、docs/08_TECH_NOTES.md，
 最后汇报改动范围、验证结果、commit hash、未验证项和下一步建议。
 ```
 
-## 5. 失败时的默认处理
+## 6. 失败时的默认处理
 
 不要硬做、不要假装完成。按这个顺序：
 

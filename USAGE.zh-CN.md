@@ -162,6 +162,32 @@ bash ./AI-Coding-Takeover-SOP/scripts/test-workspace-readiness.sh --workspace-pa
 - `takeover_enabled` 的 repo 是否具备最小项目级入口
 - 是否把项目级 `docs/00-10` 错放在工作区根目录
 
+模型或编辑器切换前，可以先生成一个接管包，让下一个 AI 只读最小必要上下文：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project
+.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code -FocusRepo your-project
+```
+
+Linux/macOS：
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/generate-takeover-pack.sh --target-path ./your-project
+bash ./AI-Coding-Takeover-SOP/scripts/generate-takeover-pack.sh --target-path ./Code --focus-repo your-project
+```
+
+默认输出：
+
+```text
+takeover-pack/TAKEOVER_BRIEF.md
+takeover-pack/TAKEOVER_MANIFEST.json
+```
+
+建议切换模型或 IDE 时先让新的 AI 读取：
+
+1. `TAKEOVER_BRIEF.md`
+2. 按 `TAKEOVER_MANIFEST.json` 的 `read_order` 增量读取
+
 ### 新项目
 
 Windows / PowerShell：
