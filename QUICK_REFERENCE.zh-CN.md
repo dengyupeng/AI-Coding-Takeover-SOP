@@ -21,16 +21,29 @@ Windows / PowerShell：
 .\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit
 ```
 
+工作区层初始化：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir
+```
+
 预演，不写文件：
 
 ```powershell
 .\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit -DryRun
 ```
 
+工作区预演：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir -DryRun
+```
+
 Linux/macOS：
 
 ```bash
 bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project --copy-package --init-git
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --create-workspace-agents --create-systems-dir
 ```
 
 ## 2. 接管健康检查

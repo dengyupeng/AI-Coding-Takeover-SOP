@@ -64,36 +64,82 @@ abs_path() {
 }
 
 package_root="$(abs_path "$package_path")"
+required_dirs=()
+required_files=()
+manifest_version=""
 
 if [[ ! -d "$package_root" ]]; then
   add_result "error" "package" "path" "Package path does not exist." "$package_root" "Pass the correct --package-path."
 else
   add_result "pass" "package" "path" "Package path exists." "$package_root"
 
-  required_dirs=(
-    specification templates templates/docs scripts skills skills/_template
-    skills/autonomous-coding-loop skills/command-allowlist-safety
-    skills/browser-runtime-verification skills/debugging-error-recovery
-    skills/documentation-and-decision-records skills/frontend-ui-quality
-    skills/git-versioning-discipline skills/security-hardening
-  )
-  required_files=(
-    README.md README.zh-CN.md QUICK_REFERENCE.zh-CN.md INTRO.zh-CN.md USAGE.md USAGE.zh-CN.md PLAYBOOK.zh-CN.md FILES.zh-CN.md EVOLUTION_HISTORY.zh-CN.md
-    SOP_AGENTS.md SOP_AGENTS.zh-CN.md EVOLUTION.md EVOLUTION.zh-CN.md PROMPTS.md PROMPTS.zh-CN.md
-    VERSION.md VERSION.zh-CN.md CHANGELOG.md CHANGELOG.zh-CN.md PACKAGE_MANIFEST.json PACKAGE_HASHES.json
-    specification/PERMISSIONS_AND_SAFETY.md specification/TASKS_TEMPLATE.json specification/ENGINEERING_RULES.md
-    specification/COMMAND_ALLOWLIST_TEMPLATE.md
-    templates/AGENTS.md templates/HANDOFF.md templates/WORK_REPORT.md templates/tasks.json templates/docs/00_AI_WORKBOOK.md
-    scripts/init-agent-project.ps1 scripts/test-takeover-readiness.ps1 scripts/test-package-integrity.ps1
-    scripts/update-package-hashes.ps1
-    scripts/init-agent-project.sh scripts/test-takeover-readiness.sh scripts/test-package-integrity.sh
-    scripts/update-package-hashes.sh
-    skills/README.md skills/_template/SKILL.md
-    skills/autonomous-coding-loop/SKILL.md skills/command-allowlist-safety/SKILL.md
-    skills/browser-runtime-verification/SKILL.md skills/debugging-error-recovery/SKILL.md
-    skills/documentation-and-decision-records/SKILL.md skills/frontend-ui-quality/SKILL.md
-    skills/git-versioning-discipline/SKILL.md skills/security-hardening/SKILL.md
-  )
+  if [[ -f "$package_root/PACKAGE_MANIFEST.json" ]]; then
+    if command -v python3 >/dev/null 2>&1; then
+      if python3 -m json.tool "$package_root/PACKAGE_MANIFEST.json" >/dev/null 2>&1; then
+        add_result "pass" "manifest" "json" "PACKAGE_MANIFEST.json is valid JSON." "PACKAGE_MANIFEST.json"
+        while IFS= read -r line; do
+          case "$line" in
+            VERSION:*) manifest_version="${line#VERSION:}" ;;
+            DIR:*) required_dirs+=("${line#DIR:}") ;;
+            FILE:*) required_files+=("${line#FILE:}") ;;
+          esac
+        done < <(python3 - "$package_root/PACKAGE_MANIFEST.json" <<'PY'
+import json
+import pathlib
+import sys
+
+manifest = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+print(f"VERSION:{manifest.get('version', '')}")
+for item in manifest.get("required_directories", []):
+    print(f"DIR:{item}")
+for item in manifest.get("required_files", []):
+    print(f"FILE:{item}")
+PY
+)
+      else
+        add_result "error" "manifest" "json" "PACKAGE_MANIFEST.json is invalid JSON." "PACKAGE_MANIFEST.json" "Fix manifest JSON syntax."
+      fi
+    else
+      add_result "warning" "manifest" "json" "python3 is unavailable; skipped manifest JSON validation and dynamic manifest loading." "PACKAGE_MANIFEST.json" "Validate JSON with another tool."
+    fi
+  else
+    add_result "error" "manifest" "exists" "PACKAGE_MANIFEST.json is missing." "PACKAGE_MANIFEST.json" "Restore the manifest from the latest package version."
+  fi
+
+  if [[ ${#required_dirs[@]} -eq 0 ]]; then
+    required_dirs=(
+      specification templates templates/docs templates/workspace templates/workspace/docs scripts skills skills/_template
+      skills/autonomous-coding-loop skills/command-allowlist-safety
+      skills/browser-runtime-verification skills/debugging-error-recovery
+      skills/documentation-and-decision-records skills/frontend-ui-quality
+      skills/git-versioning-discipline skills/security-hardening
+    )
+  fi
+
+  if [[ ${#required_files[@]} -eq 0 ]]; then
+    required_files=(
+      README.md README.zh-CN.md QUICK_REFERENCE.zh-CN.md INTRO.zh-CN.md USAGE.md USAGE.zh-CN.md PLAYBOOK.zh-CN.md FILES.zh-CN.md EVOLUTION_HISTORY.zh-CN.md EVOLUTION_BACKLOG.zh-CN.md
+      SOP_AGENTS.md SOP_AGENTS.zh-CN.md EVOLUTION.md EVOLUTION.zh-CN.md PROMPTS.md PROMPTS.zh-CN.md
+      VERSION.md VERSION.zh-CN.md CHANGELOG.md CHANGELOG.zh-CN.md PACKAGE_MANIFEST.json PACKAGE_HASHES.json
+      specification/PERMISSIONS_AND_SAFETY.md specification/TASKS_TEMPLATE.json specification/ENGINEERING_RULES.md
+      specification/COMMAND_ALLOWLIST_TEMPLATE.md specification/WORKSPACE_INITIALIZATION.md specification/CONTEXT_RETRIEVAL.md specification/HANDOFF_PATTERNS.md specification/SUBAGENT_TEMPLATE.md
+      templates/AGENTS.md templates/WORKSPACE_AGENTS.md templates/HANDOFF.md templates/WORK_REPORT.md templates/tasks.json templates/docs/00_AI_WORKBOOK.md templates/workspace/docs/WORKSPACE_PROJECT_MAP.md
+      scripts/init-agent-project.ps1 scripts/init-agent-workspace.ps1 scripts/test-takeover-readiness.ps1 scripts/test-package-integrity.ps1
+      scripts/update-package-hashes.ps1
+      scripts/init-agent-project.sh scripts/init-agent-workspace.sh scripts/test-takeover-readiness.sh scripts/test-package-integrity.sh
+      scripts/update-package-hashes.sh
+      skills/README.md skills/_template/SKILL.md
+      skills/autonomous-coding-loop/SKILL.md skills/command-allowlist-safety/SKILL.md
+      skills/browser-runtime-verification/SKILL.md skills/debugging-error-recovery/SKILL.md
+      skills/documentation-and-decision-records/SKILL.md skills/frontend-ui-quality/SKILL.md
+      skills/git-versioning-discipline/SKILL.md skills/security-hardening/SKILL.md
+    )
+    if [[ -z "$manifest_version" ]]; then
+      add_result "warning" "version" "manifest-sync" "Manifest version could not be loaded dynamically." "PACKAGE_MANIFEST.json" "Run integrity checks in an environment with python3."
+    fi
+  else
+    add_result "pass" "version" "manifest" "Manifest version is $manifest_version." "PACKAGE_MANIFEST.json"
+  fi
 
   for dir in "${required_dirs[@]}"; do
     [[ -d "$package_root/$dir" ]] && add_result "pass" "directories" "$dir" "Required directory exists." "$dir" || add_result "error" "directories" "$dir" "Required directory is missing." "$dir" "Restore this directory before distributing the package."
@@ -103,17 +149,10 @@ else
     [[ -f "$package_root/$file" ]] && add_result "pass" "files" "$file" "Required file exists." "$file" || add_result "error" "files" "$file" "Required file is missing." "$file" "Restore this file before distributing the package."
   done
 
-  if [[ -f "$package_root/PACKAGE_MANIFEST.json" ]]; then
-    if command -v python3 >/dev/null 2>&1; then
-      python3 -m json.tool "$package_root/PACKAGE_MANIFEST.json" >/dev/null 2>&1 && add_result "pass" "manifest" "json" "PACKAGE_MANIFEST.json is valid JSON." "PACKAGE_MANIFEST.json" || add_result "error" "manifest" "json" "PACKAGE_MANIFEST.json is invalid JSON." "PACKAGE_MANIFEST.json" "Fix manifest JSON syntax."
-    else
-      add_result "warning" "manifest" "json" "python3 is unavailable; skipped manifest JSON validation." "PACKAGE_MANIFEST.json" "Validate JSON with another tool."
-    fi
-    grep -q '"version"[[:space:]]*:[[:space:]]*"0.8.1"' "$package_root/PACKAGE_MANIFEST.json" && add_result "pass" "version" "manifest" "Manifest version is 0.8.1." "PACKAGE_MANIFEST.json" || add_result "error" "version" "manifest" "Manifest version is not 0.8.1." "PACKAGE_MANIFEST.json" "Keep manifest version in sync."
+  if [[ -n "$manifest_version" ]]; then
+    grep -q "$manifest_version" "$package_root/VERSION.md" 2>/dev/null && add_result "pass" "version" "VERSION.md" "VERSION.md contains $manifest_version." "VERSION.md" || add_result "error" "version" "VERSION.md" "VERSION.md does not contain $manifest_version." "VERSION.md" "Keep VERSION.md and PACKAGE_MANIFEST.json in sync."
+    grep -q "$manifest_version" "$package_root/VERSION.zh-CN.md" 2>/dev/null && add_result "pass" "version" "VERSION.zh-CN.md" "VERSION.zh-CN.md contains $manifest_version." "VERSION.zh-CN.md" || add_result "error" "version" "VERSION.zh-CN.md" "VERSION.zh-CN.md does not contain $manifest_version." "VERSION.zh-CN.md" "Keep VERSION.zh-CN.md and PACKAGE_MANIFEST.json in sync."
   fi
-
-  grep -q '0.8.1' "$package_root/VERSION.md" 2>/dev/null && add_result "pass" "version" "VERSION.md" "VERSION.md contains 0.8.1." "VERSION.md" || add_result "error" "version" "VERSION.md" "VERSION.md does not contain 0.8.1." "VERSION.md" "Keep VERSION.md and PACKAGE_MANIFEST.json in sync."
-  grep -q '0.8.1' "$package_root/VERSION.zh-CN.md" 2>/dev/null && add_result "pass" "version" "VERSION.zh-CN.md" "VERSION.zh-CN.md contains 0.8.1." "VERSION.zh-CN.md" || add_result "error" "version" "VERSION.zh-CN.md" "VERSION.zh-CN.md does not contain 0.8.1." "VERSION.zh-CN.md" "Keep VERSION.zh-CN.md and PACKAGE_MANIFEST.json in sync."
 
   for file in PACKAGE_HASHES.json templates/tasks.json specification/TASKS_TEMPLATE.json; do
     if [[ -f "$package_root/$file" ]]; then
@@ -176,7 +215,7 @@ PY
     fi
   fi
 
-  for script in scripts/init-agent-project.sh scripts/test-takeover-readiness.sh scripts/test-package-integrity.sh scripts/update-package-hashes.sh; do
+  for script in scripts/init-agent-project.sh scripts/init-agent-workspace.sh scripts/test-takeover-readiness.sh scripts/test-package-integrity.sh scripts/update-package-hashes.sh; do
     [[ -f "$package_root/$script" ]] && { bash -n "$package_root/$script" && add_result "pass" "bash" "$script" "Bash script parses successfully." "$script" || add_result "error" "bash" "$script" "Bash syntax check failed." "$script" "Run bash -n and fix syntax."; }
   done
 

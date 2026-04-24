@@ -2,6 +2,13 @@
 
 ## 2026-04-24
 
+- Added `templates/WORKSPACE_AGENTS.md` as the workspace-level `AGENTS.md` template.
+- Added `templates/workspace/docs/WORKSPACE_PROJECT_MAP.md` as the workspace-map initialization template.
+- Added `scripts/init-agent-workspace.ps1` and `scripts/init-agent-workspace.sh` for dedicated workspace-layer initialization.
+- Updated `specification/WORKSPACE_INITIALIZATION.md` to match current script defaults.
+- Fixed the Bash package integrity checker to prefer `PACKAGE_MANIFEST.json` instead of stale hardcoded version values.
+- Updated README, usage docs, quick reference, playbook, file index, manifest, version records, evolution history, and package hashes for `0.11.0`.
+- Bumped package version to `0.11.0`.
 - Added `EVOLUTION_BACKLOG.zh-CN.md` to track future capabilities that are not yet part of the main package rules.
 - Added `specification/WORKSPACE_INITIALIZATION.md` to define workspace-level initialization boundaries, default outputs, and future script requirements.
 - Updated README, specification index, file index, manifest, version records, evolution history, and package hashes for `0.10.0`.

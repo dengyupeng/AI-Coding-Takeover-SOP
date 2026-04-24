@@ -7,10 +7,10 @@
 ## 当前版本
 
 ```text
-0.10.0
+0.11.0
 ```
 
-状态：工作区初始化规划与进化候选池版本
+状态：工作区初始化脚本版本
 
 发布日期：2026-04-24
 
@@ -27,6 +27,26 @@ MAJOR.MINOR.PATCH
 - `PATCH`：修复和小改进，例如措辞优化、提示词优化、模板字段小调整、错别字修复。
 
 ## 发布记录
+
+### 0.11.0 - 2026-04-24
+
+工作区初始化脚本版本。
+
+包含：
+
+- 新增 `templates/WORKSPACE_AGENTS.md`。
+- 新增 `templates/workspace/docs/WORKSPACE_PROJECT_MAP.md`。
+- 新增 `scripts/init-agent-workspace.ps1`。
+- 新增 `scripts/init-agent-workspace.sh`。
+- 将工作区初始化正式落为独立脚本能力，不修改 `init-agent-project` 的职责边界。
+- 更新 `specification/WORKSPACE_INITIALIZATION.md`，与脚本当前默认行为保持一致。
+- 修正 Bash 包完整性检查脚本，使其优先跟随 `PACKAGE_MANIFEST.json` 而不是旧版本号硬编码。
+- 更新 README、使用手册、速查、Playbook、文件说明索引、manifest、变更记录、进化历史和包哈希。
+
+说明：
+
+- 工作区初始化默认只创建 `docs/WORKSPACE_PROJECT_MAP.md`。
+- `AGENTS.md` 和 `docs/systems/` 需要显式开关创建，避免把工作区根目录误初始化成项目根目录。
 
 ### 0.10.0 - 2026-04-24
 
@@ -345,8 +365,8 @@ MAJOR.MINOR.PATCH
 
 ## 下一版本候选
 
-潜在 `0.11.0` 改进：
+潜在 `0.12.0` 改进：
 
-- 增加独立的工作区初始化脚本。
+- 增加工作区级健康检查脚本。
 - 增加第一个技术栈专用 skill。
 - 需要时补工作区 / 项目混放文档迁移指南。

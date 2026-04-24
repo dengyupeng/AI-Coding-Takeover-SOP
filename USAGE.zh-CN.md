@@ -99,6 +99,40 @@ progress.md（如果存在）、docs/06_PROGRESS.md、docs/08_TECH_NOTES.md，
 
 ## 最短路径速查
 
+### 工作区层
+
+Windows / PowerShell：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir
+```
+
+如果想先预览工作区初始化动作：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir -DryRun
+```
+
+Linux/macOS / Bash：
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --create-workspace-agents --create-systems-dir --dry-run
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --create-workspace-agents --create-systems-dir
+```
+
+默认只创建：
+
+```text
+docs/WORKSPACE_PROJECT_MAP.md
+```
+
+可选开关再创建：
+
+```text
+AGENTS.md
+docs/systems/
+```
+
 ### 新项目
 
 Windows / PowerShell：

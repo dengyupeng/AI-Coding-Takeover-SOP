@@ -2,6 +2,13 @@
 
 ## 2026-04-24
 
+- 新增 `templates/WORKSPACE_AGENTS.md`，作为工作区级 `AGENTS.md` 模板。
+- 新增 `templates/workspace/docs/WORKSPACE_PROJECT_MAP.md`，作为工作区地图初始化模板。
+- 新增 `scripts/init-agent-workspace.ps1` 和 `scripts/init-agent-workspace.sh`，用于独立初始化工作区层文档。
+- 更新 `specification/WORKSPACE_INITIALIZATION.md`，与当前脚本默认行为保持一致。
+- 修正 Bash 包完整性检查脚本，使其优先读取 `PACKAGE_MANIFEST.json`，不再依赖旧版本硬编码。
+- 为 `0.11.0` 更新 README、使用手册、速查、Playbook、文件说明索引、manifest、版本记录、进化历史和包哈希。
+- 将包版本升级到 `0.11.0`。
 - 新增 `EVOLUTION_BACKLOG.zh-CN.md`，用于记录暂未进入主规范的未来能力候选。
 - 新增 `specification/WORKSPACE_INITIALIZATION.md`，用于定义工作区层初始化边界、默认输出和未来脚本要求。
 - 为 `0.10.0` 更新 README、specification 索引、文件说明索引、manifest、版本记录、进化历史和包哈希。

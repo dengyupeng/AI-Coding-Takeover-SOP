@@ -39,17 +39,17 @@
 ### EB-001 工作区初始化脚本
 
 - 来源：多项目工作区真实使用，以及工作区层 / 项目层混淆问题。
-- 当前状态：`specified`
+- 当前状态：`adopted`
 - 优先级：高
 - 目标形态：新增独立的 `init-agent-workspace` 脚本，而不是继续堆到 `init-agent-project`。
 - 为什么有价值：
   - 反复出现“工作区级 `docs/WORKSPACE_PROJECT_MAP.md`、`docs/systems/` 是否会自动创建”的疑问。
   - 多项目工作区需要独立初始化入口，但不应该生成项目级 `docs/00-10`。
-- 为什么暂未采纳为脚本：
-  - 需要先把工作区初始化边界写清，避免脚本一上线就把工作区误初始化成项目根目录。
+- 采纳结果：
+  - 已在 `0.11.0` 通过 `scripts/init-agent-workspace.ps1` 和 `scripts/init-agent-workspace.sh` 实现。
+  - 默认只创建工作区地图，`AGENTS.md` 和 `docs/systems/` 改为显式开关。
 - 重新评估条件：
-  - 至少 2 个工作区需要相同初始化流程。
-  - `specification/WORKSPACE_INITIALIZATION.md` 已稳定。
+  - 后续如果要加入工作区级健康检查或迁移助手，再作为下一阶段候选继续演进。
 
 ### EB-002 工作区 / 项目混放文档迁移助手
 

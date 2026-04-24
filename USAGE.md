@@ -68,6 +68,44 @@ templates/AGENTS.md     -> copied into projects
 
 ## Recommended Modes
 
+### Workspace Layer: Initialize A Workspace
+
+Use this when one directory contains multiple projects and you want workspace-level routing files without creating project-level `docs/00-10`.
+
+Windows / PowerShell:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir
+```
+
+Preview first without writing files:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir -DryRun
+```
+
+Linux/macOS / Bash:
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --create-workspace-agents --create-systems-dir --dry-run
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --create-workspace-agents --create-systems-dir
+```
+
+This creates by default:
+
+```text
+docs/WORKSPACE_PROJECT_MAP.md
+```
+
+Optional switches create:
+
+```text
+AGENTS.md
+docs/systems/
+```
+
+It does not create project-level `HANDOFF.md`, `WORK_REPORT.md`, `tasks.json`, `progress.md`, or `docs/00-10`.
+
 ### Mode A: Initialize A Project From Outside
 
 Use this when `AI-Coding-Takeover-SOP` lives in a parent workspace and you want to initialize a target project.

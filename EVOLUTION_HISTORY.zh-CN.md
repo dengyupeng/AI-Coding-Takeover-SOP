@@ -302,6 +302,25 @@ AI 接管编码 SOP 本身会持续变化。只看最终文件，后来的 AI �
 - 单项目或无关联项目时，直接做项目级初始化即可，不必强行建工作区层。
 - 工作区初始化和项目初始化必须分开，否则很容易让 AI 把工作区根目录误认成项目根目录。
 
+### 0.11.0：把工作区初始化从规则落到脚本
+
+在 `0.10.0` 把边界写清后，下一步就是把工作区初始化真正做成可执行能力。
+
+采用：
+
+- 新增 `templates/WORKSPACE_AGENTS.md`。
+- 新增 `templates/workspace/docs/WORKSPACE_PROJECT_MAP.md`。
+- 新增 `scripts/init-agent-workspace.ps1` 和 `scripts/init-agent-workspace.sh`。
+- 更新 `WORKSPACE_INITIALIZATION.md`，让规范与脚本默认行为一致。
+- 顺手修正 Bash 包完整性检查脚本中的旧版本硬编码问题。
+
+关键判断：
+
+- 工作区初始化脚本应该默认最小化，只创建 `docs/WORKSPACE_PROJECT_MAP.md`。
+- `AGENTS.md` 和 `docs/systems/` 不是每个工作区都需要，因此改为显式开关。
+- `init-agent-project` 不应继续膨胀成“项目 + 工作区通吃”的脚本。
+- 包完整性检查如果长期使用 Bash，也必须跟 manifest 对齐，否则将来每次发版都会悄悄失真。
+
 ## 外部资料吸收情况
 
 ### `agent-skills-main`

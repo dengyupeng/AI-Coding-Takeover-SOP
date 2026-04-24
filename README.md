@@ -67,6 +67,25 @@ bash ./AI-Coding-Takeover-SOP/scripts/test-takeover-readiness.sh --target-path .
 bash ./AI-Coding-Takeover-SOP/scripts/test-package-integrity.sh --package-path ./AI-Coding-Takeover-SOP
 ```
 
+Initialize workspace-layer routing files:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir
+```
+
+Preview workspace initialization:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir -DryRun
+```
+
+Linux/macOS:
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --create-workspace-agents --create-systems-dir --dry-run
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --create-workspace-agents --create-systems-dir
+```
+
 After updating this SOP package, refresh hashes:
 
 ```powershell
@@ -111,8 +130,8 @@ AI-Coding-Takeover-SOP/
   VERSION.md
   VERSION.zh-CN.md
   specification/        -> reusable rules and SOPs
-  templates/            -> files copied into target projects
-  scripts/              -> Windows/Linux initialization, dry-run, readiness, integrity, and hash-update scripts
+  templates/            -> files copied into target projects and workspaces
+  scripts/              -> Windows/Linux project init, workspace init, dry-run, readiness, integrity, and hash-update scripts
   skills/               -> accumulated reusable skills and starter skills
 ```
 

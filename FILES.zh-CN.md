@@ -36,8 +36,8 @@
 | 目录 | 作用 | 什么时候看 | 什么时候更新 |
 | --- | --- | --- | --- |
 | `specification/` | 通用规范目录。存放工程规则、接手恢复、长运行 agent、Git、项目文档体系等规范。 | 需要理解某类规则细节时。 | 通用规则变化时。 |
-| `templates/` | 项目初始化模板。初始化脚本会把这里的文件复制到目标项目。 | 想知道新项目会生成什么文件时。 | 目标项目初始结构、默认模板变化时。 |
-| `scripts/` | 自动化脚本目录。包含 Windows/Linux 项目初始化、初始化预演、接管健康检查、包完整性检查和哈希更新脚本。 | 需要一键初始化项目、预览初始化动作、检查项目是否可接管、检查 SOP 包自身完整性或更新哈希时。 | 初始化逻辑、预演输出、检查规则、Git、安全检查、跨平台脚本、哈希策略变化时。 |
+| `templates/` | 项目和工作区初始化模板。初始化脚本会按场景复制这里的文件。 | 想知道新项目或新工作区会生成什么文件时。 | 目标项目结构、工作区结构、默认模板变化时。 |
+| `scripts/` | 自动化脚本目录。包含 Windows/Linux 项目初始化、工作区初始化、初始化预演、接管健康检查、包完整性检查和哈希更新脚本。 | 需要一键初始化项目/工作区、预览初始化动作、检查项目是否可接管、检查 SOP 包自身完整性或更新哈希时。 | 初始化逻辑、预演输出、检查规则、Git、安全检查、跨平台脚本、哈希策略变化时。 |
 | `skills/` | 可复用 skill 沉淀目录。 | 某个 workflow 跨项目反复出现时。 | 新增或优化可复用 AI 工作流时。 |
 
 ## specification/ 目录
@@ -76,6 +76,7 @@
 | 文件/目录 | 复制到目标项目后 | 作用 |
 | --- | --- | --- |
 | `templates/AGENTS.md` | `AGENTS.md` | 目标项目的 AI 入口规则。 |
+| `templates/WORKSPACE_AGENTS.md` | `AGENTS.md` | 工作区级 `AGENTS.md` 模板，仅在工作区初始化时按需复制。 |
 | `templates/HANDOFF.md` | `HANDOFF.md` | 模型/工具切换、session 恢复的交接状态。 |
 | `templates/WORK_REPORT.md` | `WORK_REPORT.md` | 面向人的工作事项汇报表，包含安全 / 权限审计区。 |
 | `templates/tasks.json` | `tasks.json` | 长时间运行 agent 的任务队列，包含验收门禁、权限等级、环境和人工介入字段。 |
@@ -91,16 +92,19 @@
 | `templates/docs/08_TECH_NOTES.md` | `docs/08_TECH_NOTES.md` | 技术决策和问题记录。 |
 | `templates/docs/09_DEPLOY_GUIDE.md` | `docs/09_DEPLOY_GUIDE.md` | 部署说明。 |
 | `templates/docs/10_GIT_WORKFLOW.md` | `docs/10_GIT_WORKFLOW.md` | Git 工作流。 |
+| `templates/workspace/docs/WORKSPACE_PROJECT_MAP.md` | `docs/WORKSPACE_PROJECT_MAP.md` | 工作区级项目地图模板，由工作区初始化脚本复制。 |
 
 ## scripts/ 目录
 
 | 文件 | 作用 |
 | --- | --- |
 | `scripts/init-agent-project.ps1` | 初始化目标项目的 AI 接管文件，可选复制完整 SOP 包、初始化 Git，并支持 `-DryRun` 只预览不写入。 |
+| `scripts/init-agent-workspace.ps1` | 初始化工作区层文件，只创建工作区地图，并可选创建工作区 `AGENTS.md`、`docs/systems/` 和工作区 Git。 |
 | `scripts/test-takeover-readiness.ps1` | 只读检查目标项目是否具备 AI 接管条件，覆盖必需文件、Git、任务字段、安全规范和敏感文件风险。 |
 | `scripts/test-package-integrity.ps1` | Windows / PowerShell 下检查 SOP 包自身是否完整。 |
 | `scripts/update-package-hashes.ps1` | Windows / PowerShell 下根据 manifest 重算 `PACKAGE_HASHES.json`。 |
 | `scripts/init-agent-project.sh` | Linux/macOS / Bash 下初始化目标项目，支持 `--copy-package`、`--init-git`、`--dry-run`。 |
+| `scripts/init-agent-workspace.sh` | Linux/macOS / Bash 下初始化工作区层文件，支持 `--create-workspace-agents`、`--create-systems-dir`、`--init-git`、`--dry-run`。 |
 | `scripts/test-takeover-readiness.sh` | Linux/macOS / Bash 下只读检查目标项目是否具备 AI 接管条件。 |
 | `scripts/test-package-integrity.sh` | Linux/macOS / Bash 下检查 SOP 包自身是否完整。 |
 | `scripts/update-package-hashes.sh` | Linux/macOS / Bash 下根据 manifest 重算 `PACKAGE_HASHES.json`。 |
@@ -143,6 +147,18 @@ bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your
 bash ./AI-Coding-Takeover-SOP/scripts/test-takeover-readiness.sh --target-path ./your-project
 bash ./AI-Coding-Takeover-SOP/scripts/test-package-integrity.sh --package-path ./AI-Coding-Takeover-SOP
 bash ./AI-Coding-Takeover-SOP/scripts/update-package-hashes.sh --package-path ./AI-Coding-Takeover-SOP
+```
+
+初始化工作区层：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir
+```
+
+预览工作区初始化动作：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir -DryRun
 ```
 
 ## skills/ 目录

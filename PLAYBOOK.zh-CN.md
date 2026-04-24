@@ -10,6 +10,32 @@
 - 所有状态写入文件和 Git，不依赖对话记忆。
 - 所有文档都会进化，真实项目中的可复用经验要反向沉淀到 SOP 和 skills。
 
+## 场景 0：一个工作区里有多个项目
+
+适用：`Code/` 这类目录下同时挂多个独立项目，或存在前后端分仓系统。
+
+### 人执行
+
+先初始化工作区层，而不是直接把工作区根目录当成项目根目录：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir
+```
+
+如果想先预览：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir -DryRun
+```
+
+### 完成标准
+
+- [ ] 工作区已有 `docs/WORKSPACE_PROJECT_MAP.md`
+- [ ] 需要时已有 `AGENTS.md`
+- [ ] 需要时已有 `docs/systems/`
+- [ ] 没有在工作区根目录生成项目级 `docs/00-10`
+- [ ] 后续按真实仓库逐个执行项目级初始化
+
 ## 场景 1：新项目来了，第一步怎么做
 
 适用：空项目、新仓库、刚创建的业务目录。

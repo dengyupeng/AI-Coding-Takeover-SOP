@@ -76,6 +76,25 @@ bash ./AI-Coding-Takeover-SOP/scripts/test-takeover-readiness.sh --target-path .
 bash ./AI-Coding-Takeover-SOP/scripts/test-package-integrity.sh --package-path ./AI-Coding-Takeover-SOP
 ```
 
+初始化工作区层文档：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir
+```
+
+预演工作区初始化：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -CreateWorkspaceAgents -CreateSystemsDir -DryRun
+```
+
+Linux/macOS：
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --create-workspace-agents --create-systems-dir --dry-run
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --create-workspace-agents --create-systems-dir
+```
+
 更新 SOP 包后重算哈希：
 
 ```powershell
@@ -125,8 +144,8 @@ AI-Coding-Takeover-SOP/
   CHANGELOG.md              -> 变更记录
   CHANGELOG.zh-CN.md        -> 中文变更记录
   specification/            -> 通用规范
-  templates/                -> 初始化项目用模板
-  scripts/                  -> Windows/Linux 初始化、预演、健康检查、完整性检查和哈希更新脚本
+  templates/                -> 初始化项目和工作区用模板
+  scripts/                  -> Windows/Linux 项目初始化、工作区初始化、预演、健康检查、完整性检查和哈希更新脚本
   skills/                   -> 可积累的通用技能，当前已含首批高频 skill、长时间自动编码循环和命令 allowlist 安全 skill
 ```
 

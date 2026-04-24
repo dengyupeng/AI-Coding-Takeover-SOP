@@ -74,19 +74,9 @@ project-root -> AGENTS.md / HANDOFF.md / WORK_REPORT.md / tasks.json / progress.
 
 项目级文件仍然要分别存在于各仓库内。
 
-## 4. 未来工作区初始化脚本的默认输出
+## 4. 当前脚本的默认输出
 
-如果后续增加独立工作区初始化脚本，默认只应创建：
-
-```text
-workspace-root/
-  AGENTS.md                 (可选，若缺失则创建)
-  docs/
-    WORKSPACE_PROJECT_MAP.md
-    systems/
-```
-
-必要时可以只创建：
+当前工作区初始化脚本默认只创建：
 
 ```text
 workspace-root/
@@ -94,7 +84,17 @@ workspace-root/
     WORKSPACE_PROJECT_MAP.md
 ```
 
-## 5. 未来工作区初始化脚本绝不能默认创建的内容
+以下内容为可选开关：
+
+- `AGENTS.md`：使用 `-CreateWorkspaceAgents` / `--create-workspace-agents`
+- `docs/systems/`：使用 `-CreateSystemsDir` / `--create-systems-dir`
+
+原因：
+
+- `WORKSPACE_PROJECT_MAP.md` 是最小工作区路由入口。
+- `AGENTS.md` 和 `docs/systems/` 很常用，但不是每个工作区都需要。
+
+## 5. 工作区初始化脚本绝不能默认创建的内容
 
 以下内容不应在工作区根目录默认创建：
 
@@ -143,9 +143,9 @@ workspace-root/
 - 在工作区初始化时顺带去改子仓库。
 - 让一个工作区脚本自动帮所有子项目创建项目级文档而不经确认。
 
-## 7. 建议的未来脚本参数边界
+## 7. 脚本参数边界
 
-未来若实现 `init-agent-workspace`，建议支持：
+当前 `init-agent-workspace` 支持：
 
 - `-WorkspacePath` / `--workspace-path`
 - `-DryRun` / `--dry-run`
@@ -155,9 +155,10 @@ workspace-root/
 
 其中：
 
-- `-DryRun` 应只预览动作，不写文件。
-- `-InitGit` 默认关闭。
-- `-CreateSystemsDir` 可在多项目但暂未确认跨仓系统时选择关闭。
+- `-DryRun`：只预览动作，不写文件。
+- `-InitGit`：默认关闭。
+- `-CreateWorkspaceAgents`：默认关闭，按需创建工作区入口 `AGENTS.md`。
+- `-CreateSystemsDir`：默认关闭，可在多项目但暂未确认跨仓系统时稍后再创建。
 
 ## 8. Git 规则
 

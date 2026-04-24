@@ -7,10 +7,10 @@ Use `CHANGELOG.md` for detailed change history. Use this file for release/versio
 ## Current Version
 
 ```text
-0.10.0
+0.11.0
 ```
 
-Status: workspace initialization planning and evolution backlog release
+Status: workspace initialization script release
 
 Release date: 2026-04-24
 
@@ -27,6 +27,26 @@ MAJOR.MINOR.PATCH
 - `PATCH`: Fixes, wording improvements, prompt improvements, small template adjustments, typo fixes.
 
 ## Release Records
+
+### 0.11.0 - 2026-04-24
+
+Workspace initialization script release.
+
+Includes:
+
+- Added `templates/WORKSPACE_AGENTS.md`.
+- Added `templates/workspace/docs/WORKSPACE_PROJECT_MAP.md`.
+- Added `scripts/init-agent-workspace.ps1`.
+- Added `scripts/init-agent-workspace.sh`.
+- Turned workspace initialization into a dedicated script capability without changing the responsibility boundary of `init-agent-project`.
+- Updated `specification/WORKSPACE_INITIALIZATION.md` to match the current default script behavior.
+- Fixed the Bash package integrity checker to prefer `PACKAGE_MANIFEST.json` over stale version hardcoding.
+- Updated README, usage docs, quick reference, playbook, file index, manifest, changelog, evolution history, and package hashes.
+
+Notes:
+
+- Workspace initialization now defaults to creating only `docs/WORKSPACE_PROJECT_MAP.md`.
+- Workspace `AGENTS.md` and `docs/systems/` are explicit opt-in switches, which keeps workspace roots from being misinitialized as project roots.
 
 ### 0.10.0 - 2026-04-24
 
@@ -345,8 +365,8 @@ Notes:
 
 ## Next Version Candidates
 
-Potential `0.11.0` improvements:
+Potential `0.12.0` improvements:
 
-- Add a dedicated workspace initialization script.
+- Add a workspace-level readiness check script.
 - Add the first tech-stack-specific skill.
 - Add migration guidance for mixed workspace/project documentation when needed.
