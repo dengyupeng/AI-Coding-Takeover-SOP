@@ -2,6 +2,10 @@
 
 ## 2026-04-24
 
+- Added `scripts/refresh-takeover-pack.ps1` and `scripts/refresh-takeover-pack.sh` as readiness-first takeover-pack refresh wrappers.
+- Added trigger-aware takeover-pack refresh flow for `task_closeout`, `model_switch`, `workspace_check`, and manual refresh.
+- Updated `specification/TAKEOVER_PACK.md`, README, usage docs, quick reference, playbook, file index, manifest, version records, evolution history, backlog, integrity checks, and package hashes for `0.14.0`.
+- Bumped package version to `0.14.0`.
 - Added `specification/TAKEOVER_PACK.md` to define takeover-pack outputs, minimal read order, and safety boundaries.
 - Added `scripts/generate-takeover-pack.ps1` and `scripts/generate-takeover-pack.sh` to emit `TAKEOVER_BRIEF.md` and `TAKEOVER_MANIFEST.json`.
 - Added support for project-scope, workspace-scope, and focused workspace `repo` / `system` takeover-pack generation.

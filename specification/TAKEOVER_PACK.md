@@ -139,7 +139,7 @@ takeover-pack/
 {
   "schema_version": 1,
   "generated_at": "2026-04-24T10:00:00+08:00",
-  "generator_version": "0.13.0",
+  "generator_version": "0.14.0",
   "scope": "workspace",
   "focus": {
     "type": "system",
@@ -206,9 +206,16 @@ takeover-pack/
 
 - 模型切换前
 - 编辑器切换前
+- 任务收尾完成并写好 handoff 记录后
 - 工作区初始化完成后
+- 工作区健康检查通过后
 - 进入长期阻塞，需要明确交接时
 - 准备交给其他 agent / IDE 继续执行时
+
+其中：
+
+- `generate-takeover-pack` 是底层生成器，只负责输出接管包。
+- `refresh-takeover-pack` 是推荐入口，会先做 readiness 检查，再按触发场景刷新接管包。
 
 ## 10. 与其他文件的关系
 
@@ -220,3 +227,30 @@ takeover-pack/
 - `TAKEOVER_BRIEF.md` / `TAKEOVER_MANIFEST.json`：生成式接管输出。
 
 它们互相配合，但接管包不能替代原始文档。
+
+## 11. 刷新包装器
+
+推荐脚本：
+
+- `scripts/refresh-takeover-pack.ps1`
+- `scripts/refresh-takeover-pack.sh`
+
+推荐触发值：
+
+- `manual`：手动刷新，适合日常临时交接。
+- `task_closeout`：任务完成后刷新，给下一个模型或编辑器留下最小读取顺序。
+- `model_switch`：模型 / IDE 切换前刷新。
+- `workspace_check`：工作区 readiness 检查通过后刷新。
+
+包装器行为：
+
+- 先根据目标类型运行 `test-takeover-readiness` 或 `test-workspace-readiness`。
+- `not_ready` 时停止刷新，不生成新的接管包。
+- 可选在出现 warning 时停止：`-FailOnReadinessWarning` / `--fail-on-readiness-warning`。
+- readiness 通过后，再调用 `generate-takeover-pack`。
+- 刷新完成后输出下一步提示，明确这是 task closeout、model switch 还是 workspace check 场景。
+
+边界：
+
+- 包装器不自动提交、不自动 push，也不自动修改项目事实源。
+- 是否跟踪 `takeover-pack/` 目录由项目自己的 Git 策略决定；接管包本身仍然是可重建生成物。

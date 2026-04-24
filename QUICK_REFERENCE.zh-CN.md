@@ -62,20 +62,20 @@ bash ./AI-Coding-Takeover-SOP/scripts/test-takeover-readiness.sh --target-path .
 bash ./AI-Coding-Takeover-SOP/scripts/test-workspace-readiness.sh --workspace-path ./Code
 ```
 
-## 3. 接管包生成
+## 3. 接管包刷新 / 生成
 
 Windows / PowerShell：
 
 ```powershell
-.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project
-.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code -FocusRepo your-project
+.\AI-Coding-Takeover-SOP\scripts\refresh-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project -Trigger task_closeout
+.\AI-Coding-Takeover-SOP\scripts\refresh-takeover-pack.ps1 -TargetPath E:\2026\Code -FocusRepo your-project -Trigger model_switch
 ```
 
 Linux/macOS：
 
 ```bash
-bash ./AI-Coding-Takeover-SOP/scripts/generate-takeover-pack.sh --target-path ./your-project
-bash ./AI-Coding-Takeover-SOP/scripts/generate-takeover-pack.sh --target-path ./Code --focus-repo your-project
+bash ./AI-Coding-Takeover-SOP/scripts/refresh-takeover-pack.sh --target-path ./your-project --trigger task_closeout
+bash ./AI-Coding-Takeover-SOP/scripts/refresh-takeover-pack.sh --target-path ./Code --focus-repo your-project --trigger model_switch
 ```
 
 默认输出：
@@ -83,6 +83,12 @@ bash ./AI-Coding-Takeover-SOP/scripts/generate-takeover-pack.sh --target-path ./
 ```text
 takeover-pack/TAKEOVER_BRIEF.md
 takeover-pack/TAKEOVER_MANIFEST.json
+```
+
+低层生成器保留给手动场景：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project
 ```
 
 切换模型或 IDE 时，先读 `TAKEOVER_BRIEF.md`，再按 manifest 的 `read_order` 增量读取。

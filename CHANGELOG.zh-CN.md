@@ -2,6 +2,10 @@
 
 ## 2026-04-24
 
+- 新增 `scripts/refresh-takeover-pack.ps1` 和 `scripts/refresh-takeover-pack.sh`，作为带 readiness 前置检查的接管包刷新包装器。
+- 新增按触发场景刷新的接管包流程，覆盖 `task_closeout`、`model_switch`、`workspace_check` 和手动刷新。
+- 更新 `specification/TAKEOVER_PACK.md`、README、使用手册、速查、Playbook、文件说明索引、manifest、版本记录、进化历史、进化候选池、完整性检查和包哈希，发布 `0.14.0`。
+- 将包版本升级到 `0.14.0`。
 - 新增 `specification/TAKEOVER_PACK.md`，定义生成式接管包的输出边界、最小读取顺序和安全规则。
 - 新增 `scripts/generate-takeover-pack.ps1` 和 `scripts/generate-takeover-pack.sh`，生成 `TAKEOVER_BRIEF.md` 与 `TAKEOVER_MANIFEST.json`。
 - 支持项目级、工作区级、工作区 `repo` / `system` 聚焦三类接管包生成。

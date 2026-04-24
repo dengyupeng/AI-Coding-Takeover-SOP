@@ -128,18 +128,18 @@ bash ./AI-Coding-Takeover-SOP/scripts/test-workspace-readiness.sh --workspace-pa
 
 The workspace readiness check covers `workspace.config.json`, workspace mode consistency, required workspace files, repo paths, Git profile references, repo-local Git identity, system docs, and misplaced project-level docs at the workspace root.
 
-Before switching models or editors, you can generate a takeover pack so the next AI reads only the minimum necessary context:
+Before task closeout, model/editor switching, or a workspace-level handoff, prefer refreshing the takeover pack so readiness is checked first and the next AI reads only the minimum necessary context:
 
 ```powershell
-.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project
-.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code -FocusRepo your-project
+.\AI-Coding-Takeover-SOP\scripts\refresh-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project -Trigger task_closeout
+.\AI-Coding-Takeover-SOP\scripts\refresh-takeover-pack.ps1 -TargetPath E:\2026\Code -FocusRepo your-project -Trigger model_switch
 ```
 
 Linux/macOS:
 
 ```bash
-bash ./AI-Coding-Takeover-SOP/scripts/generate-takeover-pack.sh --target-path ./your-project
-bash ./AI-Coding-Takeover-SOP/scripts/generate-takeover-pack.sh --target-path ./Code --focus-repo your-project
+bash ./AI-Coding-Takeover-SOP/scripts/refresh-takeover-pack.sh --target-path ./your-project --trigger task_closeout
+bash ./AI-Coding-Takeover-SOP/scripts/refresh-takeover-pack.sh --target-path ./Code --focus-repo your-project --trigger model_switch
 ```
 
 Default output:
@@ -153,6 +153,12 @@ Recommended handoff order for the next AI:
 
 1. Read `TAKEOVER_BRIEF.md`.
 2. Follow the `read_order` from `TAKEOVER_MANIFEST.json`.
+
+Use the lower-level generator only when you intentionally want to skip readiness checks or build the pack inside another automation layer:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project
+```
 
 ### Mode A: Initialize A Project From Outside
 

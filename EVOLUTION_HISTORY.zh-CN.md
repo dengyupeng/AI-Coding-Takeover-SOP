@@ -362,6 +362,25 @@ AI 接管编码 SOP 本身会持续变化。只看最终文件，后来的 AI �
 - 风险信息应优先来自 `HANDOFF.md` 的 `Blockers / Risks`，而不是只靠脚本生成告警。
 - 先把 PowerShell 路径做扎实，再通过同一规范对齐 Bash 路径，比一开始追求两端都复杂更稳。
 
+### 0.14.0：把接管包刷新正式接到收尾和切换流程
+
+在 `0.13.0` 有了稳定生成器之后，新的问题不是“能不能生成”，而是“什么时候刷新、刷新前要不要先验状态”。
+
+采用：
+
+- 新增 `refresh-takeover-pack.ps1` 和 `.sh`。
+- 把刷新动作拆成独立包装器，而不是继续往 `generate-takeover-pack` 里堆触发逻辑。
+- 刷新前先调用 `test-takeover-readiness` 或 `test-workspace-readiness`。
+- 正式支持 `task_closeout`、`model_switch`、`workspace_check` 和 `manual` 四类触发值。
+- 更新 README、使用手册、速查和 Playbook，把刷新脚本提升为推荐入口。
+
+关键判断：
+
+- “自动刷新”真正要固定下来的不是定时器，而是触发点和前置校验。
+- 生成器和包装器要分层：一个只负责产物，一个负责挂到流程。
+- readiness 没过时应该停止刷新，而不是继续生成一个看起来很新的旧状态摘要。
+- 接管包刷新仍然不能越权成自动提交器；原始事实源和 Git 提交边界不变。
+
 ## 外部资料吸收情况
 
 ### `agent-skills-main`

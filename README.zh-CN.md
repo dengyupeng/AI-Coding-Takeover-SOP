@@ -23,6 +23,7 @@
 - 一个工作区里同时有多个独立项目、前后端分仓项目时，AI 容易混淆边界。
 - AI 容易一次性读满所有文档，导致上下文浪费、重点丢失，甚至把敏感信息写进长期记录。
 - 模型或编辑器切换时，新的 AI 往往还要从头重扫工作区和项目文档。
+- 接管包生成后如果长期不刷新，很快又会过期。
 
 ## 推荐先读
 
@@ -95,11 +96,11 @@ bash ./AI-Coding-Takeover-SOP/scripts/test-package-integrity.sh --package-path .
 .\AI-Coding-Takeover-SOP\scripts\test-workspace-readiness.ps1 -WorkspacePath E:\2026\Code
 ```
 
-为其他模型或编辑器生成接管包：
+为其他模型或编辑器刷新接管包：
 
 ```powershell
-.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project
-.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code -FocusRepo your-project
+.\AI-Coding-Takeover-SOP\scripts\refresh-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project -Trigger model_switch
+.\AI-Coding-Takeover-SOP\scripts\refresh-takeover-pack.ps1 -TargetPath E:\2026\Code -FocusRepo your-project -Trigger workspace_check
 ```
 
 Linux/macOS：
@@ -108,7 +109,7 @@ Linux/macOS：
 bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --workspace-mode multi_project_systems --create-workspace-agents --create-systems-dir --dry-run
 bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --workspace-mode multi_project_systems --create-workspace-agents --create-systems-dir
 bash ./AI-Coding-Takeover-SOP/scripts/test-workspace-readiness.sh --workspace-path ./Code
-bash ./AI-Coding-Takeover-SOP/scripts/generate-takeover-pack.sh --target-path ./your-project
+bash ./AI-Coding-Takeover-SOP/scripts/refresh-takeover-pack.sh --target-path ./your-project --trigger model_switch
 ```
 
 更新 SOP 包后重算哈希：
@@ -161,7 +162,7 @@ AI-Coding-Takeover-SOP/
   CHANGELOG.zh-CN.md        -> 中文变更记录
   specification/            -> 通用规范
   templates/                -> 初始化项目和工作区用模板
-  scripts/                  -> Windows/Linux 项目初始化、工作区初始化、接管包生成、预演、健康检查、完整性检查和哈希更新脚本
+  scripts/                  -> Windows/Linux 项目初始化、工作区初始化、接管包生成/刷新、预演、健康检查、完整性检查和哈希更新脚本
   skills/                   -> 可积累的通用技能，当前已含首批高频 skill、长时间自动编码循环和命令 allowlist 安全 skill
 ```
 

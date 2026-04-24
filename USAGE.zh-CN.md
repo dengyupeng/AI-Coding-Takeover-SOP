@@ -162,18 +162,18 @@ bash ./AI-Coding-Takeover-SOP/scripts/test-workspace-readiness.sh --workspace-pa
 - `takeover_enabled` 的 repo 是否具备最小项目级入口
 - 是否把项目级 `docs/00-10` 错放在工作区根目录
 
-模型或编辑器切换前，可以先生成一个接管包，让下一个 AI 只读最小必要上下文：
+任务收尾、模型 / 编辑器切换前，或工作区层准备交接时，推荐优先刷新接管包。刷新脚本会先跑 readiness 检查，再生成最新接管包：
 
 ```powershell
-.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project
-.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code -FocusRepo your-project
+.\AI-Coding-Takeover-SOP\scripts\refresh-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project -Trigger task_closeout
+.\AI-Coding-Takeover-SOP\scripts\refresh-takeover-pack.ps1 -TargetPath E:\2026\Code -FocusRepo your-project -Trigger model_switch
 ```
 
 Linux/macOS：
 
 ```bash
-bash ./AI-Coding-Takeover-SOP/scripts/generate-takeover-pack.sh --target-path ./your-project
-bash ./AI-Coding-Takeover-SOP/scripts/generate-takeover-pack.sh --target-path ./Code --focus-repo your-project
+bash ./AI-Coding-Takeover-SOP/scripts/refresh-takeover-pack.sh --target-path ./your-project --trigger task_closeout
+bash ./AI-Coding-Takeover-SOP/scripts/refresh-takeover-pack.sh --target-path ./Code --focus-repo your-project --trigger model_switch
 ```
 
 默认输出：
@@ -187,6 +187,12 @@ takeover-pack/TAKEOVER_MANIFEST.json
 
 1. `TAKEOVER_BRIEF.md`
 2. 按 `TAKEOVER_MANIFEST.json` 的 `read_order` 增量读取
+
+如果你明确想跳过 readiness 检查，或要把生成动作嵌入别的自动化，再直接调用底层生成器：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project
+```
 
 ### 新项目
 

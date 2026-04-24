@@ -7,10 +7,10 @@ Use `CHANGELOG.md` for detailed change history. Use this file for release/versio
 ## Current Version
 
 ```text
-0.13.0
+0.14.0
 ```
 
-Status: takeover pack generation release
+Status: takeover pack refresh release
 
 Release date: 2026-04-24
 
@@ -27,6 +27,23 @@ MAJOR.MINOR.PATCH
 - `PATCH`: Fixes, wording improvements, prompt improvements, small template adjustments, typo fixes.
 
 ## Release Records
+
+### 0.14.0 - 2026-04-24
+
+Takeover pack refresh release.
+
+Includes:
+
+- Added `scripts/refresh-takeover-pack.ps1`.
+- Added `scripts/refresh-takeover-pack.sh`.
+- Added readiness-first takeover-pack refresh flow for `task_closeout`, `model_switch`, `workspace_check`, and manual refresh.
+- Connected takeover-pack refresh to existing project and workspace readiness checks instead of turning generation into a blind default step.
+- Updated `specification/TAKEOVER_PACK.md`, README, usage docs, quick reference, playbook, file index, manifest, changelog, evolution history, backlog, integrity checks, and package hashes.
+
+Notes:
+
+- `refresh-takeover-pack` is the recommended handoff entrypoint; `generate-takeover-pack` remains the lower-level generator.
+- The refresh wrapper still does not auto-commit or replace the original source-of-truth files.
 
 ### 0.13.0 - 2026-04-24
 
@@ -402,8 +419,8 @@ Notes:
 
 ## Next Version Candidates
 
-Potential `0.14.0` improvements:
+Potential `0.15.0` improvements:
 
-- Add automatic takeover-pack refresh before task closeout or model switching.
 - Add the first tech-stack-specific skill.
 - Add migration guidance for mixed workspace/project documentation when needed.
+- Add takeover-pack freshness or Git-tracking guidance if generated-pack drift becomes a recurring issue.

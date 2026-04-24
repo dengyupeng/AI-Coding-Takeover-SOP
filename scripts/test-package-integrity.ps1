@@ -157,7 +157,7 @@ if ($Manifest -and (Test-PackagePath "PACKAGE_HASHES.json")) {
     }
 }
 
-foreach ($Script in @("scripts/init-agent-project.ps1", "scripts/init-agent-workspace.ps1", "scripts/test-workspace-readiness.ps1", "scripts/generate-takeover-pack.ps1", "scripts/test-takeover-readiness.ps1", "scripts/test-package-integrity.ps1", "scripts/update-package-hashes.ps1")) {
+foreach ($Script in @("scripts/init-agent-project.ps1", "scripts/init-agent-workspace.ps1", "scripts/test-workspace-readiness.ps1", "scripts/generate-takeover-pack.ps1", "scripts/refresh-takeover-pack.ps1", "scripts/test-takeover-readiness.ps1", "scripts/test-package-integrity.ps1", "scripts/update-package-hashes.ps1")) {
     if (Test-PackagePath $Script) {
         try {
             $null = [scriptblock]::Create((Get-Content -LiteralPath (Join-Path $PackageRoot $Script) -Raw))
@@ -169,7 +169,7 @@ foreach ($Script in @("scripts/init-agent-project.ps1", "scripts/init-agent-work
 }
 
 $BashCommand = Get-Command bash -ErrorAction SilentlyContinue
-foreach ($Script in @("scripts/init-agent-project.sh", "scripts/init-agent-workspace.sh", "scripts/test-workspace-readiness.sh", "scripts/generate-takeover-pack.sh", "scripts/test-takeover-readiness.sh", "scripts/test-package-integrity.sh", "scripts/update-package-hashes.sh")) {
+foreach ($Script in @("scripts/init-agent-project.sh", "scripts/init-agent-workspace.sh", "scripts/test-workspace-readiness.sh", "scripts/generate-takeover-pack.sh", "scripts/refresh-takeover-pack.sh", "scripts/test-takeover-readiness.sh", "scripts/test-package-integrity.sh", "scripts/update-package-hashes.sh")) {
     if (Test-PackagePath $Script) {
         if ($BashCommand) {
             & bash -n (Join-Path $PackageRoot $Script)

@@ -1,9 +1,9 @@
 {
   "name": "AI-Coding-Takeover-SOP",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "release_date": "2026-04-24",
-  "status": "takeover pack generation release",
-  "description": "Reusable AI coding project takeover SOP package with project initialization, workspace initialization scripts, machine-readable workspace configuration, workspace readiness checks, generated takeover packs for model/editor switching, multi-project workspace guidance, structured handoff patterns, layered context retrieval, subagent templates, readiness checks, package integrity checks, safety rules, handoff records, work reports, an evolution backlog, and evolving skills.",
+  "status": "takeover pack refresh release",
+  "description": "Reusable AI coding project takeover SOP package with project initialization, workspace initialization scripts, machine-readable workspace configuration, workspace readiness checks, generated takeover packs, readiness-first takeover-pack refresh wrappers for model/editor switching and task closeout, multi-project workspace guidance, structured handoff patterns, layered context retrieval, subagent templates, readiness checks, package integrity checks, safety rules, handoff records, work reports, an evolution backlog, and evolving skills.",
   "platforms": [
     "windows-powershell",
     "linux-bash",
@@ -22,6 +22,7 @@
     "workspace_config",
     "workspace_readiness_check",
     "generated_takeover_pack",
+    "takeover_pack_refresh",
     "quick_reference_prompts",
     "unified_prompt_library",
     "failure_handling_playbook",
@@ -56,12 +57,14 @@
     "windows_init": "scripts/init-agent-project.ps1",
     "windows_workspace_readiness": "scripts/test-workspace-readiness.ps1",
     "windows_takeover_pack": "scripts/generate-takeover-pack.ps1",
+    "windows_takeover_refresh": "scripts/refresh-takeover-pack.ps1",
     "windows_readiness": "scripts/test-takeover-readiness.ps1",
     "windows_integrity": "scripts/test-package-integrity.ps1",
     "windows_hash_update": "scripts/update-package-hashes.ps1",
     "linux_init": "scripts/init-agent-project.sh",
     "linux_workspace_readiness": "scripts/test-workspace-readiness.sh",
     "linux_takeover_pack": "scripts/generate-takeover-pack.sh",
+    "linux_takeover_refresh": "scripts/refresh-takeover-pack.sh",
     "linux_readiness": "scripts/test-takeover-readiness.sh",
     "linux_integrity": "scripts/test-package-integrity.sh",
     "linux_hash_update": "scripts/update-package-hashes.sh"
@@ -155,6 +158,7 @@
     "scripts/init-agent-workspace.ps1",
     "scripts/test-workspace-readiness.ps1",
     "scripts/generate-takeover-pack.ps1",
+    "scripts/refresh-takeover-pack.ps1",
     "scripts/test-takeover-readiness.ps1",
     "scripts/test-package-integrity.ps1",
     "scripts/update-package-hashes.ps1",
@@ -162,6 +166,7 @@
     "scripts/init-agent-workspace.sh",
     "scripts/test-workspace-readiness.sh",
     "scripts/generate-takeover-pack.sh",
+    "scripts/refresh-takeover-pack.sh",
     "scripts/test-takeover-readiness.sh",
     "scripts/test-package-integrity.sh",
     "scripts/update-package-hashes.sh",
@@ -182,6 +187,8 @@
     "windows_workspace_readiness": ".\\AI-Coding-Takeover-SOP\\scripts\\test-workspace-readiness.ps1 -WorkspacePath E:\\2026\\Code",
     "windows_takeover_pack_project": ".\\AI-Coding-Takeover-SOP\\scripts\\generate-takeover-pack.ps1 -TargetPath E:\\2026\\Code\\your-project",
     "windows_takeover_pack_workspace": ".\\AI-Coding-Takeover-SOP\\scripts\\generate-takeover-pack.ps1 -TargetPath E:\\2026\\Code -FocusRepo your-project",
+    "windows_takeover_refresh_project": ".\\AI-Coding-Takeover-SOP\\scripts\\refresh-takeover-pack.ps1 -TargetPath E:\\2026\\Code\\your-project -Trigger task_closeout",
+    "windows_takeover_refresh_workspace": ".\\AI-Coding-Takeover-SOP\\scripts\\refresh-takeover-pack.ps1 -TargetPath E:\\2026\\Code -FocusRepo your-project -Trigger model_switch",
     "windows_readiness": ".\\AI-Coding-Takeover-SOP\\scripts\\test-takeover-readiness.ps1 -TargetPath E:\\2026\\Code\\your-project",
     "windows_integrity": ".\\AI-Coding-Takeover-SOP\\scripts\\test-package-integrity.ps1 -PackagePath .\\AI-Coding-Takeover-SOP",
     "windows_hash_update": ".\\AI-Coding-Takeover-SOP\\scripts\\update-package-hashes.ps1 -PackagePath .\\AI-Coding-Takeover-SOP",
@@ -190,6 +197,8 @@
     "linux_workspace_readiness": "bash ./AI-Coding-Takeover-SOP/scripts/test-workspace-readiness.sh --workspace-path ./Code",
     "linux_takeover_pack_project": "bash ./AI-Coding-Takeover-SOP/scripts/generate-takeover-pack.sh --target-path ./your-project",
     "linux_takeover_pack_workspace": "bash ./AI-Coding-Takeover-SOP/scripts/generate-takeover-pack.sh --target-path ./Code --focus-repo your-project",
+    "linux_takeover_refresh_project": "bash ./AI-Coding-Takeover-SOP/scripts/refresh-takeover-pack.sh --target-path ./your-project --trigger task_closeout",
+    "linux_takeover_refresh_workspace": "bash ./AI-Coding-Takeover-SOP/scripts/refresh-takeover-pack.sh --target-path ./Code --focus-repo your-project --trigger model_switch",
     "linux_readiness": "bash ./AI-Coding-Takeover-SOP/scripts/test-takeover-readiness.sh --target-path ./your-project",
     "linux_integrity": "bash ./AI-Coding-Takeover-SOP/scripts/test-package-integrity.sh --package-path ./AI-Coding-Takeover-SOP",
     "linux_hash_update": "bash ./AI-Coding-Takeover-SOP/scripts/update-package-hashes.sh --package-path ./AI-Coding-Takeover-SOP"
@@ -202,6 +211,7 @@
     "Workspace-layer docs are optional and should not be auto-created by project initialization scripts.",
     "workspace.config.json is the machine-readable workspace fact source for scripts and future takeover packs.",
     "Generated takeover packs are derived artifacts. Source of truth remains the original project/workspace files and Git.",
+    "Use refresh-takeover-pack as the preferred handoff entrypoint when you want readiness checks before generating a new takeover pack.",
     "Use package integrity checks before backing up or copying this package as a stable version."
   ]
 }

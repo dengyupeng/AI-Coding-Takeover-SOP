@@ -198,7 +198,8 @@ AGENTS.md、HANDOFF.md、WORK_REPORT.md、tasks.json、progress.md，以及 docs
 6. 如有技术决策、风险、踩坑，更新 `docs/08_TECH_NOTES.md`。
 7. 查看 `git status` 和 `git diff --stat`。
 8. 提交 Git commit。
-9. 汇报 commit hash、验证结果和下一步。
+9. 如果任务要交给下一个模型、编辑器或 session，运行 `refresh-takeover-pack` 刷新接管包。
+10. 汇报 commit hash、验证结果和下一步。
 
 ### 完成提示词
 
@@ -206,6 +207,7 @@ AGENTS.md、HANDOFF.md、WORK_REPORT.md、tasks.json、progress.md，以及 docs
 请收尾当前任务。
 运行相关验证，更新 HANDOFF.md、WORK_REPORT.md、必要的 docs 文档、tasks.json/progress.md（如果使用）。
 然后查看 git status 和 git diff --stat，提交 commit。
+如果任务后面要交给其他模型、编辑器或下一个 session，运行 refresh-takeover-pack 刷新 takeover-pack。
 最后汇报改动范围、验证结果、commit hash、未验证项和下一步建议。
 ```
 
@@ -300,16 +302,16 @@ READ -> SELECT -> PLAN -> IMPLEMENT -> VERIFY -> RECORD -> COMMIT -> NEXT
 
 ### 当前模型结束前
 
-先生成一个接管包，给下一个模型或编辑器最小读取顺序：
+先刷新一个接管包，给下一个模型或编辑器最小读取顺序。刷新脚本会先跑 readiness 检查，再生成最新接管包：
 
 ```powershell
-.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project
+.\AI-Coding-Takeover-SOP\scripts\refresh-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project -Trigger model_switch
 ```
 
 如果当前处在工作区层，而且要明确交给某个 repo 或 system：
 
 ```powershell
-.\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 -TargetPath E:\2026\Code -FocusRepo your-project
+.\AI-Coding-Takeover-SOP\scripts\refresh-takeover-pack.ps1 -TargetPath E:\2026\Code -FocusRepo your-project -Trigger workspace_check
 ```
 
 输出会写到：
