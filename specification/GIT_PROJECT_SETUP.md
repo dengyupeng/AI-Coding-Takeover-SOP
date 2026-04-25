@@ -130,7 +130,18 @@ Thumbs.db
 .agent-tmp/
 playwright-report/
 test-results/
+takeover-pack/
 ```
+
+`takeover-pack/` 的默认建议是**忽略**，因为它是可重建生成物，不是新的事实源。
+
+如果项目明确要求把交接快照提交进 Git，先确认：
+
+- 是否真的需要跨机器、远程审阅或离线恢复时直接读取接管包。
+- 是否接受它在频繁刷新时带来的额外 diff 噪声。
+- 是否能保证刷新接管包时同步更新 `HANDOFF.md`、`docs/06_PROGRESS.md` 等事实源。
+
+只有上述条件成立时，才考虑把 `takeover-pack/` 从 `.gitignore` 中移除并显式跟踪。
 
 ## 6. Commit 规则
 

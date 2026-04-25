@@ -124,9 +124,9 @@ PY
       specification/PERMISSIONS_AND_SAFETY.md specification/TASKS_TEMPLATE.json specification/ENGINEERING_RULES.md
       specification/COMMAND_ALLOWLIST_TEMPLATE.md specification/WORKSPACE_CONFIG.md specification/WORKSPACE_INITIALIZATION.md specification/CONTEXT_RETRIEVAL.md specification/TAKEOVER_PACK.md specification/HANDOFF_PATTERNS.md specification/SUBAGENT_TEMPLATE.md
       templates/AGENTS.md templates/WORKSPACE_AGENTS.md templates/HANDOFF.md templates/WORK_REPORT.md templates/tasks.json templates/docs/00_AI_WORKBOOK.md templates/workspace/docs/WORKSPACE_PROJECT_MAP.md
-      scripts/init-agent-project.ps1 scripts/init-agent-workspace.ps1 scripts/test-workspace-readiness.ps1 scripts/generate-takeover-pack.ps1 scripts/refresh-takeover-pack.ps1 scripts/test-takeover-readiness.ps1 scripts/test-package-integrity.ps1
+      scripts/init-agent-project.ps1 scripts/init-agent-workspace.ps1 scripts/test-workspace-readiness.ps1 scripts/generate-takeover-pack.ps1 scripts/refresh-takeover-pack.ps1 scripts/test-takeover-pack-freshness.ps1 scripts/test-takeover-readiness.ps1 scripts/test-package-integrity.ps1
       scripts/update-package-hashes.ps1
-      scripts/init-agent-project.sh scripts/init-agent-workspace.sh scripts/test-workspace-readiness.sh scripts/generate-takeover-pack.sh scripts/refresh-takeover-pack.sh scripts/test-takeover-readiness.sh scripts/test-package-integrity.sh
+      scripts/init-agent-project.sh scripts/init-agent-workspace.sh scripts/test-workspace-readiness.sh scripts/generate-takeover-pack.sh scripts/refresh-takeover-pack.sh scripts/test-takeover-pack-freshness.sh scripts/test-takeover-readiness.sh scripts/test-package-integrity.sh
       scripts/update-package-hashes.sh
       skills/README.md skills/_template/SKILL.md
       skills/autonomous-coding-loop/SKILL.md skills/command-allowlist-safety/SKILL.md
@@ -215,7 +215,7 @@ PY
     fi
   fi
 
-  for script in scripts/init-agent-project.sh scripts/init-agent-workspace.sh scripts/test-workspace-readiness.sh scripts/generate-takeover-pack.sh scripts/refresh-takeover-pack.sh scripts/test-takeover-readiness.sh scripts/test-package-integrity.sh scripts/update-package-hashes.sh; do
+  for script in scripts/init-agent-project.sh scripts/init-agent-workspace.sh scripts/test-workspace-readiness.sh scripts/generate-takeover-pack.sh scripts/refresh-takeover-pack.sh scripts/test-takeover-pack-freshness.sh scripts/test-takeover-readiness.sh scripts/test-package-integrity.sh scripts/update-package-hashes.sh; do
     [[ -f "$package_root/$script" ]] && { bash -n "$package_root/$script" && add_result "pass" "bash" "$script" "Bash script parses successfully." "$script" || add_result "error" "bash" "$script" "Bash syntax check failed." "$script" "Run bash -n and fix syntax."; }
   done
 

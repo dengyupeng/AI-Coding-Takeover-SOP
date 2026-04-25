@@ -61,6 +61,25 @@ git status 和最近 5 条 commit。
 然后输出项目接管摘要：项目类型、技术栈、当前阶段、未提交改动、风险、阻塞和最安全的下一步任务。
 ```
 
+### 1b. 有产品/设计文档的新项目
+
+如果初始化时用了 `--source-docs` / `-SourceDocs`，源文档已在 `docs/source/` 中：
+
+```text
+这是一个新项目，产品/设计文档已放在 docs/source/ 中。
+请先读取 AGENTS.md 和 docs/00_AI_WORKBOOK.md。不要修改业务代码。
+然后读取 docs/source/ 中的所有文件。
+如果项目中存在 AI-Coding-Takeover-SOP/skills/spec-plan-from-source-docs/SKILL.md，请读取并按照其流程执行。
+如果不存在，请按以下流程操作：
+1. 分析所有源文档，生成 docs/source/ANALYSIS_SUMMARY.md。
+2. 根据分析结果填写 SPEC.md 草稿，信息不足处标记 [NEEDS CLARIFICATION]。
+3. 展示 SPEC 草稿、假设列表和开放问题，等待我确认。
+4. 确认后，拆分为 PLAN.md 草稿（小任务、可验证、单 session 可完成）。
+5. 展示 PLAN 草稿，等待我确认。
+6. 确认后，生成 tasks.json，填充 docs/01-03，更新 HANDOFF.md 和 WORK_REPORT.md，提交。
+每一步都需要等待我确认后再进入下一步。
+```
+
 ### 2. 旧项目
 
 ```text
@@ -183,6 +202,16 @@ takeover-pack/TAKEOVER_BRIEF.md
 takeover-pack/TAKEOVER_MANIFEST.json
 ```
 
+如果你准备复用一个在后续本地修改或新 commit 之后留下来的旧接管包，先检查 freshness：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\test-takeover-pack-freshness.ps1 -TargetPath E:\2026\Code\your-project
+```
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/test-takeover-pack-freshness.sh --target-path ./your-project
+```
+
 建议切换模型或 IDE 时先让新的 AI 读取：
 
 1. `TAKEOVER_BRIEF.md`
@@ -213,6 +242,16 @@ Linux/macOS / Bash：
 ```bash
 bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project --copy-package --init-git --dry-run
 bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project --copy-package --init-git
+```
+
+如果有产品/设计文档，加 `-SourceDocs` / `--source-docs`：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit -SourceDocs C:\path\to\design-docs
+```
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project --copy-package --init-git --source-docs /path/to/design-docs
 ```
 
 先跑一次接管健康检查：
@@ -423,6 +462,26 @@ docs/
 ```powershell
 .\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit -DryRun
 ```
+
+### 方式三b：带产品/设计文档初始化
+
+适合有现成产品文档、功能设计文档（PRD、产品说明、功能设计、API 契约、用户故事等）的新项目。AI 会分析文档、生成结构化计划，经人工确认后逐个执行任务。
+
+Windows / PowerShell：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit -SourceDocs C:\path\to\design-docs
+```
+
+Linux/macOS / Bash：
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project --copy-package --init-git --source-docs /path/to/design-docs
+```
+
+脚本会把指定路径下的所有文件复制到目标项目的 `docs/source/` 中。初始化完成后，使用"有产品/设计文档的新项目"提示词（见上方 1b）启动源文档分析流程。
+
+分析流程遵循两阶段确认协议：先确认 SPEC（AI 对文档的解读是否正确），再确认 PLAN（任务拆分是否合理）。两个 gate 都通过后才生成 tasks.json。详见 `specification/SOURCE_DOCS_ANALYSIS.md` 和 `skills/spec-plan-from-source-docs/SKILL.md`。
 
 ### 方式四：接管前健康检查
 
@@ -657,6 +716,16 @@ progress.md（如果存在）、docs/06_PROGRESS.md、docs/08_TECH_NOTES.md，
 - `docs/08_TECH_NOTES.md`，当有技术决策、风险、踩坑或重要修复时
 - Git commit
 
+任务收尾、模型切换或工作区交接前，建议刷新接管包：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\refresh-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project -Trigger task_closeout
+```
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/refresh-takeover-pack.sh --target-path ./your-project --trigger task_closeout
+```
+
 ## 长时间运行模式
 
 适合让 AI 连续工作多个 session。
@@ -761,9 +830,17 @@ skills/_template/SKILL.md
 .\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit
 ```
 
+如果有产品/设计文档，加 `-SourceDocs`：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit -SourceDocs C:\path\to\design-docs
+```
+
 然后开启 AI 会话：
 
 ```text
 请读取 AGENTS.md 和 docs/00_AI_WORKBOOK.md。先不要修改代码。
 请输出项目接管摘要，并给出最安全的下一步任务。
 ```
+
+如果初始化时带了源文档，改用"有产品/设计文档的新项目"提示词（见上方 1b）。

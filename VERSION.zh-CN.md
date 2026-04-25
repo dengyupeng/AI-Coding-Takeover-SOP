@@ -7,12 +7,12 @@
 ## 当前版本
 
 ```text
-0.14.0
+0.15.0
 ```
 
-状态：接管包刷新版本
+状态：源文档分析管道版本
 
-发布日期：2026-04-24
+发布日期：2026-04-25
 
 ## 版本规则
 
@@ -27,6 +27,76 @@ MAJOR.MINOR.PATCH
 - `PATCH`：修复和小改进，例如措辞优化、提示词优化、模板字段小调整、错别字修复。
 
 ## 发布记录
+
+### 0.15.0 - 2026-04-25
+
+源文档分析管道版本。
+
+包含：
+
+- 新增 `specification/SOURCE_DOCS_ANALYSIS.md`，定义源文档分析规则、存放位置、摘要格式和两阶段确认协议。
+- 新增 skill：`skills/spec-plan-from-source-docs`，从产品/设计文档自动生成 SPEC、PLAN 和 tasks.json。
+- 扩展 `init-agent-project.sh` 和 `init-agent-project.ps1`，新增 `--source-docs` / `-SourceDocs` 参数，初始化时复制源文档到 `docs/source/`。
+- 在 `PROMPTS.md` 和 `PROMPTS.zh-CN.md` 中新增"源文档分析"提示词。
+- 更新 USAGE、PLAYBOOK、QUICK_REFERENCE、文件索引、skills 索引、specification 索引、manifest、变更记录和包哈希。
+
+说明：
+
+- 源文档分析管道遵循两阶段确认协议：先确认 SPEC（AI 对文档的解读），再确认 PLAN（任务拆分）。两个 gate 都通过后才生成 tasks.json。
+- 源文档保留在 `docs/source/` 中作为参考，不应删除。
+- tasks.json 确认后，使用长时间运行模式或 `autonomous-coding-loop` skill 执行任务。
+
+### 0.14.3 - 2026-04-25
+
+接管包新鲜度工作流集成版本。
+
+包含：
+
+- 更新 `scripts/refresh-takeover-pack.ps1`。
+- 更新 `scripts/refresh-takeover-pack.sh`。
+- 更新 README、使用手册、速查和 Playbook，把“复用旧接管包前先跑 freshness 检查”写成默认流程。
+- 让 refresh 输出在刷新后自动打印 freshness 检查摘要。
+- 更新变更记录、manifest 和包哈希。
+
+说明：
+
+- refresh 仍然只负责生成新接管包；freshness 检查继续保持只读。
+- 是否继续信任旧接管包，现在明确要求先通过 `test-takeover-pack-freshness` 再决定。
+
+### 0.14.2 - 2026-04-25
+
+接管包新鲜度检查器版本。
+
+包含：
+
+- 新增 `scripts/test-takeover-pack-freshness.ps1`。
+- 新增 `scripts/test-takeover-pack-freshness.sh`。
+- 把接管包新鲜度规则落成只读检查命令，对比 source-of-truth 文件和 Git 快照与 manifest 中的存档值。
+- 更新 `specification/TAKEOVER_PACK.md`、变更记录、manifest 和包哈希。
+
+说明：
+
+- 新鲜度检查器不会修改接管包、`.gitignore` 或原始事实源文件。
+- 年龄仍然只是 warning 信号，stale 仍以事实源漂移和 Git 漂移为主。
+
+### 0.14.1 - 2026-04-25
+
+接管包新鲜度规则版本。
+
+包含：
+
+- 更新 `specification/TAKEOVER_PACK.md`。
+- 更新 `specification/GIT_PROJECT_SETUP.md`。
+- 更新 `scripts/generate-takeover-pack.ps1`。
+- 更新 `scripts/generate-takeover-pack.sh`。
+- 为接管包新增基于事实源漂移和 Git 漂移的新鲜度元数据。
+- 明确默认 Git 策略：忽略 `takeover-pack/`，除非项目明确需要提交交接生成物。
+- 更新变更记录、manifest 和包哈希。
+
+说明：
+
+- 接管包是否过期，优先由事实源变化和 Git 状态变化决定，而不是由年龄单独决定。
+- 年龄仍可作为软提醒信号，但不应成为唯一失效标准。
 
 ### 0.14.0 - 2026-04-24
 
@@ -419,7 +489,7 @@ MAJOR.MINOR.PATCH
 
 ## 下一版本候选
 
-潜在 `0.15.0` 改进：
+潜在 `0.16.0` 改进：
 
 - 增加第一个技术栈专用 skill。
 - 需要时补工作区 / 项目混放文档迁移指南。

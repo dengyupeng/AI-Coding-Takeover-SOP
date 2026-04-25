@@ -157,18 +157,16 @@
 ### EB-009 接管包新鲜度 / Git 跟踪策略
 
 - 来源：接管包开始进入固定流程后，会自然出现“它是否过期”和“是否应该进入 Git”的边界问题。
-- 当前状态：`watch`
+- 当前状态：`done`
 - 优先级：低
 - 目标形态：定义接管包新鲜度判断、推荐 `.gitignore` / 跟踪策略，以及何时提醒重新刷新。
 - 为什么有价值：
   - 可减少“代码已提交但接管包还是旧的”这类认知偏差。
   - 可减少生成物把工作树弄脏后，AI 和人都不确定该不该提交的情况。
-- 为什么现在不采纳：
-  - 还需要观察真实项目里更常见的是“本地临时交接”还是“需要跨机器提交接管包”。
-  - 现在先把刷新动作和触发点稳定下来，比过早规定 Git 策略更重要。
-- 重新评估条件：
-  - 多次出现接管包漂移、dirty working tree 或“该不该 commit takeover-pack”这类重复问题。
-  - 已能总结出跨项目可复用的默认 Git 策略。
+- 已采纳实现：
+  - 已在 `0.14.1` 通过 `specification/TAKEOVER_PACK.md`、`specification/GIT_PROJECT_SETUP.md`、`scripts/generate-takeover-pack.ps1` 和 `scripts/generate-takeover-pack.sh` 实现。
+  - 默认 Git 策略改为忽略 `takeover-pack/`，只在项目明确需要提交交接生成物时跟踪。
+  - 接管包输出新增 freshness 元数据，按事实源漂移和 Git 漂移判断 stale，并保留 7 天软提醒阈值。
 
 ## 使用规则
 

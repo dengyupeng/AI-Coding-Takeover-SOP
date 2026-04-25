@@ -93,6 +93,12 @@ def read_text(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
+def file_timestamp(path: Path) -> str:
+    if not path.exists():
+        return ""
+    return __import__("datetime").datetime.fromtimestamp(path.stat().st_mtime, tz=__import__("datetime").timezone.utc).isoformat()
+
+
 def portable_path(root: Path, path: Path) -> str:
     try:
         return path.resolve().relative_to(root.resolve()).as_posix()
@@ -230,12 +236,26 @@ def read_item(path: str, reason: str):
     return {"path": path, "reason": reason}
 
 
+def tracked_source_item(root: Path, path: Path, role: str):
+    return {
+        "path": portable_path(root, path),
+        "role": role,
+        "last_modified_at": file_timestamp(path),
+    }
+
+
+def latest_timestamp(tracked_sources):
+    timestamps = sorted(item["last_modified_at"] for item in tracked_sources if item.get("last_modified_at"))
+    return timestamps[-1] if timestamps else ""
+
+
 def project_snapshot(project_path: Path, root_path: Path):
     project_root = project_path.resolve()
     project_name = project_root.name
     warnings = []
     read_order = []
     optional_reads = []
+    tracked_sources = []
 
     agents = project_root / "AGENTS.md"
     workbook = project_root / "docs" / "00_AI_WORKBOOK.md"
@@ -274,6 +294,19 @@ def project_snapshot(project_path: Path, root_path: Path):
     ):
         if path.exists():
             optional_reads.append(read_item(portable_path(root_path, path), reason))
+
+    for path, role in (
+        (agents, "project_entrypoint"),
+        (workbook, "project_workbook"),
+        (handoff, "project_handoff"),
+        (report, "project_work_report"),
+        (progress_doc, "project_progress_doc"),
+        (tech_notes, "project_tech_notes"),
+        (tasks, "project_tasks_state"),
+        (progress_log, "project_progress_log"),
+    ):
+        if path.exists():
+            tracked_sources.append(tracked_source_item(root_path, path, role))
 
     if not agents.exists():
         warnings.append(f"Project '{project_name}' is missing AGENTS.md.")
@@ -321,6 +354,8 @@ def project_snapshot(project_path: Path, root_path: Path):
         "tasks": tasks_state,
         "read_order": read_order,
         "optional_reads": optional_reads,
+        "tracked_sources": tracked_sources,
+        "latest_source_update_at": latest_timestamp(tracked_sources),
         "warnings": warnings,
     }
 
@@ -343,6 +378,31 @@ def build_brief(manifest):
         if value:
             label = key.replace("_", " ").title()
             lines.append(f"- {label}: {value}")
+    freshness = manifest.get("freshness")
+    if freshness:
+        lines.extend([
+            "",
+            "## Freshness",
+            "",
+            f"- Latest source update at generation: {freshness.get('latest_source_update_at', '')}",
+            f"- Soft review warning after: {freshness.get('warning_if_older_than_hours', '')} hours",
+        ])
+        lines.extend(f"- Stale if: {rule}" for rule in freshness.get("stale_if", []))
+    git_tracking = manifest.get("git_tracking")
+    if git_tracking:
+        lines.extend([
+            "",
+            "## Git Tracking",
+            "",
+            f"- Default mode: {git_tracking.get('default_mode', '')}",
+        ])
+        lines.extend(
+            f"- Recommended .gitignore entry: `{entry}`"
+            for entry in git_tracking.get("recommended_gitignore_entries", [])
+        )
+        lines.extend(f"- Track only when: {rule}" for rule in git_tracking.get("track_when", []))
+        if git_tracking.get("commit_rule_if_tracked"):
+            lines.append(f"- If tracked: {git_tracking['commit_rule_if_tracked']}")
     lines.extend(["", "## Minimal Read Order", ""])
     for index, item in enumerate(manifest["read_order"], start=1):
         lines.append(f"{index}. `{item['path']}` - {item['reason']}")
@@ -381,9 +441,10 @@ scope = "workspace" if workspace_config.exists() else "project"
 if scope == "project":
     project = project_snapshot(target_root, target_root)
     next_step = project["next_step"] or "Read AGENTS.md, docs/00_AI_WORKBOOK.md, and HANDOFF.md, then confirm git status before coding."
+    generation_time = __import__("datetime").datetime.now().astimezone().isoformat()
     manifest = {
         "schema_version": 1,
-        "generated_at": __import__("datetime").datetime.now().astimezone().isoformat(),
+        "generated_at": generation_time,
         "generator_version": generator_version,
         "scope": "project",
         "focus": {
@@ -406,6 +467,34 @@ if scope == "project":
         "known_risks": list(dict.fromkeys(project["blockers"])),
         "warnings": list(dict.fromkeys(project["warnings"])),
         "next_step": next_step,
+        "freshness": {
+            "generated_at": generation_time,
+            "latest_source_update_at": project["latest_source_update_at"],
+            "tracked_sources": project["tracked_sources"],
+            "git_snapshots": [
+                {
+                    "name": project["name"],
+                    "path": project["display_path"],
+                    "branch": project["git"]["branch"],
+                    "last_commit": project["git"]["last_commit"],
+                    "working_tree": project["git"]["working_tree"],
+                }
+            ],
+            "stale_if": [
+                "Any listed source-of-truth file changes after generation.",
+                "The focused Git branch, HEAD commit, or working tree state changes after generation.",
+            ],
+            "warning_if_older_than_hours": 168,
+        },
+        "git_tracking": {
+            "default_mode": "ignore",
+            "recommended_gitignore_entries": ["takeover-pack/"],
+            "track_when": [
+                "A committed handoff artifact is explicitly required for cross-machine or remote review workflows.",
+                "Downstream automation or another IDE must read the generated pack directly from Git.",
+            ],
+            "commit_rule_if_tracked": "Refresh at explicit handoff boundaries and commit it together with updated source-of-truth files.",
+        },
         "source_of_truth": [
             "AGENTS.md",
             "docs/00_AI_WORKBOOK.md",
@@ -428,6 +517,8 @@ else:
     focus_path = "."
     focused_repos = []
     warnings = []
+    tracked_sources = []
+    git_snapshots = []
 
     if focus_repo:
         selected = None
@@ -470,13 +561,17 @@ else:
     project_map = target_root / "docs" / "WORKSPACE_PROJECT_MAP.md"
     if workspace_agents.exists():
         read_order.append(read_item("AGENTS.md", "workspace entrypoint"))
+        tracked_sources.append(tracked_source_item(target_root, workspace_agents, "workspace_entrypoint"))
     read_order.append(read_item("workspace.config.json", "machine-readable workspace mode, repo map, and git profiles"))
+    tracked_sources.append(tracked_source_item(target_root, workspace_config, "workspace_config"))
     if project_map.exists():
         read_order.append(read_item("docs/WORKSPACE_PROJECT_MAP.md", "human-readable workspace routing map"))
+        tracked_sources.append(tracked_source_item(target_root, project_map, "workspace_project_map"))
     if focus_type == "system":
         system_doc = target_root / "docs" / "systems" / f"{focus_name}.md"
         if system_doc.exists():
             read_order.append(read_item(portable_path(target_root, system_doc), "cross-repo system contract and integration order"))
+            tracked_sources.append(tracked_source_item(target_root, system_doc, "workspace_system_doc"))
         else:
             warnings.append(f"System '{focus_name}' is missing docs/systems/{focus_name}.md.")
 
@@ -487,8 +582,18 @@ else:
         snapshots.append(snapshot)
         read_order.extend(snapshot["read_order"])
         optional_reads.extend(snapshot["optional_reads"])
+        tracked_sources.extend(snapshot["tracked_sources"])
         known_risks.extend(snapshot["blockers"])
         warnings.extend(snapshot["warnings"])
+        git_snapshots.append(
+            {
+                "name": snapshot["name"],
+                "path": snapshot["display_path"],
+                "branch": snapshot["git"]["branch"],
+                "last_commit": snapshot["git"]["last_commit"],
+                "working_tree": snapshot["git"]["working_tree"],
+            }
+        )
         if "takeover_enabled" in repo and not bool(repo.get("takeover_enabled")):
             warnings.append(f"Repo '{snapshot['name']}' is listed in workspace.config.json but takeover_enabled is false.")
 
@@ -519,9 +624,18 @@ else:
             seen_optional.add(key)
             unique_optional.append(item)
 
+    unique_sources = []
+    seen_sources = set()
+    for item in tracked_sources:
+        key = (item["path"], item["role"], item["last_modified_at"])
+        if key not in seen_sources:
+            seen_sources.add(key)
+            unique_sources.append(item)
+
+    generation_time = __import__("datetime").datetime.now().astimezone().isoformat()
     manifest = {
         "schema_version": 1,
-        "generated_at": __import__("datetime").datetime.now().astimezone().isoformat(),
+        "generated_at": generation_time,
         "generator_version": generator_version,
         "scope": "workspace",
         "focus": {
@@ -546,6 +660,26 @@ else:
         "known_risks": list(dict.fromkeys(known_risks)),
         "warnings": list(dict.fromkeys(warnings)),
         "next_step": next_step,
+        "freshness": {
+            "generated_at": generation_time,
+            "latest_source_update_at": latest_timestamp(unique_sources),
+            "tracked_sources": unique_sources,
+            "git_snapshots": git_snapshots,
+            "stale_if": [
+                "Any listed source-of-truth file changes after generation.",
+                "Any focused repo Git branch, HEAD commit, or working tree state changes after generation.",
+            ],
+            "warning_if_older_than_hours": 168,
+        },
+        "git_tracking": {
+            "default_mode": "ignore",
+            "recommended_gitignore_entries": ["takeover-pack/"],
+            "track_when": [
+                "A committed handoff artifact is explicitly required for cross-machine or remote review workflows.",
+                "Downstream automation or another IDE must read the generated pack directly from Git.",
+            ],
+            "commit_rule_if_tracked": "Refresh at explicit handoff boundaries and commit it together with updated source-of-truth files.",
+        },
         "source_of_truth": [
             "workspace.config.json",
             "docs/WORKSPACE_PROJECT_MAP.md",

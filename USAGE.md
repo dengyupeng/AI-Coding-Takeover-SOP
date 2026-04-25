@@ -149,6 +149,16 @@ takeover-pack/TAKEOVER_BRIEF.md
 takeover-pack/TAKEOVER_MANIFEST.json
 ```
 
+If you want to trust an existing pack after later edits or commits, check freshness first:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\test-takeover-pack-freshness.ps1 -TargetPath E:\2026\Code\your-project
+```
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/test-takeover-pack-freshness.sh --target-path ./your-project
+```
+
 Recommended handoff order for the next AI:
 
 1. Read `TAKEOVER_BRIEF.md`.
@@ -205,6 +215,12 @@ Use this when the target project should carry its own full SOP package.
 .\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage
 ```
 
+Linux/macOS / Bash:
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project --copy-package
+```
+
 The target project will contain:
 
 ```text
@@ -225,13 +241,58 @@ Use this for new projects or old projects that need Git setup.
 .\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit
 ```
 
+Linux/macOS / Bash:
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project --copy-package --init-git
+```
+
 The script checks/sets project-level Git user config if missing.
 
-Add `-DryRun` to preview directory creation, file copy, package copy, and Git initialization actions without changing the target project:
+Add `-DryRun` / `--dry-run` to preview directory creation, file copy, package copy, and Git initialization actions without changing the target project:
 
 ```powershell
 .\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit -DryRun
 ```
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project --copy-package --init-git --dry-run
+```
+
+### Mode C2: Initialize With Source Documents
+
+Use this when you have product/feature design documents (PRD, product spec, feature design, API contracts, user stories, etc.) and want the AI to analyze them, generate a structured plan, and execute tasks after human confirmation.
+
+Windows / PowerShell:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit -SourceDocs C:\path\to\design-docs
+```
+
+Linux/macOS / Bash:
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project --copy-package --init-git --source-docs /path/to/design-docs
+```
+
+This copies all files from the specified path into `docs/source/` inside the target project. After initialization, use the source document analysis prompt:
+
+```text
+This is a new project with product/design documents in docs/source/.
+Read AGENTS.md and docs/00_AI_WORKBOOK.md first. Do not edit application code.
+Then read all files in docs/source/.
+If AI-Coding-Takeover-SOP/skills/spec-plan-from-source-docs/SKILL.md exists, read it and follow its process.
+Otherwise:
+1. Analyze all source documents, produce docs/source/ANALYSIS_SUMMARY.md.
+2. Draft SPEC.md from the analysis. Mark gaps with [NEEDS CLARIFICATION].
+3. Present the SPEC draft, assumptions, and open questions. Wait for confirmation.
+4. After confirmation, draft PLAN.md (small tasks, verifiable, single-session each).
+5. Present the PLAN draft. Wait for confirmation.
+6. After confirmation, generate tasks.json, populate docs/01-03, update HANDOFF.md and WORK_REPORT.md, commit.
+Wait for my confirmation at each gate before proceeding.
+```
+
+The skill follows a two-gate confirmation protocol: SPEC gate (verify the AI's interpretation of your documents) and PLAN gate (verify the task breakdown). No tasks are generated until both gates pass. See `specification/SOURCE_DOCS_ANALYSIS.md` and `skills/spec-plan-from-source-docs/SKILL.md` for the full process.
 
 ### Mode D: Check Takeover Readiness
 
@@ -319,6 +380,8 @@ Produce a takeover summary: current stage, tech stack, uncommitted changes,
 risks, blockers, and the safest next task.
 ```
 
+If you initialized with `--source-docs` / `-SourceDocs`, use the source document analysis prompt from Mode C2 instead.
+
 ## First Run After Copying The SOP Package Into A Project
 
 If the project already contains:
@@ -390,6 +453,16 @@ Every completed task should update:
 - `docs/07_CHANGELOG.md`, when behavior/docs/config changed
 - `docs/08_TECH_NOTES.md`, when a decision/risk/fix matters later
 - Git commit history
+
+Before task closeout, model switching, or workspace handoff, consider refreshing the takeover pack:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\refresh-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project -Trigger task_closeout
+```
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/refresh-takeover-pack.sh --target-path ./your-project --trigger task_closeout
+```
 
 ## Long-Running Mode
 

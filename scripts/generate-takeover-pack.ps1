@@ -58,6 +58,22 @@ function Get-Text {
     return [System.IO.File]::ReadAllText($Path)
 }
 
+function Get-IsoTimestamp {
+    param([datetimeoffset]$Value)
+
+    return $Value.ToString("o")
+}
+
+function Get-FileTimestamp {
+    param([string]$Path)
+
+    if (!(Test-Path -LiteralPath $Path)) {
+        return ""
+    }
+
+    return Get-IsoTimestamp -Value ([System.IO.File]::GetLastWriteTimeUtc($Path))
+}
+
 function Get-PortablePath {
     param(
         [Parameter(Mandatory=$true)][string]$RootPath,
@@ -313,6 +329,37 @@ function New-OptionalReadItem {
     }
 }
 
+function New-TrackedSourceItem {
+    param(
+        [Parameter(Mandatory=$true)][string]$RootPath,
+        [Parameter(Mandatory=$true)][string]$ItemPath,
+        [Parameter(Mandatory=$true)][string]$Role
+    )
+
+    return [pscustomobject]@{
+        path = Get-PortablePath -RootPath $RootPath -ItemPath $ItemPath
+        role = $Role
+        last_modified_at = Get-FileTimestamp -Path $ItemPath
+    }
+}
+
+function Get-LatestTimestamp {
+    param([object[]]$TrackedSources)
+
+    $Timestamps = @(
+        $TrackedSources |
+            ForEach-Object { "$($_.last_modified_at)".Trim() } |
+            Where-Object { $_ }
+    )
+
+    if ($Timestamps.Count -eq 0) {
+        return ""
+    }
+
+    $Latest = $Timestamps | Sort-Object | Select-Object -Last 1
+    return "$Latest"
+}
+
 function Get-ProjectSnapshot {
     param(
         [Parameter(Mandatory=$true)][string]$ProjectPath,
@@ -324,6 +371,7 @@ function Get-ProjectSnapshot {
     $Warnings = New-Object System.Collections.Generic.List[string]
     $ReadOrder = New-Object System.Collections.Generic.List[object]
     $OptionalReads = New-Object System.Collections.Generic.List[object]
+    $TrackedSources = New-Object System.Collections.Generic.List[object]
 
     $AgentsPath = Join-Path $ProjectRoot "AGENTS.md"
     $WorkbookPath = Join-Path $ProjectRoot "docs\00_AI_WORKBOOK.md"
@@ -365,6 +413,21 @@ function Get-ProjectSnapshot {
     )) {
         if (Test-Path -LiteralPath $Item.path) {
             $OptionalReads.Add((New-OptionalReadItem -Path (Get-PortablePath -RootPath $RootPath -ItemPath $Item.path) -Reason $Item.reason)) | Out-Null
+        }
+    }
+
+    foreach ($Item in @(
+        @{ path = $AgentsPath; role = "project_entrypoint" },
+        @{ path = $WorkbookPath; role = "project_workbook" },
+        @{ path = $HandoffPath; role = "project_handoff" },
+        @{ path = $WorkReportPath; role = "project_work_report" },
+        @{ path = $ProgressDocPath; role = "project_progress_doc" },
+        @{ path = $TechNotesPath; role = "project_tech_notes" },
+        @{ path = $TasksPath; role = "project_tasks_state" },
+        @{ path = $ProgressLogPath; role = "project_progress_log" }
+    )) {
+        if (Test-Path -LiteralPath $Item.path) {
+            $TrackedSources.Add((New-TrackedSourceItem -RootPath $RootPath -ItemPath $Item.path -Role $Item.role)) | Out-Null
         }
     }
 
@@ -421,6 +484,8 @@ function Get-ProjectSnapshot {
     $Snapshot["tasks"] = $TasksSummary
     $Snapshot["read_order"] = [object[]]$ReadOrder.ToArray()
     $Snapshot["optional_reads"] = [object[]]$OptionalReads.ToArray()
+    $Snapshot["tracked_sources"] = [object[]]$TrackedSources.ToArray()
+    $Snapshot["latest_source_update_at"] = Get-LatestTimestamp -TrackedSources ([object[]]$TrackedSources.ToArray())
     $Snapshot["warnings"] = [string[]]$Warnings.ToArray()
     return [pscustomobject]$Snapshot
 }
@@ -491,6 +556,33 @@ function Build-BriefText {
         }
     }
 
+    if ($Manifest.PSObject.Properties.Name -contains "freshness") {
+        $Lines.Add("") | Out-Null
+        $Lines.Add("## Freshness") | Out-Null
+        $Lines.Add("") | Out-Null
+        $Lines.Add("- Latest source update at generation: $($Manifest.freshness.latest_source_update_at)") | Out-Null
+        $Lines.Add("- Soft review warning after: $($Manifest.freshness.warning_if_older_than_hours) hours") | Out-Null
+        foreach ($Rule in @($Manifest.freshness.stale_if)) {
+            $Lines.Add("- Stale if: $Rule") | Out-Null
+        }
+    }
+
+    if ($Manifest.PSObject.Properties.Name -contains "git_tracking") {
+        $Lines.Add("") | Out-Null
+        $Lines.Add("## Git Tracking") | Out-Null
+        $Lines.Add("") | Out-Null
+        $Lines.Add("- Default mode: $($Manifest.git_tracking.default_mode)") | Out-Null
+        foreach ($Entry in @($Manifest.git_tracking.recommended_gitignore_entries)) {
+            $Lines.Add(('- Recommended .gitignore entry: `{0}`' -f $Entry)) | Out-Null
+        }
+        foreach ($Rule in @($Manifest.git_tracking.track_when)) {
+            $Lines.Add(('- Track only when: {0}' -f $Rule)) | Out-Null
+        }
+        if ($Manifest.git_tracking.commit_rule_if_tracked) {
+            $Lines.Add("- If tracked: $($Manifest.git_tracking.commit_rule_if_tracked)") | Out-Null
+        }
+    }
+
     $Lines.Add("") | Out-Null
     $Lines.Add("## Minimal Read Order") | Out-Null
     $Lines.Add("") | Out-Null
@@ -557,6 +649,8 @@ $Warnings = New-Object System.Collections.Generic.List[string]
 $ReadOrder = New-Object System.Collections.Generic.List[object]
 $OptionalReads = New-Object System.Collections.Generic.List[object]
 $KnownRisks = New-Object System.Collections.Generic.List[string]
+$TrackedSources = New-Object System.Collections.Generic.List[object]
+$GitSnapshots = New-Object System.Collections.Generic.List[object]
 
 $Manifest = $null
 
@@ -565,6 +659,14 @@ if ($Scope -eq "project") {
     foreach ($Item in $Project.read_order) { $ReadOrder.Add($Item) | Out-Null }
     foreach ($Item in $Project.optional_reads) { $OptionalReads.Add($Item) | Out-Null }
     foreach ($Warning in $Project.warnings) { $Warnings.Add($Warning) | Out-Null }
+    foreach ($Item in $Project.tracked_sources) { $TrackedSources.Add($Item) | Out-Null }
+    $GitSnapshots.Add([pscustomobject]@{
+        name = $Project.name
+        path = $Project.display_path
+        branch = $Project.git.branch
+        last_commit = $Project.git.last_commit
+        working_tree = $Project.git.working_tree
+    }) | Out-Null
 
     $NextStep = if ($Project.next_step) {
         $Project.next_step
@@ -599,6 +701,26 @@ if ($Scope -eq "project") {
     $ManifestData["known_risks"] = [string[]]@($Project.blockers | Select-Object -Unique)
     $ManifestData["warnings"] = [string[]]@($Warnings | Select-Object -Unique)
     $ManifestData["next_step"] = $NextStep
+    $ManifestData["freshness"] = [pscustomobject]@{
+        generated_at = (Get-Date).ToString("o")
+        latest_source_update_at = $Project.latest_source_update_at
+        tracked_sources = [object[]]$TrackedSources.ToArray()
+        git_snapshots = [object[]]$GitSnapshots.ToArray()
+        stale_if = [string[]]@(
+            "Any listed source-of-truth file changes after generation.",
+            "The focused Git branch, HEAD commit, or working tree state changes after generation."
+        )
+        warning_if_older_than_hours = 168
+    }
+    $ManifestData["git_tracking"] = [pscustomobject]@{
+        default_mode = "ignore"
+        recommended_gitignore_entries = [string[]]@("takeover-pack/")
+        track_when = [string[]]@(
+            "A committed handoff artifact is explicitly required for cross-machine or remote review workflows.",
+            "Downstream automation or another IDE must read the generated pack directly from Git."
+        )
+        commit_rule_if_tracked = "Refresh at explicit handoff boundaries and commit it together with updated source-of-truth files."
+    }
     $ManifestData["source_of_truth"] = [string[]]@(
         "AGENTS.md",
         "docs/00_AI_WORKBOOK.md",
@@ -661,10 +783,13 @@ if ($Scope -eq "project") {
 
     if (Test-Path -LiteralPath $WorkspaceAgentsPath) {
         $ReadOrder.Add((New-ReadItem -Path "AGENTS.md" -Reason "workspace entrypoint")) | Out-Null
+        $TrackedSources.Add((New-TrackedSourceItem -RootPath $TargetRoot -ItemPath $WorkspaceAgentsPath -Role "workspace_entrypoint")) | Out-Null
     }
     $ReadOrder.Add((New-ReadItem -Path "workspace.config.json" -Reason "machine-readable workspace mode, repo map, and git profiles")) | Out-Null
+    $TrackedSources.Add((New-TrackedSourceItem -RootPath $TargetRoot -ItemPath $WorkspaceConfigPath -Role "workspace_config")) | Out-Null
     if (Test-Path -LiteralPath $ProjectMapPath) {
         $ReadOrder.Add((New-ReadItem -Path "docs/WORKSPACE_PROJECT_MAP.md" -Reason "human-readable workspace routing map")) | Out-Null
+        $TrackedSources.Add((New-TrackedSourceItem -RootPath $TargetRoot -ItemPath $ProjectMapPath -Role "workspace_project_map")) | Out-Null
     }
 
     if ($FocusType -eq "system") {
@@ -672,6 +797,7 @@ if ($Scope -eq "project") {
         if (Test-Path -LiteralPath $SystemDocPath) {
             $FocusedSystemDoc = $SystemDocPath
             $ReadOrder.Add((New-ReadItem -Path (Get-PortablePath -RootPath $TargetRoot -ItemPath $SystemDocPath) -Reason "cross-repo system contract and integration order")) | Out-Null
+            $TrackedSources.Add((New-TrackedSourceItem -RootPath $TargetRoot -ItemPath $SystemDocPath -Role "workspace_system_doc")) | Out-Null
         } else {
             $Warnings.Add("System '$FocusName' is missing docs/systems/$FocusName.md.") | Out-Null
         }
@@ -684,8 +810,16 @@ if ($Scope -eq "project") {
         $ProjectSnapshots.Add($Snapshot) | Out-Null
         foreach ($Item in $Snapshot.read_order) { $ReadOrder.Add($Item) | Out-Null }
         foreach ($Item in $Snapshot.optional_reads) { $OptionalReads.Add($Item) | Out-Null }
+        foreach ($Item in $Snapshot.tracked_sources) { $TrackedSources.Add($Item) | Out-Null }
         foreach ($Warning in $Snapshot.warnings) { $Warnings.Add($Warning) | Out-Null }
         foreach ($Risk in $Snapshot.blockers) { $KnownRisks.Add($Risk) | Out-Null }
+        $GitSnapshots.Add([pscustomobject]@{
+            name = $Snapshot.name
+            path = $Snapshot.display_path
+            branch = $Snapshot.git.branch
+            last_commit = $Snapshot.git.last_commit
+            working_tree = $Snapshot.git.working_tree
+        }) | Out-Null
 
         if (($Repo.PSObject.Properties.Name -contains "takeover_enabled") -and -not [bool]$Repo.takeover_enabled) {
             $Warnings.Add("Repo '$($Snapshot.name)' is listed in workspace.config.json but takeover_enabled is false.") | Out-Null
@@ -753,6 +887,26 @@ if ($Scope -eq "project") {
     $ManifestData["known_risks"] = [string[]]@($KnownRisks | Select-Object -Unique)
     $ManifestData["warnings"] = [string[]]@($Warnings | Select-Object -Unique)
     $ManifestData["next_step"] = $NextStep
+    $ManifestData["freshness"] = [pscustomobject]@{
+        generated_at = (Get-Date).ToString("o")
+        latest_source_update_at = Get-LatestTimestamp -TrackedSources ([object[]]$TrackedSources.ToArray())
+        tracked_sources = [object[]]@($TrackedSources | Select-Object -Unique path, role, last_modified_at)
+        git_snapshots = [object[]]$GitSnapshots.ToArray()
+        stale_if = [string[]]@(
+            "Any listed source-of-truth file changes after generation.",
+            "Any focused repo Git branch, HEAD commit, or working tree state changes after generation."
+        )
+        warning_if_older_than_hours = 168
+    }
+    $ManifestData["git_tracking"] = [pscustomobject]@{
+        default_mode = "ignore"
+        recommended_gitignore_entries = [string[]]@("takeover-pack/")
+        track_when = [string[]]@(
+            "A committed handoff artifact is explicitly required for cross-machine or remote review workflows.",
+            "Downstream automation or another IDE must read the generated pack directly from Git."
+        )
+        commit_rule_if_tracked = "Refresh at explicit handoff boundaries and commit it together with updated source-of-truth files."
+    }
     $ManifestData["source_of_truth"] = [string[]]@(
         "workspace.config.json",
         "docs/WORKSPACE_PROJECT_MAP.md",

@@ -22,10 +22,20 @@
 .\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -WorkspaceMode multi_project_systems -CreateWorkspaceAgents -CreateSystemsDir
 ```
 
+Linux/macOS：
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --workspace-mode multi_project_systems --create-workspace-agents --create-systems-dir
+```
+
 如果想先预览：
 
 ```powershell
 .\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -WorkspaceMode multi_project_systems -CreateWorkspaceAgents -CreateSystemsDir -DryRun
+```
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --workspace-mode multi_project_systems --create-workspace-agents --create-systems-dir --dry-run
 ```
 
 ### 完成标准
@@ -51,10 +61,18 @@
 .\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit
 ```
 
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project --copy-package --init-git
+```
+
 如果 SOP 包已经复制进项目根目录，则在项目根目录运行：
 
 ```powershell
 .\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath . -InitGit
+```
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path . --init-git
 ```
 
 ### 给 AI 的第一次提示词
@@ -86,6 +104,61 @@ git status 和最近 5 条 commit。
 - [ ] 有 `docs/00-10`。
 - [ ] Git 已初始化或状态已说明。
 - [ ] AI 没有在接管摘要前修改业务代码。
+
+## 场景 1b：新项目带产品/设计文档
+
+适用：新项目初始化时已有产品文档、功能设计文档（PRD、产品说明、功能设计、API 契约、用户故事等），希望 AI 分析文档后自动规划任务，经人工确认后逐个执行。
+
+### 人执行
+
+在父级工作区运行（加 `-SourceDocs` 指定文档路径）：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit -SourceDocs C:\path\to\design-docs
+```
+
+Linux/macOS：
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project --copy-package --init-git --source-docs /path/to/design-docs
+```
+
+### 给 AI 的第一次提示词
+
+```text
+这是一个新项目，产品/设计文档已放在 docs/source/ 中。
+请先读取 AGENTS.md 和 docs/00_AI_WORKBOOK.md。不要修改业务代码。
+然后读取 docs/source/ 中的所有文件。
+如果项目中存在 AI-Coding-Takeover-SOP/skills/spec-plan-from-source-docs/SKILL.md，请读取并按照其流程执行。
+如果不存在，请按以下流程操作：
+1. 分析所有源文档，生成 docs/source/ANALYSIS_SUMMARY.md。
+2. 根据分析结果填写 SPEC.md 草稿，信息不足处标记 [NEEDS CLARIFICATION]。
+3. 展示 SPEC 草稿、假设列表和开放问题，等待我确认。
+4. 确认后，拆分为 PLAN.md 草稿（小任务、可验证、单 session 可完成）。
+5. 展示 PLAN 草稿，等待我确认。
+6. 确认后，生成 tasks.json，填充 docs/01-03，更新 HANDOFF.md 和 WORK_REPORT.md，提交。
+每一步都需要等待我确认后再进入下一步。
+```
+
+### AI 执行顺序
+
+1. 读取项目入口文档。
+2. 读取 `docs/source/` 中所有源文档。
+3. 生成 `docs/source/ANALYSIS_SUMMARY.md`。
+4. 填写 SPEC.md 草稿，不足处标 `[NEEDS CLARIFICATION]`。
+5. **GATE 1**：展示 SPEC 草稿 + 假设 + 开放问题，等待人工确认。
+6. 填写 PLAN.md 草稿，遵循工程规则。
+7. **GATE 2**：展示 PLAN 草稿，等待人工确认。
+8. 生成 tasks.json，填充 docs/01-03，更新状态文件，提交。
+
+### 完成标准
+
+- [ ] `docs/source/` 中所有文件都已读取并出现在 ANALYSIS_SUMMARY.md 中。
+- [ ] SPEC.md 中每条需求都引用了源文档。
+- [ ] 人工确认 SPEC 后才开始 PLAN（GATE 1 已通过）。
+- [ ] 人工确认 PLAN 后才生成 tasks.json（GATE 2 已通过）。
+- [ ] tasks.json 中的任务足够小，单 session 可完成。
+- [ ] 没有发明源文档未提及的需求。
 
 ## 场景 2：接手已有项目
 
@@ -199,7 +272,8 @@ AGENTS.md、HANDOFF.md、WORK_REPORT.md、tasks.json、progress.md，以及 docs
 7. 查看 `git status` 和 `git diff --stat`。
 8. 提交 Git commit。
 9. 如果任务要交给下一个模型、编辑器或 session，运行 `refresh-takeover-pack` 刷新接管包。
-10. 汇报 commit hash、验证结果和下一步。
+10. 如果要复用一个不是刚刷新的旧接管包，先运行 `test-takeover-pack-freshness` 判断它是否 stale。
+11. 汇报 commit hash、验证结果和下一步。
 
 ### 完成提示词
 
@@ -208,6 +282,7 @@ AGENTS.md、HANDOFF.md、WORK_REPORT.md、tasks.json、progress.md，以及 docs
 运行相关验证，更新 HANDOFF.md、WORK_REPORT.md、必要的 docs 文档、tasks.json/progress.md（如果使用）。
 然后查看 git status 和 git diff --stat，提交 commit。
 如果任务后面要交给其他模型、编辑器或下一个 session，运行 refresh-takeover-pack 刷新 takeover-pack。
+如果后面准备复用一个旧 takeover-pack，先运行 test-takeover-pack-freshness。
 最后汇报改动范围、验证结果、commit hash、未验证项和下一步建议。
 ```
 
@@ -308,10 +383,18 @@ READ -> SELECT -> PLAN -> IMPLEMENT -> VERIFY -> RECORD -> COMMIT -> NEXT
 .\AI-Coding-Takeover-SOP\scripts\refresh-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project -Trigger model_switch
 ```
 
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/refresh-takeover-pack.sh --target-path ./your-project --trigger model_switch
+```
+
 如果当前处在工作区层，而且要明确交给某个 repo 或 system：
 
 ```powershell
 .\AI-Coding-Takeover-SOP\scripts\refresh-takeover-pack.ps1 -TargetPath E:\2026\Code -FocusRepo your-project -Trigger workspace_check
+```
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/refresh-takeover-pack.sh --target-path ./Code --focus-repo your-project --trigger workspace_check
 ```
 
 输出会写到：
@@ -329,6 +412,18 @@ takeover-pack/TAKEOVER_MANIFEST.json
 ```
 
 ### 新模型接手时
+
+如果接管包不是刚生成的（例如上一个模型没有刷新），先检查 freshness：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\test-takeover-pack-freshness.ps1 -TargetPath E:\2026\Code\your-project
+```
+
+```bash
+bash ./AI-Coding-Takeover-SOP/scripts/test-takeover-pack-freshness.sh --target-path ./your-project
+```
+
+如果 freshness 检查通过，再让新模型读取：
 
 ```text
 你正在接手另一个模型留下的项目状态。不要直接改代码。
@@ -578,6 +673,27 @@ AI 应执行：
 浏览器验证失败。请记录 URL、操作步骤、截图/现象、控制台错误和网络请求。
 请区分问题属于前端、后端、数据库、第三方 API 还是环境变量。
 只做最小修复，修复后用同一路径复测，并把验证证据写入 WORK_REPORT.md。
+```
+
+### 源文档分析失败
+
+可能的失败：
+
+- AI 发明了源文档未提及的需求。
+- AI 跳过了确认 gate（SPEC gate 或 PLAN gate）。
+- `ANALYSIS_SUMMARY.md` 遗漏了某些源文档。
+- SPEC 中有未标记的假设（应标 `[NEEDS CLARIFICATION]`）。
+
+处理方式：
+
+```text
+源文档分析出现问题。请不要继续生成 tasks.json。
+请检查：
+1. ANALYSIS_SUMMARY.md 是否覆盖了 docs/source/ 中的所有文件。
+2. SPEC.md 中每条需求是否都引用了源文档。
+3. 是否有未标记 [NEEDS CLARIFICATION] 的假设。
+4. 是否跳过了 SPEC 确认或 PLAN 确认。
+如果发现问题，回退到对应的 gate 重新展示，等待我确认。
 ```
 
 ### AI 要求人工介入

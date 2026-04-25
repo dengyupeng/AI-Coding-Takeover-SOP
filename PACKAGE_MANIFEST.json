@@ -1,9 +1,9 @@
 {
   "name": "AI-Coding-Takeover-SOP",
-  "version": "0.14.0",
-  "release_date": "2026-04-24",
-  "status": "takeover pack refresh release",
-  "description": "Reusable AI coding project takeover SOP package with project initialization, workspace initialization scripts, machine-readable workspace configuration, workspace readiness checks, generated takeover packs, readiness-first takeover-pack refresh wrappers for model/editor switching and task closeout, multi-project workspace guidance, structured handoff patterns, layered context retrieval, subagent templates, readiness checks, package integrity checks, safety rules, handoff records, work reports, an evolution backlog, and evolving skills.",
+  "version": "0.15.0",
+  "release_date": "2026-04-25",
+  "status": "source document analysis pipeline release",
+  "description": "Reusable AI coding project takeover SOP package with project initialization, workspace initialization scripts, machine-readable workspace configuration, workspace readiness checks, generated takeover packs with freshness metadata and Git-tracking guidance, a read-only takeover-pack freshness checker, refresh wrappers that emit post-refresh freshness status, multi-project workspace guidance, structured handoff patterns, layered context retrieval, subagent templates, readiness checks, package integrity checks, safety rules, handoff records, work reports, an evolution backlog, and evolving skills.",
   "platforms": [
     "windows-powershell",
     "linux-bash",
@@ -23,6 +23,8 @@
     "workspace_readiness_check",
     "generated_takeover_pack",
     "takeover_pack_refresh",
+    "takeover_pack_freshness_guidance",
+    "takeover_pack_freshness_check",
     "quick_reference_prompts",
     "unified_prompt_library",
     "failure_handling_playbook",
@@ -32,6 +34,8 @@
     "autonomous_coding_loop_skill",
     "command_allowlist_template",
     "command_allowlist_safety_skill",
+    "source_document_analysis",
+    "spec_plan_from_source_docs_skill",
     "multi_project_workspace_takeover",
     "workspace_project_map_template",
     "system_relation_template",
@@ -58,6 +62,7 @@
     "windows_workspace_readiness": "scripts/test-workspace-readiness.ps1",
     "windows_takeover_pack": "scripts/generate-takeover-pack.ps1",
     "windows_takeover_refresh": "scripts/refresh-takeover-pack.ps1",
+    "windows_takeover_freshness": "scripts/test-takeover-pack-freshness.ps1",
     "windows_readiness": "scripts/test-takeover-readiness.ps1",
     "windows_integrity": "scripts/test-package-integrity.ps1",
     "windows_hash_update": "scripts/update-package-hashes.ps1",
@@ -65,6 +70,7 @@
     "linux_workspace_readiness": "scripts/test-workspace-readiness.sh",
     "linux_takeover_pack": "scripts/generate-takeover-pack.sh",
     "linux_takeover_refresh": "scripts/refresh-takeover-pack.sh",
+    "linux_takeover_freshness": "scripts/test-takeover-pack-freshness.sh",
     "linux_readiness": "scripts/test-takeover-readiness.sh",
     "linux_integrity": "scripts/test-package-integrity.sh",
     "linux_hash_update": "scripts/update-package-hashes.sh"
@@ -85,7 +91,8 @@
     "skills/documentation-and-decision-records",
     "skills/frontend-ui-quality",
     "skills/git-versioning-discipline",
-    "skills/security-hardening"
+    "skills/security-hardening",
+    "skills/spec-plan-from-source-docs"
   ],
   "required_files": [
     "README.md",
@@ -159,6 +166,7 @@
     "scripts/test-workspace-readiness.ps1",
     "scripts/generate-takeover-pack.ps1",
     "scripts/refresh-takeover-pack.ps1",
+    "scripts/test-takeover-pack-freshness.ps1",
     "scripts/test-takeover-readiness.ps1",
     "scripts/test-package-integrity.ps1",
     "scripts/update-package-hashes.ps1",
@@ -167,6 +175,7 @@
     "scripts/test-workspace-readiness.sh",
     "scripts/generate-takeover-pack.sh",
     "scripts/refresh-takeover-pack.sh",
+    "scripts/test-takeover-pack-freshness.sh",
     "scripts/test-takeover-readiness.sh",
     "scripts/test-package-integrity.sh",
     "scripts/update-package-hashes.sh",
@@ -179,7 +188,9 @@
     "skills/documentation-and-decision-records/SKILL.md",
     "skills/frontend-ui-quality/SKILL.md",
     "skills/git-versioning-discipline/SKILL.md",
-    "skills/security-hardening/SKILL.md"
+    "skills/security-hardening/SKILL.md",
+    "skills/spec-plan-from-source-docs/SKILL.md",
+    "specification/SOURCE_DOCS_ANALYSIS.md"
   ],
   "script_examples": {
     "windows_init_dry_run": ".\\AI-Coding-Takeover-SOP\\scripts\\init-agent-project.ps1 -TargetPath E:\\2026\\Code\\your-project -CopyPackage -InitGit -DryRun",
@@ -189,6 +200,7 @@
     "windows_takeover_pack_workspace": ".\\AI-Coding-Takeover-SOP\\scripts\\generate-takeover-pack.ps1 -TargetPath E:\\2026\\Code -FocusRepo your-project",
     "windows_takeover_refresh_project": ".\\AI-Coding-Takeover-SOP\\scripts\\refresh-takeover-pack.ps1 -TargetPath E:\\2026\\Code\\your-project -Trigger task_closeout",
     "windows_takeover_refresh_workspace": ".\\AI-Coding-Takeover-SOP\\scripts\\refresh-takeover-pack.ps1 -TargetPath E:\\2026\\Code -FocusRepo your-project -Trigger model_switch",
+    "windows_takeover_freshness_project": ".\\AI-Coding-Takeover-SOP\\scripts\\test-takeover-pack-freshness.ps1 -TargetPath E:\\2026\\Code\\your-project",
     "windows_readiness": ".\\AI-Coding-Takeover-SOP\\scripts\\test-takeover-readiness.ps1 -TargetPath E:\\2026\\Code\\your-project",
     "windows_integrity": ".\\AI-Coding-Takeover-SOP\\scripts\\test-package-integrity.ps1 -PackagePath .\\AI-Coding-Takeover-SOP",
     "windows_hash_update": ".\\AI-Coding-Takeover-SOP\\scripts\\update-package-hashes.ps1 -PackagePath .\\AI-Coding-Takeover-SOP",
@@ -199,6 +211,7 @@
     "linux_takeover_pack_workspace": "bash ./AI-Coding-Takeover-SOP/scripts/generate-takeover-pack.sh --target-path ./Code --focus-repo your-project",
     "linux_takeover_refresh_project": "bash ./AI-Coding-Takeover-SOP/scripts/refresh-takeover-pack.sh --target-path ./your-project --trigger task_closeout",
     "linux_takeover_refresh_workspace": "bash ./AI-Coding-Takeover-SOP/scripts/refresh-takeover-pack.sh --target-path ./Code --focus-repo your-project --trigger model_switch",
+    "linux_takeover_freshness_project": "bash ./AI-Coding-Takeover-SOP/scripts/test-takeover-pack-freshness.sh --target-path ./your-project",
     "linux_readiness": "bash ./AI-Coding-Takeover-SOP/scripts/test-takeover-readiness.sh --target-path ./your-project",
     "linux_integrity": "bash ./AI-Coding-Takeover-SOP/scripts/test-package-integrity.sh --package-path ./AI-Coding-Takeover-SOP",
     "linux_hash_update": "bash ./AI-Coding-Takeover-SOP/scripts/update-package-hashes.sh --package-path ./AI-Coding-Takeover-SOP"
@@ -211,6 +224,10 @@
     "Workspace-layer docs are optional and should not be auto-created by project initialization scripts.",
     "workspace.config.json is the machine-readable workspace fact source for scripts and future takeover packs.",
     "Generated takeover packs are derived artifacts. Source of truth remains the original project/workspace files and Git.",
+    "Takeover-pack freshness should be judged by source-of-truth drift and Git-state drift first, with age only as a soft review warning.",
+    "Default Git policy should ignore takeover-pack/ unless a project explicitly needs committed handoff artifacts.",
+    "Use test-takeover-pack-freshness before trusting an existing pack after local edits, commits, or branch changes.",
+    "refresh-takeover-pack should be the default regeneration path because it now emits readiness and post-refresh freshness status together.",
     "Use refresh-takeover-pack as the preferred handoff entrypoint when you want readiness checks before generating a new takeover pack.",
     "Use package integrity checks before backing up or copying this package as a stable version."
   ]

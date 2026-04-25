@@ -69,6 +69,7 @@
 | `TASKS_TEMPLATE.json` | `tasks.json` 模板，包含任务、验收、验证证据、权限等级、运行环境、人工介入和提交要求。 |
 | `PROGRESS_TEMPLATE.md` | `progress.md` 模板。 |
 | `REVIEW_CHECKLIST.md` | 审查和上线前检查清单。 |
+| `SOURCE_DOCS_ANALYSIS.md` | 源文档分析规范。定义分析规则、存放位置（`docs/source/`）、分析摘要格式和两阶段确认协议。 |
 | `COMMAND_ALLOWLIST_TEMPLATE.md` | 命令 allowlist 模板。用于设计 deny-by-default、参数级校验、命令拆分和测试用例。 |
 
 ## templates/ 目录
@@ -100,7 +101,7 @@
 
 | 文件 | 作用 |
 | --- | --- |
-| `scripts/init-agent-project.ps1` | 初始化目标项目的 AI 接管文件，可选复制完整 SOP 包、初始化 Git，并支持 `-DryRun` 只预览不写入。 |
+| `scripts/init-agent-project.ps1` | 初始化目标项目的 AI 接管文件，可选复制完整 SOP 包、初始化 Git、复制源文档（`-SourceDocs`），并支持 `-DryRun` 只预览不写入。 |
 | `scripts/init-agent-workspace.ps1` | 初始化工作区层文件。始终创建 `workspace.config.json`，并根据 `WorkspaceMode` 决定是否创建工作区地图、`AGENTS.md`、`docs/systems/` 和工作区 Git。 |
 | `scripts/test-workspace-readiness.ps1` | 只读检查工作区层是否具备稳定接管条件，覆盖 `workspace.config.json`、工作区模式、工作区文件、repo 路径、Git profiles、repo-local Git 身份和系统文档。 |
 | `scripts/generate-takeover-pack.ps1` | 生成项目级或工作区级接管包，输出 `TAKEOVER_BRIEF.md` 和 `TAKEOVER_MANIFEST.json`，供 Gemini、Claude、Codex 和不同 IDE 快速接手。 |
@@ -108,7 +109,7 @@
 | `scripts/test-takeover-readiness.ps1` | 只读检查目标项目是否具备 AI 接管条件，覆盖必需文件、Git、任务字段、安全规范和敏感文件风险。 |
 | `scripts/test-package-integrity.ps1` | Windows / PowerShell 下检查 SOP 包自身是否完整。 |
 | `scripts/update-package-hashes.ps1` | Windows / PowerShell 下根据 manifest 重算 `PACKAGE_HASHES.json`。 |
-| `scripts/init-agent-project.sh` | Linux/macOS / Bash 下初始化目标项目，支持 `--copy-package`、`--init-git`、`--dry-run`。 |
+| `scripts/init-agent-project.sh` | Linux/macOS / Bash 下初始化目标项目，支持 `--copy-package`、`--init-git`、`--source-docs`、`--dry-run`。 |
 | `scripts/init-agent-workspace.sh` | Linux/macOS / Bash 下初始化工作区层文件，支持 `--workspace-mode`、`--create-workspace-agents`、`--create-systems-dir`、`--init-git`、`--dry-run`。 |
 | `scripts/test-workspace-readiness.sh` | Linux/macOS / Bash 下只读检查工作区层是否具备稳定接管条件。 |
 | `scripts/generate-takeover-pack.sh` | Linux/macOS / Bash 下生成项目级或工作区级接管包，默认要求 `python3`。 |
@@ -197,6 +198,7 @@ bash ./AI-Coding-Takeover-SOP/scripts/update-package-hashes.sh --package-path ./
 | `skills/frontend-ui-quality/SKILL.md` | 前端 UI 质量 skill。 |
 | `skills/autonomous-coding-loop/SKILL.md` | 长时间自动编码循环 skill。 |
 | `skills/command-allowlist-safety/SKILL.md` | 命令 allowlist 安全 skill。 |
+| `skills/spec-plan-from-source-docs/SKILL.md` | 源文档分析 skill。从产品/设计文档自动生成 SPEC、PLAN 和 tasks.json。 |
 
 当一个流程跨项目反复出现，就可以沉淀成 skill。
 

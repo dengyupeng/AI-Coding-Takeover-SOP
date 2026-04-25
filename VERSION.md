@@ -7,12 +7,12 @@ Use `CHANGELOG.md` for detailed change history. Use this file for release/versio
 ## Current Version
 
 ```text
-0.14.0
+0.15.0
 ```
 
-Status: takeover pack refresh release
+Status: source document analysis pipeline release
 
-Release date: 2026-04-24
+Release date: 2026-04-25
 
 ## Versioning Rules
 
@@ -27,6 +27,76 @@ MAJOR.MINOR.PATCH
 - `PATCH`: Fixes, wording improvements, prompt improvements, small template adjustments, typo fixes.
 
 ## Release Records
+
+### 0.15.0 - 2026-04-25
+
+Source document analysis pipeline release.
+
+Includes:
+
+- Added `specification/SOURCE_DOCS_ANALYSIS.md` defining source document analysis rules, storage location, summary format, and two-stage confirmation protocol.
+- Added skill: `skills/spec-plan-from-source-docs` for generating SPEC, PLAN, and tasks.json from product/feature design documents.
+- Extended `init-agent-project.sh` and `init-agent-project.ps1` with `--source-docs` / `-SourceDocs` parameter to copy source documents into `docs/source/` during initialization.
+- Added "Source Document Analysis" prompt to `PROMPTS.md` and `PROMPTS.zh-CN.md`.
+- Updated USAGE, PLAYBOOK, QUICK_REFERENCE, file index, skills index, specification index, manifest, changelog, and package hashes.
+
+Notes:
+
+- The source-docs pipeline follows a two-gate confirmation protocol: SPEC gate (verify AI interpretation) and PLAN gate (verify task breakdown). No tasks are generated until both gates pass.
+- Source documents are retained in `docs/source/` as reference and should not be deleted.
+- After tasks.json is confirmed, use Long-Running Mode or the `autonomous-coding-loop` skill to execute tasks.
+
+### 0.14.3 - 2026-04-25
+
+Takeover pack freshness workflow integration release.
+
+Includes:
+
+- Updated `scripts/refresh-takeover-pack.ps1`.
+- Updated `scripts/refresh-takeover-pack.sh`.
+- Updated README, usage docs, quick reference, and playbook to route users through freshness checking before trusting an older pack.
+- Made refresh output print the post-refresh freshness check summary automatically.
+- Updated changelog, manifest, and package hashes.
+
+Notes:
+
+- The refresh flow still only regenerates the pack; freshness checking remains read-only.
+- Trusting an older pack is now explicitly documented as a separate decision that should be gated by `test-takeover-pack-freshness`.
+
+### 0.14.2 - 2026-04-25
+
+Takeover pack freshness checker release.
+
+Includes:
+
+- Added `scripts/test-takeover-pack-freshness.ps1`.
+- Added `scripts/test-takeover-pack-freshness.sh`.
+- Turned takeover-pack freshness rules into a read-only command that compares tracked source files and Git snapshots against the stored manifest.
+- Updated `specification/TAKEOVER_PACK.md`, changelog, manifest, and package hashes.
+
+Notes:
+
+- The freshness checker does not modify the pack, `.gitignore`, or source-of-truth files.
+- Age remains a soft warning only; source drift and Git drift are still the primary stale signals.
+
+### 0.14.1 - 2026-04-25
+
+Takeover pack freshness guidance release.
+
+Includes:
+
+- Updated `specification/TAKEOVER_PACK.md`.
+- Updated `specification/GIT_PROJECT_SETUP.md`.
+- Updated `scripts/generate-takeover-pack.ps1`.
+- Updated `scripts/generate-takeover-pack.sh`.
+- Added source-drift and Git-drift based freshness metadata to generated takeover packs.
+- Added default Git guidance to ignore `takeover-pack/` unless a project explicitly needs committed handoff artifacts.
+- Updated changelog, manifest, and package hashes.
+
+Notes:
+
+- Takeover-pack staleness is now defined primarily by source-of-truth changes and Git-state changes, not by age alone.
+- Aging can still be surfaced as a review warning, but it is a soft prompt rather than the sole invalidation rule.
 
 ### 0.14.0 - 2026-04-24
 
@@ -419,7 +489,7 @@ Notes:
 
 ## Next Version Candidates
 
-Potential `0.15.0` improvements:
+Potential `0.16.0` improvements:
 
 - Add the first tech-stack-specific skill.
 - Add migration guidance for mixed workspace/project documentation when needed.

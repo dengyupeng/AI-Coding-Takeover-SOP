@@ -7,7 +7,8 @@
 | 场景 | 入口 |
 | --- | --- |
 | 第一次使用这套包 | `README.zh-CN.md` -> `USAGE.zh-CN.md` |
-| 新项目初始化 | 运行初始化脚本，然后用“新项目”提示词 |
+| 新项目初始化 | 运行初始化脚本，然后用”新项目”提示词 |
+| 有产品/设计文档 | 初始化时加 `--source-docs`，然后用”源文档分析”提示词 |
 | 已有项目接管 | 先恢复上下文，不直接改代码 |
 | 日常任务 | 读项目入口文件，选一个小任务 |
 | 模型失忆/换模型 | 从文件和 Git 恢复，不凭记忆继续 |
@@ -19,6 +20,12 @@ Windows / PowerShell：
 
 ```powershell
 .\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit
+```
+
+带产品/设计文档初始化：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -SourceDocs E:\2026\Docs\your-prd -CopyPackage -InitGit
 ```
 
 工作区层初始化：
@@ -43,6 +50,7 @@ Linux/macOS：
 
 ```bash
 bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project --copy-package --init-git
+bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project --source-docs ./your-prd --copy-package --init-git
 bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --workspace-mode multi_project_systems --create-workspace-agents --create-systems-dir
 ```
 
@@ -69,6 +77,7 @@ Windows / PowerShell：
 ```powershell
 .\AI-Coding-Takeover-SOP\scripts\refresh-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project -Trigger task_closeout
 .\AI-Coding-Takeover-SOP\scripts\refresh-takeover-pack.ps1 -TargetPath E:\2026\Code -FocusRepo your-project -Trigger model_switch
+.\AI-Coding-Takeover-SOP\scripts\test-takeover-pack-freshness.ps1 -TargetPath E:\2026\Code\your-project
 ```
 
 Linux/macOS：
@@ -76,6 +85,7 @@ Linux/macOS：
 ```bash
 bash ./AI-Coding-Takeover-SOP/scripts/refresh-takeover-pack.sh --target-path ./your-project --trigger task_closeout
 bash ./AI-Coding-Takeover-SOP/scripts/refresh-takeover-pack.sh --target-path ./Code --focus-repo your-project --trigger model_switch
+bash ./AI-Coding-Takeover-SOP/scripts/test-takeover-pack-freshness.sh --target-path ./your-project
 ```
 
 默认输出：
@@ -102,6 +112,23 @@ takeover-pack/TAKEOVER_MANIFEST.json
 请检查 HANDOFF.md、WORK_REPORT.md、docs/06_PROGRESS.md、docs/08_TECH_NOTES.md、
 git status 和最近 5 条 commit。
 然后输出项目接管摘要：项目类型、技术栈、当前阶段、未提交改动、风险、阻塞和最安全的下一步任务。
+```
+
+### 源文档分析（有产品/设计文档时）
+
+```text
+这是一个新项目，产品/设计文档已放在 docs/source/ 中。
+请先读取 AGENTS.md 和 docs/00_AI_WORKBOOK.md。不要修改业务代码。
+然后读取 docs/source/ 中的所有文件。
+如果项目中存在 AI-Coding-Takeover-SOP/skills/spec-plan-from-source-docs/SKILL.md，请读取并按照其流程执行。
+如果不存在，请按以下流程操作：
+1. 分析所有源文档，生成 docs/source/ANALYSIS_SUMMARY.md。
+2. 根据分析结果填写 SPEC.md 草稿，信息不足处标记 [NEEDS CLARIFICATION]。
+3. 展示 SPEC 草稿、假设列表和开放问题，等待我确认。
+4. 确认后，拆分为 PLAN.md 草稿（小任务、可验证、单 session 可完成）。
+5. 展示 PLAN 草稿，等待我确认。
+6. 确认后，生成 tasks.json，填充 docs/01-03，更新 HANDOFF.md 和 WORK_REPORT.md，提交。
+每一步都需要等待我确认后再进入下一步。
 ```
 
 ### 旧项目

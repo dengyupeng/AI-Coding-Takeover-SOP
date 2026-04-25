@@ -20,6 +20,7 @@
 - 单一 `HANDOFF.md` 难以覆盖 QA 打回、升级、事故和阶段门禁这些交接场景。
 - 缺少明确的权限边界、安全检查、验收门禁和人工介入条件。
 - 缺少适合长时间自动编码的 harness 规则，以及命令 allowlist 模板和测试思路。
+- 有产品/设计文档但不知道怎么让 AI 自动分析、规划任务并经人工确认后执行。
 - 一个工作区里同时有多个独立项目、前后端分仓项目时，AI 容易混淆边界。
 - AI 容易一次性读满所有文档，导致上下文浪费、重点丢失，甚至把敏感信息写进长期记录。
 - 模型或编辑器切换时，新的 AI 往往还要从头重扫工作区和项目文档。
@@ -63,6 +64,12 @@
 .\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit
 ```
 
+带产品/设计文档初始化（AI 会分析文档、生成 SPEC/PLAN，经人工确认后生成 tasks.json）：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit -SourceDocs C:\path\to\design-docs
+```
+
 检查项目是否已具备 AI 接管条件：
 
 ```powershell
@@ -103,6 +110,12 @@ bash ./AI-Coding-Takeover-SOP/scripts/test-package-integrity.sh --package-path .
 .\AI-Coding-Takeover-SOP\scripts\refresh-takeover-pack.ps1 -TargetPath E:\2026\Code -FocusRepo your-project -Trigger workspace_check
 ```
 
+如果接管包生成后又发生了本地修改或新的 commit，先检查 freshness 再决定是否继续复用：
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\test-takeover-pack-freshness.ps1 -TargetPath E:\2026\Code\your-project
+```
+
 Linux/macOS：
 
 ```bash
@@ -110,6 +123,7 @@ bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path .
 bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --workspace-mode multi_project_systems --create-workspace-agents --create-systems-dir
 bash ./AI-Coding-Takeover-SOP/scripts/test-workspace-readiness.sh --workspace-path ./Code
 bash ./AI-Coding-Takeover-SOP/scripts/refresh-takeover-pack.sh --target-path ./your-project --trigger model_switch
+bash ./AI-Coding-Takeover-SOP/scripts/test-takeover-pack-freshness.sh --target-path ./your-project
 ```
 
 更新 SOP 包后重算哈希：
@@ -163,7 +177,7 @@ AI-Coding-Takeover-SOP/
   specification/            -> 通用规范
   templates/                -> 初始化项目和工作区用模板
   scripts/                  -> Windows/Linux 项目初始化、工作区初始化、接管包生成/刷新、预演、健康检查、完整性检查和哈希更新脚本
-  skills/                   -> 可积累的通用技能，当前已含首批高频 skill、长时间自动编码循环和命令 allowlist 安全 skill
+  skills/                   -> 可积累的通用技能，当前已含首批高频 skill、长时间自动编码循环、命令 allowlist 安全和源文档分析 skill
 ```
 
 ## 初始化后目标项目结构

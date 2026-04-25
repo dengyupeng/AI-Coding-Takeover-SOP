@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-04-25
+
+- Added `specification/SOURCE_DOCS_ANALYSIS.md` defining source document analysis rules, storage location, summary format, and two-stage confirmation protocol.
+- Added skill: `skills/spec-plan-from-source-docs` for generating SPEC, PLAN, and tasks.json from product/feature design documents.
+- Extended `init-agent-project.sh` and `init-agent-project.ps1` with `--source-docs` / `-SourceDocs` parameter to copy source documents into `docs/source/` during initialization.
+- Added "Source Document Analysis" prompt to `PROMPTS.md` and `PROMPTS.zh-CN.md`.
+- Updated USAGE docs, PLAYBOOK, QUICK_REFERENCE, file index, skills index, specification index, and VERSION records for source-docs pipeline.
+- Bumped package version to `0.15.0`.
+- Integrated freshness self-check output into `refresh-takeover-pack` so a newly generated pack is immediately revalidated.
+- Updated README, usage docs, quick reference, and playbook to make `test-takeover-pack-freshness` the default check before trusting an older pack.
+- Added `scripts/test-takeover-pack-freshness.ps1` and `scripts/test-takeover-pack-freshness.sh` as read-only freshness checkers for existing takeover packs.
+- Defined takeover-pack freshness rules based on source-of-truth drift and Git-state drift instead of time-only age.
+- Added default Git guidance to ignore `takeover-pack/` unless a project explicitly needs committed handoff artifacts.
+- Updated takeover-pack generators to emit freshness metadata snapshots and Git-tracking recommendations in both brief and manifest output.
+- Bumped package version to `0.14.3`.
+
 ## 2026-04-24
 
 - Added `scripts/refresh-takeover-pack.ps1` and `scripts/refresh-takeover-pack.sh` as readiness-first takeover-pack refresh wrappers.

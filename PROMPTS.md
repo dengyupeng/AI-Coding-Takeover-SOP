@@ -14,6 +14,23 @@ Then produce a takeover summary: project type, tech stack, current phase,
 uncommitted changes, risks, blockers, and the safest next task.
 ```
 
+## Source Document Analysis
+
+```text
+This is a new project with product/design documents in docs/source/.
+Read AGENTS.md and docs/00_AI_WORKBOOK.md first. Do not edit application code yet.
+Then read all files in docs/source/.
+If AI-Coding-Takeover-SOP/skills/spec-plan-from-source-docs/SKILL.md exists, read it and follow its process.
+If not, follow this flow:
+1. Analyze all source documents and produce docs/source/ANALYSIS_SUMMARY.md.
+2. Draft SPEC.md from the analysis. Mark insufficient sections with [NEEDS CLARIFICATION].
+3. Present the draft SPEC, assumptions, and open questions. Wait for my confirmation.
+4. After confirmation, break the spec into PLAN.md (small, verifiable, single-session tasks).
+5. Present the draft PLAN. Wait for my confirmation.
+6. After confirmation, generate tasks.json, fill docs/01-03, update HANDOFF.md and WORK_REPORT.md, commit.
+Wait for my confirmation before proceeding to each next step.
+```
+
 ## Existing Project Takeover
 
 ```text

@@ -139,7 +139,7 @@ takeover-pack/
 {
   "schema_version": 1,
   "generated_at": "2026-04-24T10:00:00+08:00",
-  "generator_version": "0.14.0",
+  "generator_version": "0.14.1",
   "scope": "workspace",
   "focus": {
     "type": "system",
@@ -161,7 +161,20 @@ takeover-pack/
   ],
   "optional_reads": [],
   "warnings": [],
-  "next_step": ""
+  "next_step": "",
+  "freshness": {
+    "stale_if": [
+      "Any listed source-of-truth file changes after generation.",
+      "The focused Git branch, HEAD commit, or working tree state changes after generation."
+    ],
+    "warning_if_older_than_hours": 168
+  },
+  "git_tracking": {
+    "default_mode": "ignore",
+    "recommended_gitignore_entries": [
+      "takeover-pack/"
+    ]
+  }
 }
 ```
 
@@ -200,7 +213,34 @@ takeover-pack/
 - 如果原始文档有 `<private>` 或等价敏感标记，不进入接管包。
 - 接管包允许写“需要人工提供凭据”，不允许写真实值。
 
-## 9. 生成时机
+## 9. 新鲜度规则
+
+接管包是否“过期”，优先看**事实源和 Git 状态是否变化**，不是只看生成时间。
+
+接管包应视为 **stale** 的情况：
+
+- 任一已列入 manifest 的 source-of-truth 文件在接管包生成后又发生变化。
+- 聚焦 repo 的 Git 分支、最近 commit 或 working tree 状态在生成后发生变化。
+- 工作区接管包聚焦到 repo / system 时，相关 repo 的交接文件或 Git 摘要发生变化。
+
+接管包不应仅因为“生成时间老”就自动判定失效；如果事实源和 Git 状态都没有变化，它仍可能可用。
+
+但仍建议增加一个**软提醒阈值**，例如：
+
+- 超过 `168` 小时（7 天）未刷新时，提示人工复核是否需要重新刷新。
+
+推荐输出：
+
+- `freshness.generated_at`
+- `freshness.latest_source_update_at`
+- `freshness.tracked_sources[]`
+- `freshness.git_snapshot`
+- `freshness.stale_if[]`
+- `freshness.warning_if_older_than_hours`
+
+这样下一个 agent 不需要猜“它是不是旧了”，而是可以基于明确快照判断。
+
+## 10. 生成时机
 
 推荐在这些时机生成或刷新：
 
@@ -217,7 +257,38 @@ takeover-pack/
 - `generate-takeover-pack` 是底层生成器，只负责输出接管包。
 - `refresh-takeover-pack` 是推荐入口，会先做 readiness 检查，再按触发场景刷新接管包。
 
-## 10. 与其他文件的关系
+## 11. Git 跟踪策略
+
+默认策略：
+
+- `takeover-pack/` 应视为可重建生成物。
+- 没有明确协作需求时，推荐加入 `.gitignore`，默认不跟踪。
+
+推荐 `.gitignore` 条目：
+
+```gitignore
+takeover-pack/
+```
+
+适合**跟踪进 Git**的例外场景：
+
+- 团队明确依赖“提交后的接管包”做跨机器、跨账号或远程 code review 交接。
+- 下游自动化、外部 IDE 或审计流程要求直接从 Git 读取接管包，而不是本地重新生成。
+- 当前项目明确把“生成后的交接快照”当作要一起审阅的交付物之一。
+
+不适合跟踪进 Git 的典型场景：
+
+- 只是本机模型切换、编辑器切换或 session 恢复。
+- 日常开发过程中高频刷新，会反复把工作树弄脏。
+- 接管包内容主要用于临时恢复，不需要进入长期历史。
+
+如果项目选择跟踪：
+
+- 只在明确交接边界刷新，例如 `task_closeout`、`model_switch`。
+- 与 `HANDOFF.md`、`docs/06_PROGRESS.md`、`docs/07_CHANGELOG.md` 等事实源更新一起提交。
+- 不要把“频繁刷新 takeover-pack”变成日常编码中的默认脏改动来源。
+
+## 12. 与其他文件的关系
 
 - `AGENT_CONTINUITY.md`：定义中断恢复和模型切换原则。
 - `CONTEXT_RETRIEVAL.md`：定义最小读取顺序。
@@ -228,12 +299,14 @@ takeover-pack/
 
 它们互相配合，但接管包不能替代原始文档。
 
-## 11. 刷新包装器
+## 13. 刷新包装器
 
 推荐脚本：
 
 - `scripts/refresh-takeover-pack.ps1`
 - `scripts/refresh-takeover-pack.sh`
+- `scripts/test-takeover-pack-freshness.ps1`
+- `scripts/test-takeover-pack-freshness.sh`
 
 推荐触发值：
 
@@ -253,4 +326,13 @@ takeover-pack/
 边界：
 
 - 包装器不自动提交、不自动 push，也不自动修改项目事实源。
-- 是否跟踪 `takeover-pack/` 目录由项目自己的 Git 策略决定；接管包本身仍然是可重建生成物。
+- 包装器可以提醒接管包的新鲜度与 Git 跟踪建议，但不自动修改 `.gitignore`。
+- 接管包本身仍然是可重建生成物；默认 Git 策略仍应偏向忽略，除非项目明确要求跟踪。
+
+新鲜度检查器行为：
+
+- 读取现有 `TAKEOVER_MANIFEST.json` 中的 `freshness` 元数据。
+- 对比当前 source-of-truth 文件时间戳与生成时快照。
+- 对比当前 Git branch / last commit / working tree 与生成时快照。
+- 超过软提醒阈值时给出 warning，但不会仅因年龄判定 stale。
+- `stale` 时退出非零，适合被 handoff、CI 或外层脚本调用。

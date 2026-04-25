@@ -33,6 +33,7 @@ It gives a project:
 - A reusable subagent template for narrow, evidence-driven delegation.
 - Starter skills for browser verification, debugging, security, Git discipline, documentation decisions, and frontend UI quality.
 - Additional skills for autonomous coding loops and command allowlist safety.
+- A source document analysis pipeline that reads product/design documents, generates SPEC and PLAN with two human confirmation gates, then produces tasks.json for execution.
 - A reusable command allowlist template for autonomous shell safety.
 - A multi-project workspace spec plus workspace-map and system-relation templates for independent repos and frontend/backend split systems.
 - A machine-readable `workspace.config.json` convention plus workspace readiness checks for multi-repo routing and repo-local Git identity expectations.
@@ -52,6 +53,12 @@ Preview initialization without writing files:
 
 ```powershell
 .\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit -DryRun
+```
+
+Initialize with product/design documents for automatic SPEC/PLAN generation:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit -SourceDocs C:\path\to\design-docs
 ```
 
 Check takeover readiness:
@@ -94,6 +101,12 @@ Refresh a takeover pack for the next model or editor:
 .\AI-Coding-Takeover-SOP\scripts\refresh-takeover-pack.ps1 -TargetPath E:\2026\Code -FocusRepo your-project -Trigger workspace_check
 ```
 
+Check whether an existing takeover pack is still fresh before trusting it after later edits or commits:
+
+```powershell
+.\AI-Coding-Takeover-SOP\scripts\test-takeover-pack-freshness.ps1 -TargetPath E:\2026\Code\your-project
+```
+
 Linux/macOS:
 
 ```bash
@@ -101,6 +114,7 @@ bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path .
 bash ./AI-Coding-Takeover-SOP/scripts/init-agent-workspace.sh --workspace-path ./Code --workspace-mode multi_project_systems --create-workspace-agents --create-systems-dir
 bash ./AI-Coding-Takeover-SOP/scripts/test-workspace-readiness.sh --workspace-path ./Code
 bash ./AI-Coding-Takeover-SOP/scripts/refresh-takeover-pack.sh --target-path ./your-project --trigger model_switch
+bash ./AI-Coding-Takeover-SOP/scripts/test-takeover-pack-freshness.sh --target-path ./your-project
 ```
 
 After updating this SOP package, refresh hashes:

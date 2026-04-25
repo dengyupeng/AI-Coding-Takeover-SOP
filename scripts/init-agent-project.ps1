@@ -2,6 +2,7 @@ param(
     [Parameter(Mandatory=$true)]
     [string]$TargetPath,
 
+    [string]$SourceDocs = "",
     [switch]$CopyPackage,
     [switch]$InitGit,
     [switch]$DryRun
@@ -68,6 +69,28 @@ Get-ChildItem (Join-Path $Templates "docs") -File | ForEach-Object {
     Copy-IfMissing $_.FullName (Join-Path $DocsTarget $_.Name)
 }
 
+if ($SourceDocs) {
+    if (!(Test-Path -LiteralPath $SourceDocs -PathType Container)) {
+        throw "Source docs path does not exist or is not a directory: $SourceDocs"
+    }
+    $SourceDocsAbs = (Resolve-Path -LiteralPath $SourceDocs).Path
+    $SourceTarget = Join-Path $DocsTarget "source"
+    Ensure-Directory $SourceTarget
+    Get-ChildItem $SourceDocsAbs -File | ForEach-Object {
+        $DestFile = Join-Path $SourceTarget $_.Name
+        if (!(Test-Path -LiteralPath $DestFile)) {
+            if ($DryRun) {
+                Write-Host "[dry-run] Would copy source doc $($_.FullName) to $DestFile"
+            } else {
+                Copy-Item -Path $_.FullName -Destination $DestFile
+                Write-Host "Copied source doc $($_.Name)"
+            }
+        } else {
+            Write-Host "Skipped existing source doc $($_.Name)"
+        }
+    }
+}
+
 if ($CopyPackage) {
     $PackageTarget = Join-Path $Target "AI-Coding-Takeover-SOP"
     if (!(Test-Path -LiteralPath $PackageTarget)) {
@@ -125,6 +148,11 @@ if ($DryRun) {
 } else {
     Write-Host "AI takeover files initialized at $Target"
     Write-Host "Optional readiness check: run this package's scripts/test-takeover-readiness.ps1 with -TargetPath $Target before first takeover."
-    Write-Host "Next: start an AI session in the target project and ask it to read AGENTS.md and docs/00_AI_WORKBOOK.md."
+    if ($SourceDocs) {
+        Write-Host "Source documents copied to $Target\docs\source\"
+        Write-Host "Next: start an AI session and use the Source Document Analysis prompt to analyze docs/source/ and generate SPEC, PLAN, and tasks."
+    } else {
+        Write-Host "Next: start an AI session in the target project and ask it to read AGENTS.md and docs/00_AI_WORKBOOK.md."
+    }
 }
 

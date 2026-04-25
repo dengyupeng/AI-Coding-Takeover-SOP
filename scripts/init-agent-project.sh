@@ -4,10 +4,11 @@ set -euo pipefail
 show_usage() {
   cat <<'EOF'
 Usage:
-  init-agent-project.sh --target-path PATH [--copy-package] [--init-git] [--dry-run]
+  init-agent-project.sh --target-path PATH [--source-docs PATH] [--copy-package] [--init-git] [--dry-run]
 
 Aliases:
   -TargetPath PATH
+  -SourceDocs PATH
   -CopyPackage
   -InitGit
   -DryRun
@@ -15,6 +16,7 @@ EOF
 }
 
 target_path=""
+source_docs=""
 copy_package=0
 init_git=0
 dry_run=0
@@ -22,6 +24,7 @@ dry_run=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --target-path|-TargetPath) target_path="${2:-}"; shift 2 ;;
+    --source-docs|-SourceDocs) source_docs="${2:-}"; shift 2 ;;
     --copy-package|-CopyPackage) copy_package=1; shift ;;
     --init-git|-InitGit) init_git=1; shift ;;
     --dry-run|-DryRun) dry_run=1; shift ;;
@@ -109,6 +112,31 @@ for source in "$templates/docs"/*; do
   fi
 done
 
+if [[ -n "$source_docs" ]]; then
+  source_docs_abs="$(abs_path "$source_docs")"
+  if [[ ! -d "$source_docs_abs" ]]; then
+    echo "Source docs path does not exist or is not a directory: $source_docs" >&2
+    exit 1
+  fi
+  source_target="$docs_target/source"
+  ensure_dir "$source_target"
+  for src_file in "$source_docs_abs"/*; do
+    if [[ -f "$src_file" ]]; then
+      dest_file="$source_target/$(basename "$src_file")"
+      if [[ ! -e "$dest_file" ]]; then
+        if [[ "$dry_run" -eq 1 ]]; then
+          echo "[dry-run] Would copy source doc $src_file to $dest_file"
+        else
+          cp "$src_file" "$dest_file"
+          echo "Copied source doc $(basename "$src_file")"
+        fi
+      else
+        echo "Skipped existing source doc $(basename "$src_file")"
+      fi
+    fi
+  done
+fi
+
 if [[ "$copy_package" -eq 1 ]]; then
   package_target="$target/AI-Coding-Takeover-SOP"
   if [[ ! -e "$package_target" ]]; then
@@ -158,5 +186,10 @@ if [[ "$dry_run" -eq 1 ]]; then
 else
   echo "AI takeover files initialized at $target"
   echo "Optional readiness check: run this package's scripts/test-takeover-readiness.sh with --target-path $target before first takeover."
-  echo "Next: start an AI session in the target project and ask it to read AGENTS.md and docs/00_AI_WORKBOOK.md."
+  if [[ -n "$source_docs" ]]; then
+    echo "Source documents copied to $target/docs/source/"
+    echo "Next: start an AI session and use the Source Document Analysis prompt to analyze docs/source/ and generate SPEC, PLAN, and tasks."
+  else
+    echo "Next: start an AI session in the target project and ask it to read AGENTS.md and docs/00_AI_WORKBOOK.md."
+  fi
 fi

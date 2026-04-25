@@ -1,5 +1,21 @@
 # 变更记录
 
+## 2026-04-25
+
+- 新增 `specification/SOURCE_DOCS_ANALYSIS.md`，定义源文档分析规则、存放位置、分析摘要格式和两阶段确认协议。
+- 新增 skill：`skills/spec-plan-from-source-docs`，从产品/设计文档自动生成 SPEC、PLAN 和 tasks.json。
+- 扩展 `init-agent-project.sh` 和 `init-agent-project.ps1`，新增 `--source-docs` / `-SourceDocs` 参数，支持初始化时复制源文档到 `docs/source/`。
+- 在 `PROMPTS.md` 和 `PROMPTS.zh-CN.md` 中新增"源文档分析"提示词。
+- 更新 USAGE、PLAYBOOK、QUICK_REFERENCE、文件索引、skills 索引、specification 索引和版本记录，补充源文档分析管道。
+- 将包版本升级到 `0.15.0`。
+- 把 freshness 自检接入 `refresh-takeover-pack`，新接管包生成后会立即回读并输出 freshness 状态。
+- 更新 README、使用手册、速查和 Playbook，明确“复用旧接管包前先跑 `test-takeover-pack-freshness`”。
+- 新增 `scripts/test-takeover-pack-freshness.ps1` 和 `scripts/test-takeover-pack-freshness.sh`，用于只读检查现有接管包是否 stale。
+- 定义接管包新鲜度规则：优先根据事实源漂移和 Git 状态漂移判断，而不是只靠时间。
+- 明确 `takeover-pack/` 的默认 Git 策略为忽略，只有项目明确需要提交交接生成物时才跟踪。
+- 更新接管包生成脚本，让 `TAKEOVER_BRIEF.md` 与 `TAKEOVER_MANIFEST.json` 同时输出 freshness 元数据和 Git 跟踪建议。
+- 将包版本升级到 `0.14.3`。
+
 ## 2026-04-24
 
 - 新增 `scripts/refresh-takeover-pack.ps1` 和 `scripts/refresh-takeover-pack.sh`，作为带 readiness 前置检查的接管包刷新包装器。

@@ -39,6 +39,8 @@
 - `HANDOFF_TEMPLATE.md`：模型/工具切换或 session 恢复用的交接模板。
 - `WORK_REPORT_TEMPLATE.md`：面向人的工作事项汇报表模板。
 - `REVIEW_CHECKLIST.md`：代码审查和上线前检查清单。
+- `SOURCE_DOCS_ANALYSIS.md`：源文档分析规范，定义分析规则、存放位置、摘要格式和两阶段确认协议。
+- `COMMAND_ALLOWLIST_TEMPLATE.md`：命令 allowlist 模板。
 
 ## 默认生命周期
 

@@ -72,6 +72,7 @@ fi
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 generate_script="$script_dir/generate-takeover-pack.sh"
+freshness_script="$script_dir/test-takeover-pack-freshness.sh"
 project_readiness_script="$script_dir/test-takeover-readiness.sh"
 workspace_readiness_script="$script_dir/test-workspace-readiness.sh"
 
@@ -183,19 +184,36 @@ if [[ "$dry_run" -eq 0 ]]; then
   echo "Refreshed takeover pack at $output_root"
   echo "- $brief_path"
   echo "- $manifest_path"
+  freshness_output="$(bash "$freshness_script" --target-path "$target_root" --pack-dir "$output_dir" --json)" || true
+  mapfile -t freshness_info < <(FRESHNESS_OUTPUT="$freshness_output" python3 - <<'PY'
+import json
+import os
+payload = json.loads(os.environ["FRESHNESS_OUTPUT"])
+summary = payload.get("summary", {})
+print(payload.get("status", "unknown"))
+print(summary.get("pass", 0))
+print(summary.get("warning", 0))
+print(summary.get("error", 0))
+PY
+)
+  echo "Freshness status: ${freshness_info[0]:-unknown} (${freshness_info[1]:-0} pass, ${freshness_info[2]:-0} warning, ${freshness_info[3]:-0} error)"
 fi
 
 case "$trigger" in
   task_closeout)
     echo "Next: include the refreshed takeover pack in task closeout notes so the next agent can resume from TAKEOVER_BRIEF.md."
+    echo "Next: before trusting an older pack later, run test-takeover-pack-freshness against it."
     ;;
   model_switch)
     echo "Next: tell the next model or editor to read TAKEOVER_BRIEF.md first, then follow TAKEOVER_MANIFEST.json."
+    echo "Next: if the pack sits around after more edits or commits, rerun test-takeover-pack-freshness before reuse."
     ;;
   workspace_check)
     echo "Next: route the next agent through the refreshed pack instead of re-scanning the whole workspace."
+    echo "Next: if repo state changes later, rerun test-takeover-pack-freshness before reusing this pack."
     ;;
   *)
     echo "Next: reuse the refreshed pack for the next handoff when needed."
+    echo "Next: before trusting an existing pack after local changes, run test-takeover-pack-freshness."
     ;;
 esac

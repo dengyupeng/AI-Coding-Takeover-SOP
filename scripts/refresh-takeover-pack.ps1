@@ -21,6 +21,7 @@ if ($FocusRepo -and $FocusSystem) {
 
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $GenerateScript = Join-Path $ScriptDir "generate-takeover-pack.ps1"
+$FreshnessScript = Join-Path $ScriptDir "test-takeover-pack-freshness.ps1"
 $ProjectReadinessScript = Join-Path $ScriptDir "test-takeover-readiness.ps1"
 $WorkspaceReadinessScript = Join-Path $ScriptDir "test-workspace-readiness.ps1"
 $PowerShellExe = (Get-Command powershell -ErrorAction SilentlyContinue).Source
@@ -143,19 +144,33 @@ if (!$DryRun) {
     Write-Host ("Refreshed takeover pack at {0}" -f $OutputRoot)
     Write-Host ("- {0}" -f $BriefPath)
     Write-Host ("- {0}" -f $ManifestPath)
+
+    $FreshnessResult = Invoke-PackageScript -ScriptPath $FreshnessScript -Arguments @("-TargetPath", $TargetRoot, "-PackDir", $OutputDir, "-Json")
+    if ($FreshnessResult.output) {
+        try {
+            $FreshnessPayload = $FreshnessResult.output | ConvertFrom-Json
+            Write-Host ("Freshness status: {0} ({1} pass, {2} warning, {3} error)" -f $FreshnessPayload.status, $FreshnessPayload.summary.pass, $FreshnessPayload.summary.warning, $FreshnessPayload.summary.error)
+        } catch {
+            Write-Host "Freshness status: unable to parse checker output." -ForegroundColor Yellow
+        }
+    }
 }
 
 switch ($Trigger) {
     "task_closeout" {
         Write-Host "Next: include the refreshed takeover pack in task closeout notes so the next agent can resume from TAKEOVER_BRIEF.md."
+        Write-Host "Next: before trusting an older pack later, run test-takeover-pack-freshness against it."
     }
     "model_switch" {
         Write-Host "Next: tell the next model or editor to read TAKEOVER_BRIEF.md first, then follow TAKEOVER_MANIFEST.json."
+        Write-Host "Next: if the pack sits around after more edits or commits, rerun test-takeover-pack-freshness before reuse."
     }
     "workspace_check" {
         Write-Host "Next: route the next agent through the refreshed pack instead of re-scanning the whole workspace."
+        Write-Host "Next: if repo state changes later, rerun test-takeover-pack-freshness before reusing this pack."
     }
     default {
         Write-Host "Next: reuse the refreshed pack for the next handoff when needed."
+        Write-Host "Next: before trusting an existing pack after local changes, run test-takeover-pack-freshness."
     }
 }
