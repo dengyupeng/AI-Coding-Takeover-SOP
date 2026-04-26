@@ -92,6 +92,7 @@
 | `templates/WORK_REPORT.md` | `WORK_REPORT.md` | 面向人的工作事项汇报表，包含安全 / 权限审计区。 |
 | `templates/tasks.json` | `tasks.json` | 长时间运行 agent 的任务队列，包含验收门禁、权限等级、环境和人工介入字段。 |
 | `templates/progress.md` | `progress.md` | 长时间运行 agent 的轮次日志。 |
+| `templates/.gitignore` | `.gitignore` | 通用 `.gitignore` 模板。覆盖密钥、OS 噪音、依赖目录、构建产物、测试覆盖率、日志和 AI 会话导出；保留 lockfile；底部留有项目专属扩展区。 |
 | `templates/docs/00_AI_WORKBOOK.md` | `docs/00_AI_WORKBOOK.md` | 目标项目 AI session 启动入口。 |
 | `templates/docs/01_PRODUCT_SPEC.md` | `docs/01_PRODUCT_SPEC.md` | 产品说明。 |
 | `templates/docs/02_REQUIREMENTS.md` | `docs/02_REQUIREMENTS.md` | 需求说明。 |

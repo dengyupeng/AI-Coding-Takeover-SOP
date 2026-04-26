@@ -102,6 +102,7 @@ copy_if_missing "$templates/HANDOFF.md" "$target/HANDOFF.md"
 copy_if_missing "$templates/WORK_REPORT.md" "$target/WORK_REPORT.md"
 copy_if_missing "$templates/tasks.json" "$target/tasks.json"
 copy_if_missing "$templates/progress.md" "$target/progress.md"
+copy_if_missing "$templates/.gitignore" "$target/.gitignore"
 
 docs_target="$target/docs"
 ensure_dir "$docs_target"

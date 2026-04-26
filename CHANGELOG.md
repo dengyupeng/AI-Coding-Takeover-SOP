@@ -1,6 +1,30 @@
 # Changelog
 
-## 2026-04-26
+## 2026-04-26 (0.19.0)
+
+- Rewrote `templates/docs/07_CHANGELOG.md`: switched from flat date-log format to **version-block format** (`[X.Y.Z] - YYYY-MM-DD`) with Added / Changed / Fixed / Breaking Changes categories; descriptions are user-facing, not implementation details; added `[Unreleased]` staging section; added AI maintenance rules as a comment block at the bottom.
+- Updated `templates/docs/10_GIT_WORKFLOW.md` changelog section to match the new format; clarified that descriptions must be user-facing and that version bump + changelog + manifest sync must happen in the same commit.
+- Updated `templates/AGENTS.md` Version and Changelog Rules section to match the new format and enforce same-commit requirement.
+- Bumped package version to `0.19.0`.
+
+## 2026-04-26 (0.18.0)
+
+- Added **`.gitignore` audit rule** to `templates/AGENTS.md`: on takeover, check if `.gitignore` exists; create one if missing; if present, check for common sensitive patterns and append any that are missing; never remove existing entries; report any already-tracked sensitive files to the user.
+- Added **Version and Changelog Rules** section to `templates/AGENTS.md`: defines semantic versioning (MAJOR.MINOR.PATCH), version storage location (`docs/06_PROGRESS.md` + project manifest sync), and mandatory changelog requirement (code or doc changes must produce an entry — "when applicable" is not acceptable).
+- Strengthened Task Completion Requirements in `templates/AGENTS.md`: changelog and version bump are now explicitly mandatory, not optional.
+- Added **Version Management** and **Changelog** sections to `templates/docs/10_GIT_WORKFLOW.md` with version bump rules, manifest sync requirement, and changelog format.
+- Set `Current version` default to `0.1.0` in `templates/docs/06_PROGRESS.md`.
+- Bumped package version to `0.18.0`.
+
+## 2026-04-26 (0.17.0)
+
+- Added `templates/.gitignore` general-purpose template covering secrets, OS noise, dependency directories, build artifacts, test coverage, logs, and AI session exports; lock files are kept; project-specific section at the bottom.
+- Updated `scripts/init-agent-project.ps1` and `scripts/init-agent-project.sh` to copy `.gitignore` to the target project on init (Copy-IfMissing — does not overwrite existing files).
+- Fixed `scripts/test-package-integrity.ps1` line 163: switched to `[System.IO.File]::ReadAllText(..., UTF8)` to avoid Windows ANSI encoding misreading UTF-8 Chinese characters, which caused false-positive parse errors in the PowerShell syntax check.
+- Updated `PACKAGE_MANIFEST.json` with new `gitignore_template` capability, added `templates/.gitignore` to required files, bumped version to `0.17.0`.
+- Updated `FILES.zh-CN.md` with `templates/.gitignore` entry.
+
+## 2026-04-26 (0.16.0)
 
 - [FIX] Fixed `VERSION.md` and `VERSION.zh-CN.md` "Next Version Candidates" section to reference `0.17.0` instead of the already-released `0.16.0`. Updated candidate items to remove already-completed items (takeover-pack freshness, workspace migration) and add current priorities.
 - [FIX] Added `specification/tasks.schema.json` — a JSON Schema (draft-07) for validating `tasks.json` files used in long-running agent workflows.

@@ -1,8 +1,8 @@
 {
   "name": "AI-Coding-Takeover-SOP",
-  "version": "0.16.0",
+  "version": "0.19.0",
   "release_date": "2026-04-26",
-  "status": "change impact analysis, skill resolution, and TDD enforcement release",
+  "status": "version-block changelog format release",
   "description": "Reusable AI coding project takeover SOP package with project initialization, workspace initialization scripts, machine-readable workspace configuration, workspace readiness checks, generated takeover packs with freshness metadata and Git-tracking guidance, a read-only takeover-pack freshness checker, refresh wrappers that emit post-refresh freshness status, multi-project workspace guidance, structured handoff patterns, layered context retrieval, subagent templates, readiness checks, package integrity checks, safety rules, handoff records, work reports, an evolution backlog, and evolving skills.",
   "platforms": [
     "windows-powershell",
@@ -39,6 +39,7 @@
     "change_impact_analysis",
     "skill_resolution_rule",
     "test_driven_task_enforcement",
+    "gitignore_template",
     "multi_project_workspace_takeover",
     "workspace_project_map_template",
     "system_relation_template",
@@ -170,6 +171,7 @@
     "templates/WORK_REPORT.md",
     "templates/tasks.json",
     "templates/progress.md",
+    "templates/.gitignore",
     "templates/docs/00_AI_WORKBOOK.md",
     "templates/docs/01_PRODUCT_SPEC.md",
     "templates/docs/02_REQUIREMENTS.md",

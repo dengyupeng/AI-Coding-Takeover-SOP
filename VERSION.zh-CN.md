@@ -7,10 +7,10 @@
 ## 当前版本
 
 ```text
-0.16.0
+0.19.0
 ```
 
-状态：变更影响分析、技能解析规则与测试优先规则版本
+状态：版本区块 changelog 格式版本
 
 发布日期：2026-04-26
 
@@ -27,6 +27,40 @@ MAJOR.MINOR.PATCH
 - `PATCH`：修复和小改进，例如措辞优化、提示词优化、模板字段小调整、错别字修复。
 
 ## 发布记录
+
+### 0.19.0 - 2026-04-26
+
+版本区块 changelog 格式版本。
+
+包含：
+
+- `templates/docs/07_CHANGELOG.md` 改为版本区块格式，含 [Unreleased] 暂存区和 AI 维护规则注释。
+- `templates/docs/10_GIT_WORKFLOW.md` changelog 章节与新格式对齐。
+- `templates/AGENTS.md` Version and Changelog Rules 与新格式对齐。
+- 更新 PACKAGE_MANIFEST、CHANGELOG、VERSION 和包哈希。
+
+### 0.18.0 - 2026-04-26
+
+gitignore 审查、版本管理与 changelog 强制规则版本。
+
+包含：
+
+- `templates/AGENTS.md` 新增 `.gitignore` 审查规则和 Version and Changelog Rules 章节。
+- Task Completion Requirements 中 changelog/version 改为强制要求。
+- `templates/docs/10_GIT_WORKFLOW.md` 新增版本管理和 changelog 章节。
+- `templates/docs/06_PROGRESS.md` 版本字段默认值设为 `0.1.0`。
+- 更新 PACKAGE_MANIFEST、CHANGELOG、VERSION 和包哈希。
+
+### 0.17.0 - 2026-04-26
+
+gitignore 模板与包完整性编码修复版本。
+
+包含：
+
+- 新增 `templates/.gitignore` 通用模板。
+- 初始化脚本自动复制 `.gitignore` 到目标项目。
+- 修复 `test-package-integrity.ps1` UTF-8 编码解析 bug。
+- 更新 PACKAGE_MANIFEST、FILES.zh-CN.md、CHANGELOG、VERSION 和包哈希。
 
 ### 0.16.0 - 2026-04-26
 

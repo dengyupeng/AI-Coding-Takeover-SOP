@@ -61,6 +61,7 @@ Copy-IfMissing (Join-Path $Templates "HANDOFF.md") (Join-Path $Target "HANDOFF.m
 Copy-IfMissing (Join-Path $Templates "WORK_REPORT.md") (Join-Path $Target "WORK_REPORT.md")
 Copy-IfMissing (Join-Path $Templates "tasks.json") (Join-Path $Target "tasks.json")
 Copy-IfMissing (Join-Path $Templates "progress.md") (Join-Path $Target "progress.md")
+Copy-IfMissing (Join-Path $Templates ".gitignore") (Join-Path $Target ".gitignore")
 
 $DocsTarget = Join-Path $Target "docs"
 Ensure-Directory $DocsTarget

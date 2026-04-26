@@ -62,7 +62,8 @@ Before marking a task complete:
 - [ ] Permission boundary and safety checklist were reviewed.
 - [ ] `HANDOFF.md` is updated.
 - [ ] `WORK_REPORT.md` is updated.
-- [ ] `docs/06_PROGRESS.md` and `docs/07_CHANGELOG.md` are updated when applicable.
+- [ ] `docs/06_PROGRESS.md` version number is bumped and phase/status is current.
+- [ ] `docs/07_CHANGELOG.md` has a new entry for this change (mandatory if code or docs changed).
 - [ ] `docs/08_TECH_NOTES.md` is updated for decisions, risks, or unusual fixes.
 - [ ] Git commit is created for completed work, unless the user asked not to commit.
 
@@ -100,6 +101,58 @@ Record high-risk decisions, skipped checks, and human approvals in `WORK_REPORT.
 - Do not overwrite uncommitted changes without understanding them.
 - Do not run destructive Git commands unless explicitly requested.
 - Do not commit secrets or `.env` files.
+
+## .gitignore Rule
+
+On first takeover or when running `git status` reveals untracked noise:
+
+1. Check whether `.gitignore` exists in the project root.
+2. If it does not exist, copy the SOP template (or create a minimal one) covering: secrets (`.env`, `*.key`, `*.pem`), OS noise (`.DS_Store`, `Thumbs.db`), dependency directories (`node_modules/`, `.venv/`), build output (`dist/`, `build/`), logs, and test coverage artifacts. Keep lock files tracked.
+3. If it already exists, check whether common sensitive patterns (`.env`, `*.key`, `*.pem`) are covered. If any are missing, append them — do not rewrite the existing file.
+4. Never remove entries from an existing `.gitignore` without explicit user approval.
+5. After creating or modifying `.gitignore`, run `git status` again to confirm previously-tracked sensitive files are now ignored. If any were already tracked, report them to the user — do not `git rm` them without explicit approval.
+
+## Version and Changelog Rules
+
+Every project must maintain a version number and a changelog. The AI is responsible for keeping both up to date.
+
+### Version number
+
+- Stored in `docs/06_PROGRESS.md` under `Current version`, and optionally in `package.json`, `pyproject.toml`, `Cargo.toml`, or a dedicated `VERSION` file if the project uses one.
+- Follow semantic versioning: `MAJOR.MINOR.PATCH`.
+  - `PATCH`: bug fixes, documentation updates, minor tweaks — no new features, no breaking changes.
+  - `MINOR`: new features, backward-compatible.
+  - `MAJOR`: breaking changes.
+- On every task completion that changes code or docs, bump the version and update `docs/06_PROGRESS.md`.
+- If the project has a `package.json` or equivalent manifest, keep its version field in sync.
+- Version bump, changelog entry, and manifest sync must all happen in the same commit.
+
+### Changelog format
+
+`docs/07_CHANGELOG.md` uses version blocks, not a flat date log:
+
+```markdown
+## [X.Y.Z] - YYYY-MM-DD
+
+### 新增
+- User-facing description of new feature.
+
+### 变更
+- Behavior change (non-breaking).
+
+### 修复
+- Bug fix description.
+
+### 破坏性变更
+- Breaking change (triggers MAJOR bump).
+```
+
+Rules:
+
+- Descriptions must be user-facing — what changed for the user, not how it was implemented.
+- Omit categories with no changes.
+- Pure internal changes (refactor, test, CI) that have no user-visible effect may be omitted or grouped under `内部`.
+- "When applicable" is not acceptable — if code or docs changed, a changelog entry is required.
 
 ## Handoff Requirements
 

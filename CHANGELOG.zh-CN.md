@@ -1,6 +1,30 @@
 # 变更记录
 
-## 2026-04-26
+## 2026-04-26 (0.19.0)
+
+- 重写 `templates/docs/07_CHANGELOG.md`：从日期流水账格式改为**版本区块格式**（`[X.Y.Z] - YYYY-MM-DD`），内部按 新增 / 变更 / 修复 / 破坏性变更 分类，描述面向用户而非实现细节；新增 `[Unreleased]` 暂存区；底部附 AI 维护规则注释。
+- 更新 `templates/docs/10_GIT_WORKFLOW.md` changelog 章节，格式与新模板对齐，明确"描述面向用户"和"版本 bump + changelog + manifest 同步必须在同一 commit"规则。
+- 更新 `templates/AGENTS.md` Version and Changelog Rules 章节，格式示例与新模板对齐，明确版本 bump、changelog 和 manifest 同步必须在同一 commit 中完成。
+- 版本升至 `0.19.0`。
+
+## 2026-04-26 (0.18.0)
+
+- 在 `templates/AGENTS.md` 中新增 **`.gitignore` 审查规则**：接管时检查是否存在 `.gitignore`；不存在则创建；已存在则检查是否覆盖常见敏感模式并补充缺失项；不删除已有条目；检查是否有已被 Git 追踪的敏感文件并上报。
+- 在 `templates/AGENTS.md` 中新增 **Version and Changelog Rules** 章节：定义语义化版本规范（MAJOR.MINOR.PATCH）、版本号存储位置（`docs/06_PROGRESS.md` + 项目 manifest 文件同步）、changelog 强制要求（代码或文档变更必须写条目，不得以"when applicable"跳过）。
+- 将 `templates/AGENTS.md` 的 Task Completion Requirements 中 changelog/version 条目从"when applicable"改为强制要求。
+- 在 `templates/docs/10_GIT_WORKFLOW.md` 中新增 **Version Management** 和 **Changelog** 章节，明确版本号规则、manifest 同步要求和 changelog 格式。
+- 将 `templates/docs/06_PROGRESS.md` 的 `Current version` 默认值设为 `0.1.0`，明确版本字段用途。
+- 版本升至 `0.18.0`。
+
+## 2026-04-26 (0.17.0)
+
+- 新增 `templates/.gitignore` 通用模板，覆盖密钥、OS 噪音、依赖目录、构建产物、测试覆盖率、日志和 AI 会话导出；保留 lockfile；底部留有项目专属扩展区。
+- 更新 `scripts/init-agent-project.ps1` 和 `scripts/init-agent-project.sh`，初始化时自动复制 `.gitignore` 到目标项目（`Copy-IfMissing`，不覆盖已有文件）。
+- 修复 `scripts/test-package-integrity.ps1` 第 163 行：改用 `[System.IO.File]::ReadAllText(..., UTF8)` 读取脚本内容，解决 Windows 系统默认 ANSI 编码错误解析 UTF-8 中文字符导致 PowerShell 脚本语法检查误报 error 的问题。
+- 更新 `PACKAGE_MANIFEST.json`，新增 `gitignore_template` 能力，新增 `templates/.gitignore` 到必需文件列表，版本升至 `0.17.0`。
+- 更新 `FILES.zh-CN.md`，补充 `templates/.gitignore` 说明行。
+
+## 2026-04-26 (0.16.0)
 
 - [修复] 修复 `VERSION.md` 和 `VERSION.zh-CN.md` 的"下一版本候选"节，从已发布的 `0.16.0` 更新为 `0.17.0`。移除已完成项（接管包新鲜度、工作区文档迁移），补充当前优先级。
 - [修复] 新增 `specification/tasks.schema.json` — 用于校验 `tasks.json` 的 JSON Schema (draft-07)，覆盖长时间运行 agent 工作流中的所有任务字段。

@@ -7,10 +7,10 @@ Use `CHANGELOG.md` for detailed change history. Use this file for release/versio
 ## Current Version
 
 ```text
-0.16.0
+0.19.0
 ```
 
-Status: change impact analysis, skill resolution, and TDD enforcement release
+Status: version-block changelog format release
 
 Release date: 2026-04-26
 
@@ -27,6 +27,40 @@ MAJOR.MINOR.PATCH
 - `PATCH`: Fixes, wording improvements, prompt improvements, small template adjustments, typo fixes.
 
 ## Release Records
+
+### 0.19.0 - 2026-04-26
+
+Version-block changelog format release.
+
+Includes:
+
+- `templates/docs/07_CHANGELOG.md` rewritten to version-block format with [Unreleased] staging and AI maintenance rules comment.
+- `templates/docs/10_GIT_WORKFLOW.md` changelog section aligned to new format.
+- `templates/AGENTS.md` Version and Changelog Rules aligned to new format.
+- Updated PACKAGE_MANIFEST, CHANGELOG, VERSION, and package hashes.
+
+### 0.18.0 - 2026-04-26
+
+Gitignore audit, version management, and changelog enforcement release.
+
+Includes:
+
+- Added `.gitignore` audit rule and Version and Changelog Rules section to `templates/AGENTS.md`.
+- Changelog and version bump are now mandatory in Task Completion Requirements.
+- Added version management and changelog sections to `templates/docs/10_GIT_WORKFLOW.md`.
+- Set `Current version` default to `0.1.0` in `templates/docs/06_PROGRESS.md`.
+- Updated PACKAGE_MANIFEST, CHANGELOG, VERSION, and package hashes.
+
+### 0.17.0 - 2026-04-26
+
+Gitignore template and package integrity encoding fix release.
+
+Includes:
+
+- Added `templates/.gitignore` general-purpose template.
+- Init scripts now copy `.gitignore` to the target project.
+- Fixed `test-package-integrity.ps1` UTF-8 encoding parse bug.
+- Updated PACKAGE_MANIFEST, FILES.zh-CN.md, CHANGELOG, VERSION, and package hashes.
 
 ### 0.16.0 - 2026-04-26
 

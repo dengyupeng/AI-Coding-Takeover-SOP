@@ -1,0 +1,77 @@
+# ── Secrets & credentials ──────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+*.secret
+
+# ── OS & editor noise ──────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ── Dependency directories ─────────────────────────────────────────────────────
+node_modules/
+.pnp
+.pnp.js
+vendor/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.mypy_cache/
+.ruff_cache/
+
+# ── Build output ───────────────────────────────────────────────────────────────
+dist/
+build/
+out/
+.next/
+.nuxt/
+.svelte-kit/
+target/
+*.egg-info/
+*.class
+*.o
+*.a
+
+# ── Test & coverage artifacts ──────────────────────────────────────────────────
+coverage/
+.coverage
+*.lcov
+.nyc_output/
+htmlcov/
+junit.xml
+test-results/
+
+# ── Logs & temp files ──────────────────────────────────────────────────────────
+*.log
+logs/
+tmp/
+temp/
+.cache/
+*.tmp
+
+# ── Package manager lock files (keep these — they ensure reproducible installs) ─
+# package-lock.json  ← DO NOT ignore
+# yarn.lock          ← DO NOT ignore
+# pnpm-lock.yaml     ← DO NOT ignore
+# Pipfile.lock       ← DO NOT ignore
+# poetry.lock        ← DO NOT ignore
+
+# ── AI session artifacts (do NOT commit raw chat exports or large context dumps) ─
+*.chat.json
+*.context.dump
+
+# ── Project-specific (add below as needed) ─────────────────────────────────────
