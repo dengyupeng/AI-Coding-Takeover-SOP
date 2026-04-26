@@ -34,10 +34,11 @@ Use `_template/SKILL.md`.
 - `debugging-error-recovery`: systematically reproduce, isolate, fix, and guard against failures.
 - `security-hardening`: review and harden auth, permissions, input, dependencies, external services, and secrets handling.
 - `git-versioning-discipline`: keep AI work small, reviewable, reversible, and traceable through Git.
-- `documentation-and-decision-records`: record decisions, tradeoffs, docs updates, and handoff context.
+- `documentation-and-decision-records`: record decisions, tradeoffs, docs updates, and handoff context. Supports supersede-not-delete history.
 - `frontend-ui-quality`: build and review production-quality browser UI.
 - `autonomous-coding-loop`: operate long-running multi-session coding loops with persistent state and regression sentinels.
 - `command-allowlist-safety`: design and test safe shell command allowlists for autonomous agents.
 - `spec-plan-from-source-docs`: analyze product/feature design documents and generate SPEC, PLAN, and tasks.
 - `database-migration`: manage database schema migrations safely, including versioning, rollback, data integrity, and zero-downtime strategies.
 - `api-version-management`: manage API versioning across breaking and non-breaking changes, with deprecation policies and client migration guides.
+- `memory-augmented-coding`: enhance coding workflows with local-first memory management, supersede-not-delete history, and structured session-aware context (inspired by OpenChronicle).

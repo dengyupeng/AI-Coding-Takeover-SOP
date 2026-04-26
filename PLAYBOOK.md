@@ -441,6 +441,32 @@ See `PROMPTS.md` — SOP Package Evolution.
 - Prompt improvements go into `PROMPTS.md` or the Playbook.
 - Every evolution must update `CHANGELOG.md`.
 
+### Version Bump Procedure (mandatory on every release)
+
+To prevent version mismatch between `PACKAGE_MANIFEST.json`, `CHANGELOG.md`, and `PACKAGE_HASHES.json`:
+
+1. **Prepare CHANGELOG entries** (optional). The script auto-inserts the version block. To pre-fill entries, pass `-ChangelogEntry` (PowerShell) or `--changelog-entry` (Bash) one or more times. If omitted, a placeholder line is inserted for manual editing later.
+2. **Run the bump-version script** (Windows: `.ps1`, Linux/macOS: `.sh`):
+   ```powershell
+   # Windows
+   powershell -ExecutionPolicy Bypass -File scripts/bump-version.ps1 -NewVersion "0.21.0" -ReleaseDate "2026-04-27"
+   ```
+   ```bash
+   # Linux/macOS
+   bash scripts/bump-version.sh --new-version "0.21.0" --release-date "2026-04-27"
+   ```
+   This atomically updates:
+   - `PACKAGE_MANIFEST.json` (`version` + `release_date`)
+   - `CHANGELOG.md` (inserts version block if not present)
+   - `PACKAGE_HASHES.json` (rehashes all files)
+3. **Verify**: check that all three files show the same version.
+4. **Commit**: version bump + changelog + manifest sync must be in the same commit.
+
+**Do NOT manually edit version numbers in individual files.** Always use the version bump script:
+- Windows: `powershell -ExecutionPolicy Bypass -File scripts/bump-version.ps1 -NewVersion "X.Y.Z"`
+- Linux/macOS: `bash scripts/bump-version.sh --new-version "X.Y.Z"`
+- Or use `-DryRun` / `--dry-run` to preview before applying.
+
 ## Scenario 14: Failure Scenario Handling
 
 Applies to: initialization failure, Git not configured, dependency install failure, test failure, build failure, browser verification failure, AI needs human intervention.

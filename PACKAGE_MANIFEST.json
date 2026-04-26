@@ -1,9 +1,9 @@
 {
   "name": "AI-Coding-Takeover-SOP",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "release_date": "2026-04-26",
   "status": "version-block changelog format release",
-  "description": "Reusable AI coding project takeover SOP package with project initialization, workspace initialization scripts, machine-readable workspace configuration, workspace readiness checks, generated takeover packs with freshness metadata and Git-tracking guidance, a read-only takeover-pack freshness checker, refresh wrappers that emit post-refresh freshness status, multi-project workspace guidance, structured handoff patterns, layered context retrieval, subagent templates, readiness checks, package integrity checks, safety rules, handoff records, work reports, an evolution backlog, and evolving skills.",
+  "description": "Reusable AI coding project takeover SOP package with project initialization, workspace initialization scripts, machine-readable workspace configuration, workspace readiness checks, generated takeover packs with freshness metadata and Git-tracking guidance, a read-only takeover-pack freshness checker, refresh wrappers that emit post-refresh freshness status, multi-project workspace guidance, structured handoff patterns, layered context retrieval, subagent templates, readiness checks, package integrity checks, safety rules, handoff records, work reports, an evolution backlog, evolving skills, and memory-augmented coding workflows (supersede-not-delete history, structured frontmatter, session-aware context).",
   "platforms": [
     "windows-powershell",
     "linux-bash",
@@ -52,7 +52,11 @@
     "evolution_backlog",
     "skill_accumulation",
     "self_evolution",
-    "tasks_schema_validation"
+    "tasks_schema_validation",
+    "memory_augmented_coding",
+    "supersede_not_delete_history",
+    "structured_frontmatter_docs",
+    "session_aware_context_logging"
   ],
   "entrypoints": {
     "quick_start_zh": "README.zh-CN.md",
@@ -73,6 +77,7 @@
     "windows_readiness": "scripts/test-takeover-readiness.ps1",
     "windows_integrity": "scripts/test-package-integrity.ps1",
     "windows_hash_update": "scripts/update-package-hashes.ps1",
+    "windows_bump_version": "scripts/bump-version.ps1",
     "windows_bilingual_sync": "scripts/test-bilingual-sync.ps1",
     "windows_link_validity": "scripts/test-link-validity.ps1",
     "windows_integration": "scripts/test-integration.ps1",
@@ -84,6 +89,7 @@
     "linux_readiness": "scripts/test-takeover-readiness.sh",
     "linux_integrity": "scripts/test-package-integrity.sh",
     "linux_hash_update": "scripts/update-package-hashes.sh",
+    "linux_bump_version": "scripts/bump-version.sh",
     "linux_bilingual_sync": "scripts/test-bilingual-sync.sh",
     "linux_link_validity": "scripts/test-link-validity.sh",
     "linux_integration": "scripts/test-integration.sh"
@@ -108,7 +114,8 @@
     "skills/security-hardening",
     "skills/spec-plan-from-source-docs",
     "skills/database-migration",
-    "skills/api-version-management"
+    "skills/api-version-management",
+    "skills/memory-augmented-coding"
   ],
   "required_files": [
     "README.md",
@@ -201,6 +208,8 @@
     "scripts/test-takeover-pack-freshness.sh",
     "scripts/test-takeover-readiness.sh",
     "scripts/test-package-integrity.sh",
+    "scripts/bump-version.ps1",
+    "scripts/bump-version.sh",
     "scripts/update-package-hashes.sh",
     "scripts/test-bilingual-sync.ps1",
     "scripts/test-bilingual-sync.sh",
@@ -221,6 +230,7 @@
     "skills/spec-plan-from-source-docs/SKILL.md",
     "skills/database-migration/SKILL.md",
     "skills/api-version-management/SKILL.md",
+    "skills/memory-augmented-coding/SKILL.md",
     "specification/SOURCE_DOCS_ANALYSIS.md",
     "specification/CHANGE_IMPACT_ANALYSIS.md",
     "specification/tasks.schema.json"
