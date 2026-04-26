@@ -4,6 +4,7 @@ AI-Coding-Takeover-SOP is a reusable AI coding project takeover package.
 
 Copy this directory into a new or existing project when you want an AI coding agent to take over work in a controlled, recoverable, auditable way.
 
+Quick Start: `QUICK_START.md` / `QUICK_START.zh-CN.md` — get started in 5 minutes.
 中文介绍见 `INTRO.zh-CN.md`.
 中文 README 见 `README.zh-CN.md`.
 中文一页速查见 `QUICK_REFERENCE.zh-CN.md`.

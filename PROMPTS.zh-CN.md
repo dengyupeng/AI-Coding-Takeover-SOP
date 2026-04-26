@@ -1,8 +1,6 @@
 # 常用提示词
 
-这里是 `AI-Coding-Takeover-SOP` 的中文统一提示词库。
-
-`QUICK_REFERENCE.zh-CN.md` 放最短可复制入口；本文件放完整、可复用、可维护的提示词。更新提示词时，应同步检查 `QUICK_REFERENCE.zh-CN.md`、`USAGE.zh-CN.md` 和 `PLAYBOOK.zh-CN.md` 是否需要调整。
+这里是 `AI-Coding-Takeover-SOP` 的**中文权威提示词库**。所有 `QUICK_REFERENCE.zh-CN.md`、`USAGE.zh-CN.md`、`PLAYBOOK.zh-CN.md` 和 `PLAYBOOK.md` 中的提示词均以本文件为准。更新提示词时**先改这里**，再同步到其他文件。
 
 ## 使用规则
 
@@ -24,9 +22,19 @@
 | 让 AI 连续多轮工作 | 长时间运行 |
 | 当前任务做完 | 任务完成收尾 |
 | 准备结束当前会话 | 结束会话交接 |
+| 模型/工具切换前 | 模型切换交接 |
 | 初始化、Git、依赖、测试、浏览器失败 | 失败处理 |
+| Git 状态异常 | Git 状态异常 |
+| 依赖安装失败 | 依赖安装失败 |
+| 测试或构建失败 | 测试或构建失败 |
+| 需要浏览器验证 | 浏览器验证 |
 | 需要账号、密钥、权限或人工判断 | 人工介入请求 |
+| Bug 修复 | Bug 修复流程 |
+| 上线前检查 | 上线前检查 |
+| 开发中途需求变更 | 需求变更处理 |
+| SOP 包已在项目根目录 | SOP 包在项目根目录 |
 | 实际项目暴露可复用经验 | SOP 自我进化 |
+| 不知道该用哪个场景 | 万能默认提示词 |
 
 ## 新项目接管
 
@@ -109,6 +117,16 @@ progress.md（如果存在）、docs/06_PROGRESS.md、docs/08_TECH_NOTES.md，
 不要给下一个模型留下模糊状态。
 ```
 
+## 模型切换交接
+
+```text
+请准备模型切换交接。
+更新 HANDOFF.md、WORK_REPORT.md、progress.md（如果存在）。
+记录当前任务、最近验证、未提交改动、阻塞、风险和下一步建议。
+检查 git status，并说明是否已经提交 commit。
+然后运行 refresh-takeover-pack 刷新接管包，生成最新接管摘要供下一个模型读取。
+```
+
 ## 失败处理
 
 ```text
@@ -157,6 +175,71 @@ Git 状态异常。请不要执行 reset、clean、force push 或覆盖未提交
 只做最小修复，修复后用同一路径复测，并把验证证据写入 WORK_REPORT.md。
 ```
 
+## Bug 修复流程
+
+```text
+请按 bug 修复流程处理。先复现问题，不要直接猜。
+请说明复现步骤、错误现象、初步定位、最小修复方案、验证方式。
+修复后补充回归验证，并更新 HANDOFF.md、WORK_REPORT.md 和必要的技术记录。
+流程：Reproduce（复现）-> Localize（定位）-> Minimize（最小修复）-> Verify（验证）-> Guard（防回归）-> Record（记录）-> Commit（提交）。
+```
+
+## 上线前检查
+
+```text
+请执行上线前检查。
+读取 AGENTS.md、docs/09_DEPLOY_GUIDE.md、docs/10_GIT_WORKFLOW.md、HANDOFF.md、WORK_REPORT.md。
+检查测试、构建、环境变量、数据库迁移、回滚方案、已知风险。
+输出 GO / NO-GO 结论和阻塞项。
+```
+
+必须检查项：
+
+- 测试结果。
+- 构建结果。
+- 环境变量。
+- 数据库迁移。
+- 回滚方案。
+- 监控或冒烟检查。
+- 未解决风险。
+
+## 需求变更处理
+
+```text
+需求发生了变更。请不要直接开始改代码，也不要丢弃已有成果。
+请按以下流程处理：
+1. 理解变更：复述你理解的新旧需求差异。
+2. 影响评估：列出哪些已完成任务/文件受影响、哪些部分可复用、哪些需要回滚。
+   - 如果涉及核心逻辑、API、数据模型或超过 3 个文件，请参考 AI-Coding-Takeover-SOP/specification/CHANGE_IMPACT_ANALYSIS.md 执行变更影响分析。
+3. 差异展示：更新受影响的 SPEC.md 或 PLAN.md 草稿，标出变更部分。
+4. 等待确认：展示影响评估和文档草稿，等待我确认后再执行。
+5. 执行变更：
+   - 先回滚或废弃明确被取代的代码（记录原因）。
+   - 保留可复用部分。
+   - 按小任务逐步实现新需求。
+6. 更新记录：更新 tasks.json、HANDOFF.md、WORK_REPORT.md、docs/06_PROGRESS.md 和 docs/07_CHANGELOG.md。
+禁止：不评估影响直接改代码、丢弃已有成果不说明原因、混入无关修改。
+```
+
+## SOP 包在项目根目录
+
+```text
+当前项目根目录已经包含 AI-Coding-Takeover-SOP。
+请先阅读 AI-Coding-Takeover-SOP/USAGE.zh-CN.md 和 AI-Coding-Takeover-SOP/README.md。
+不要修改业务代码。
+请检查当前项目是否已经存在 AGENTS.md、HANDOFF.md、WORK_REPORT.md、tasks.json、progress.md 和 docs/00-10 文档。
+然后告诉我缺少哪些接管文件，并给出初始化计划。
+```
+
+如果缺文件：
+
+```text
+请根据 AI-Coding-Takeover-SOP/templates/ 中的模板，为当前项目补齐 AI 接管文件：
+AGENTS.md、HANDOFF.md、WORK_REPORT.md、tasks.json、progress.md，以及 docs/00-10 文档。
+不要覆盖已有文件；如果已有文件，请先说明差异并询问是否合并。
+完成后检查 git status，并汇报创建了哪些文件。
+```
+
 ## 人工介入请求
 
 ```text
@@ -183,4 +266,17 @@ tasks.json（如果使用，把当前任务标为 blocked）和必要的 docs/08
 如果经验具有通用价值，请提出对 AI-Coding-Takeover-SOP 的最小更新：
 规范规则、模板、脚本、提示词或新 skill。
 更新后请同步 CHANGELOG、VERSION、PACKAGE_MANIFEST 和 PACKAGE_HASHES，并运行包完整性检查。
+```
+
+## 万能默认提示词
+
+当不知道该用哪个场景时，用这个：
+
+```text
+请先进入 AI Coding Takeover 模式。
+不要直接改代码。
+请读取 AGENTS.md、docs/00_AI_WORKBOOK.md（如果存在）、HANDOFF.md（如果存在）、
+WORK_REPORT.md（如果存在）、docs/06_PROGRESS.md、docs/08_TECH_NOTES.md，
+并检查 git status 和最近 5 条 commit。
+然后告诉我：当前阶段、风险、阻塞、未提交改动、最安全的下一步任务。
 ```

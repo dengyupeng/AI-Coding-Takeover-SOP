@@ -1,0 +1,141 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ai-coding-takeover-sop/specification/tasks.schema.json",
+  "title": "AI Coding Takeover SOP - Tasks Schema",
+  "description": "JSON Schema for validating tasks.json files used in AI-Coding-Takeover-SOP long-running agent workflows.",
+  "type": "object",
+  "required": ["project", "version", "tasks"],
+  "properties": {
+    "project": {
+      "type": "string",
+      "description": "Project name identifier."
+    },
+    "version": {
+      "type": "integer",
+      "description": "Tasks file format version.",
+      "minimum": 1
+    },
+    "tasks": {
+      "type": "array",
+      "description": "Ordered list of tasks.",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "status"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable unique task identifier (e.g. '001')."
+          },
+          "title": {
+            "type": "string",
+            "description": "Short human-readable task title."
+          },
+          "description": {
+            "type": "string",
+            "description": "Specific task description."
+          },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "in_progress", "blocked", "done"],
+            "description": "Current task status."
+          },
+          "skill": {
+            "oneOf": [
+              { "type": "string" },
+              { "type": "null" }
+            ],
+            "description": "Optional skill name from skills/ directory, or null."
+          },
+          "test_driven": {
+            "type": "boolean",
+            "description": "Whether test-driven development is required for this task."
+          },
+          "depends_on": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "IDs of tasks that must be completed before this one."
+          },
+          "priority": {
+            "type": "string",
+            "enum": ["low", "medium", "high", "critical"],
+            "description": "Task priority level."
+          },
+          "risk": {
+            "type": "string",
+            "enum": ["low", "medium", "high"],
+            "description": "Risk level of the task."
+          },
+          "permission_level": {
+            "type": "string",
+            "enum": ["green", "yellow", "red"],
+            "description": "Required permission level from PERMISSIONS_AND_SAFETY.md."
+          },
+          "environment": {
+            "type": "string",
+            "description": "Target execution environment (local/test/sandbox/production)."
+          },
+          "requires_human": {
+            "type": "boolean",
+            "description": "Whether human intervention is expected during this task."
+          },
+          "human_intervention": {
+            "type": "object",
+            "properties": {
+              "required": { "type": "boolean" },
+              "triggers": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            }
+          },
+          "blocked_reason": {
+            "type": "string",
+            "description": "Reason if task is blocked."
+          },
+          "acceptance": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Observable acceptance criteria."
+          },
+          "verify": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Verification commands or manual steps."
+          },
+          "verification_evidence": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Recorded evidence of verification (test output, screenshots, etc.)."
+          },
+          "acceptance_gate": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Gate criteria that must all pass before marking task done."
+          },
+          "commit": {
+            "type": "object",
+            "properties": {
+              "required": { "type": "boolean" },
+              "message_format": { "type": "string" }
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Expected files involved in this task."
+          },
+          "notes": {
+            "type": "string",
+            "description": "Supplementary context or impact analysis notes."
+          },
+          "completed_at": {
+            "type": "string",
+            "description": "ISO 8601 timestamp when the task was marked done (runtime field)."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -7,6 +7,8 @@
       "title": "[short task title]",
       "description": "[specific task description]",
       "status": "pending",
+      "skill": null,
+      "test_driven": true,
       "depends_on": [],
       "priority": "medium",
       "risk": "low",

@@ -7,15 +7,17 @@ This file is the project-level entrypoint for AI coding agents.
 Before changing code in this project, read:
 
 1. `AGENTS.md`
-2. `docs/00_AI_WORKBOOK.md`, if present
-3. `HANDOFF.md`, if present
-4. `docs/06_PROGRESS.md`, if present
-5. `docs/08_TECH_NOTES.md`, if present
+2. `skills/README.md`, if a `skills/` directory is present
+3. `docs/00_AI_WORKBOOK.md`, if present
+4. `HANDOFF.md`, if present
+5. `docs/06_PROGRESS.md`, if present
+6. `docs/08_TECH_NOTES.md`, if present
 
 If the full SOP package exists in this project, also read:
 
 - `AI-Coding-Takeover-SOP/specification/PERMISSIONS_AND_SAFETY.md`
 - `AI-Coding-Takeover-SOP/specification/AGENT_CONTINUITY.md`, for recovery or handoff sessions
+- `AI-Coding-Takeover-SOP/specification/ENGINEERING_RULES.md`, for implementation and testing rules
 
 ## Startup Directive
 
@@ -23,10 +25,16 @@ For a first takeover or recovery session:
 
 ```text
 Read AGENTS.md and docs/00_AI_WORKBOOK.md.
+If a skills/ directory exists, read skills/README.md to discover available skills.
 If present, read AI-Coding-Takeover-SOP/specification/PERMISSIONS_AND_SAFETY.md.
 Do not edit code yet.
 Produce a takeover summary with current phase, git state, risks, blockers, permission boundary, environment, and safest next task.
 ```
+
+## Skill Resolution Rule
+
+When a project contains a `skills/` directory, the Agent MUST read `skills/README.md` at startup. 
+If the current task (in `tasks.json`) contains a `skill` field, or if the task matches a specific skill domain, the Agent MUST prioritize loading and strictly following the instructions in `skills/<name>/SKILL.md`.
 
 ## Project State Files
 

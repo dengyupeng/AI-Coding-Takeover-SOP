@@ -7,12 +7,12 @@ Use `CHANGELOG.md` for detailed change history. Use this file for release/versio
 ## Current Version
 
 ```text
-0.15.0
+0.16.0
 ```
 
-Status: source document analysis pipeline release
+Status: change impact analysis, skill resolution, and TDD enforcement release
 
-Release date: 2026-04-25
+Release date: 2026-04-26
 
 ## Versioning Rules
 
@@ -27,6 +27,18 @@ MAJOR.MINOR.PATCH
 - `PATCH`: Fixes, wording improvements, prompt improvements, small template adjustments, typo fixes.
 
 ## Release Records
+
+### 0.16.0 - 2026-04-26
+
+Change impact analysis, skill resolution rule, and TDD enforcement release.
+
+Includes:
+
+- Added `specification/CHANGE_IMPACT_ANALYSIS.md` defining the static analysis process and impact report format required before modifying core logic.
+- Added Skill Resolution Rule and Test-Driven/Test-First rule to `specification/ENGINEERING_RULES.md`.
+- Added `skill` and `test_driven` fields to `specification/TASKS_TEMPLATE.json` and `templates/tasks.json`.
+- Added Skill Resolution Rule section to `templates/AGENTS.md`.
+- Updated PACKAGE_MANIFEST, FILES.zh-CN.md, CHANGELOG, VERSION, and package hashes.
 
 ### 0.15.0 - 2026-04-25
 
@@ -489,8 +501,9 @@ Notes:
 
 ## Next Version Candidates
 
-Potential `0.16.0` improvements:
+Potential `0.17.0` improvements:
 
-- Add the first tech-stack-specific skill.
-- Add migration guidance for mixed workspace/project documentation when needed.
-- Add takeover-pack freshness or Git-tracking guidance if generated-pack drift becomes a recurring issue.
+- Add the first tech-stack-specific skill (e.g., Laravel, Next.js, Vue, Supabase).
+- Add a `tasks.schema.json` integration into readiness checks for automated task validation.
+- Improve ENGINEERING_RULES.md "~100 lines" threshold to be language-aware or configurable.
+- Archive adopted backlog items (EB-001, EB-007, EB-008, EB-009) into a dedicated history section.

@@ -1,6 +1,8 @@
 # AI Coding Takeover 一页速查
 
-这份文件只放最高频操作。需要完整提示词库时看 `PROMPTS.zh-CN.md`，需要完整说明时看 `USAGE.zh-CN.md`，需要按场景执行时看 `PLAYBOOK.zh-CN.md`。
+这份文件只放最高频操作。需要完整提示词库时看 `PROMPTS.zh-CN.md`（中文权威提示词库），需要完整说明时看 `USAGE.zh-CN.md`，需要按场景执行时看 `PLAYBOOK.zh-CN.md`。**所有提示词以 `PROMPTS.zh-CN.md` / `PROMPTS.md` 为准。**
+
+> **Linux/macOS 用户注意**：部分 Bash 脚本（`generate-takeover-pack.sh`、`refresh-takeover-pack.sh`、`test-takeover-pack-freshness.sh`）依赖 `python3` 来生成接管包 JSON 和计算哈希。请确保系统已安装 `python3`。PowerShell 脚本无此依赖。
 
 ## 0. 先判断当前场景
 

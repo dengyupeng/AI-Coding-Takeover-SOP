@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$PackagePath,
     [switch]$FailOnWarning,
     [switch]$Json
@@ -160,7 +160,7 @@ if ($Manifest -and (Test-PackagePath "PACKAGE_HASHES.json")) {
 foreach ($Script in @("scripts/init-agent-project.ps1", "scripts/init-agent-workspace.ps1", "scripts/test-workspace-readiness.ps1", "scripts/generate-takeover-pack.ps1", "scripts/refresh-takeover-pack.ps1", "scripts/test-takeover-pack-freshness.ps1", "scripts/test-takeover-readiness.ps1", "scripts/test-package-integrity.ps1", "scripts/update-package-hashes.ps1")) {
     if (Test-PackagePath $Script) {
         try {
-            $null = [scriptblock]::Create((Get-Content -LiteralPath (Join-Path $PackageRoot $Script) -Raw))
+            $null = [scriptblock]::Create([System.IO.File]::ReadAllText((Join-Path $PackageRoot $Script), [System.Text.Encoding]::UTF8))
             Add-Result "pass" "powershell" $Script "PowerShell script parses successfully." $Script
         } catch {
             Add-Result "error" "powershell" $Script "PowerShell script parse failed: $($_.Exception.Message)" $Script "Fix script syntax."

@@ -447,6 +447,8 @@ progress.md
 docs/
 ```
 
+> **注意**：`-CopyPackage` / `--copy-package` 会复制整个 SOP 包，包括 `PACKAGE_HASHES.json`。如果在项目内修改了 SOP 包文件，应运行项目内包的 `scripts/update-package-hashes` 来同步哈希，或针对项目外的原始包运行 `test-package-integrity`。复制后的 `PACKAGE_HASHES.json` 反映的是复制时刻的哈希状态。
+
 ### 方式三：同时初始化 Git
 
 适合新项目，或者还没有 Git 的旧项目。

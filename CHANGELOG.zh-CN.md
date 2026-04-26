@@ -1,5 +1,47 @@
 # 变更记录
 
+## 2026-04-26
+
+- [修复] 修复 `VERSION.md` 和 `VERSION.zh-CN.md` 的"下一版本候选"节，从已发布的 `0.16.0` 更新为 `0.17.0`。移除已完成项（接管包新鲜度、工作区文档迁移），补充当前优先级。
+- [修复] 新增 `specification/tasks.schema.json` — 用于校验 `tasks.json` 的 JSON Schema (draft-07)，覆盖长时间运行 agent 工作流中的所有任务字段。
+- [修复] 同步 `specification/PROJECT_AGENTS_TEMPLATE.md` 与 `templates/AGENTS.md` 的 v0.16 改动：新增 Skill Resolution Rule 章节，更新 Required Reading、Startup Directive、Task Completion Requirements、Git Rules 和 Handoff Requirements。
+- [修复] 将进化候选池中已采纳的 EB-001、EB-007、EB-008、EB-009 从活跃候选项移入"已归档候选项"区。
+- [文档] 在 `USAGE.md` 和 `USAGE.zh-CN.md` 中补充 `-CopyPackage` / `--copy-package` 复制 `PACKAGE_HASHES.json` 的行为说明。
+- [文档] 在 `QUICK_REFERENCE.zh-CN.md` 中补充 Linux/macOS 用户使用接管包脚本需要 `python3` 的依赖说明。
+- [文档] 在 `specification/Ai-Coding-Sop.md` 顶部增加历史参考声明，指向现行权威规范。
+- [修复] 统一 `specification/PERMISSIONS_AND_SAFETY.md` 中的任务验收门禁清单，与 `templates/AGENTS.md` 保持一致（新增验证证据记录和权限边界复核项）。
+- [修复] 在 `PACKAGE_MANIFEST.json` 和 `FILES.zh-CN.md` 中注册 `specification/tasks.schema.json`。
+- 更新 `PACKAGE_MANIFEST.json`、`FILES.zh-CN.md` 和两份 CHANGELOG。
+- [修复] 创建缺失的英文版文件：`INTRO.md`、`PLAYBOOK.md`、`EVOLUTION_BACKLOG.md`、`EVOLUTION_HISTORY.md` — 补齐介绍、场景手册、进化候选池和进化历史的全语言覆盖，此前这些文档仅存在中文版。
+- [修复] 将 `PROMPTS.md` 和 `PROMPTS.zh-CN.md` 提升为权威提示词库。向中英文提示词库新增 4 类原有缺失的提示词（Bug 修复流程、上线前检查、SOP 包在项目根目录、模型切换交接、万能默认提示词），实现全场景覆盖。在 `QUICK_REFERENCE.zh-CN.md` 和 `PLAYBOOK.zh-CN.md` 中增加权威提示词引用说明。
+- [修复] 在 `specification/AGENT_CONTINUITY.md` 第 3.2 节和第 5 节中明确 `HANDOFF.md` 与 `progress.md` 的职责边界：`HANDOFF.md` 是项目总状态摘要，`progress.md` 是轮次日志。将原文中"或"改为"同时适用时"，避免两者被混淆为可互换。
+- 更新 `PACKAGE_MANIFEST.json`（注册 4 个新英文文件）、`FILES.zh-CN.md`、`INTRO.zh-CN.md`、两份 CHANGELOG。
+- [修复] 在 `PLAYBOOK.zh-CN.md` 和 `PLAYBOOK.md` 中新增「场景 15：需求变更」，在 `PROMPTS.zh-CN.md` 和 `PROMPTS.md` 中新增「需求变更处理」提示词。工作流覆盖：理解变更 → 影响评估（引用 `CHANGE_IMPACT_ANALYSIS.md` 处理核心逻辑/API/数据模型变更）→ 差异展示 → 人工确认门禁 → 小任务逐步执行 → 更新记录。填补了 SOP 此前缺少"开发中途需求变更"结构化处理的空白。
+- 更新两份 CHANGELOG。
+- [修复] 解决 `tasks.schema.json` 与 `LONG_RUNNING_AGENT.md` 的冲突：向 schema 添加 `completed_at` 字段，允许长时间运行 agent 规范中记录的运行时完成时间戳。
+- [修复] 在 `templates/AGENTS.md` 中添加缺失的 `ENGINEERING_RULES.md` 引用，与 `specification/PROJECT_AGENTS_TEMPLATE.md` 保持一致，确保初始化项目能访问实现和测试规则。
+- [修复] 将 `specification/WORKSPACE_CONFIG.md` 示例中的真实个人信息替换为通用占位符，防止意外暴露作者凭据。
+- [修复] 统一 `specification/CONTEXT_RETRIEVAL.md` 与 `specification/AGENT_CONTINUITY.md` 的上下文冲突优先级顺序：两者现在使用相同的 7 级层次结构，第 4 级为 `HANDOFF.md`。
+- [修复] 将 `specification/SYSTEM_RELATION_TEMPLATE.md` 和 `specification/WORKSPACE_PROJECT_MAP_TEMPLATE.md` 中的硬编码 Windows 路径（`E:\2026\Code\...`）替换为通用 `/path/to/...` 占位符。
+- [修复] 增强 `scripts/test-takeover-readiness.ps1` 和 `scripts/test-takeover-readiness.sh`，添加运行时字段格式验证（`completed_at` 的 ISO 8601 检查）和外部 JSON Schema 验证工具提示信息。
+- [修复] 创建 `templates/.env.example` 模板文件，填补 7 个文件引用 `.env.example` 但模板目录中不存在该文件的空白。
+- [修复] 将 `specification/TASKS_TEMPLATE.json` 的 skill 字段从占位符字符串 `"[skill-name or null]"` 改为 `null`，与 schema 定义对齐。
+- [修复] 删除示例产物（`takeover-pack/TAKEOVER_BRIEF.md`、`takeover-pack/TAKEOVER_MANIFEST.json`），这些文件特定于作者项目，不应作为 SOP 包的一部分分发。
+- 更新两份 CHANGELOG、`PACKAGE_HASHES.json` 并运行包完整性检查。
+- [修复] 同步 `EVOLUTION.md` 与 `EVOLUTION.zh-CN.md`：添加双语工作流符号和双语 CHANGELOG 引用，与中文版更完整的格式保持一致。
+- [修复] 增强 skill 触发边界：扩展 `git-versioning-discipline`、`autonomous-coding-loop` 和 `security-hardening` 技能的"何时不使用"部分，添加更多排除条件以明确激活边界。
+- [修复] 在 `scripts/generate-takeover-pack.ps1` 和 `scripts/generate-takeover-pack.sh` 中添加 `docs/` 目录存在性警告：当目标项目的 `docs/` 目录不存在时，生成器现在会发出明确警告，而不是静默跳过文档收集。
+- 更新两份 CHANGELOG、`PACKAGE_HASHES.json` 并运行包完整性检查。
+
+- 新增 `specification/CHANGE_IMPACT_ANALYSIS.md`，定义修改核心逻辑前必须执行的静态分析流程：搜索调用方、定位受影响 API 契约和关联测试、输出影响报告，通过门禁后才能开始改代码。
+- 在 `specification/ENGINEERING_RULES.md` 中新增 **Skill Resolution Rule（技能解析规则）**：当任务声明 `skill` 字段时，Agent 必须优先加载 `skills/<name>/SKILL.md`。
+- 在 `specification/ENGINEERING_RULES.md` 中强化 **Test-Driven/Test-First 规则**：任务标记 `test_driven: true` 或属于 Bug 修复/新功能时，必须先编写失败测试用例再修改实现代码。
+- 在 `specification/TASKS_TEMPLATE.json` 和 `templates/tasks.json` 中新增 `skill` 和 `test_driven` 字段。
+- 在 `templates/AGENTS.md` 中新增 **Skill Resolution Rule** 章节。
+- 更新 `PACKAGE_MANIFEST.json`，新增 `change_impact_analysis`、`skill_resolution_rule`、`test_driven_task_enforcement` 能力，新增 `specification/CHANGE_IMPACT_ANALYSIS.md` 到必需文件列表。
+- 更新 `FILES.zh-CN.md`，补充 `CHANGE_IMPACT_ANALYSIS.md` 说明。
+- 将包版本升级到 `0.16.0`。
+
 ## 2026-04-25
 
 - 新增 `specification/SOURCE_DOCS_ANALYSIS.md`，定义源文档分析规则、存放位置、分析摘要格式和两阶段确认协议。

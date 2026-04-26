@@ -20,6 +20,9 @@ Use this skill to keep changes small, traceable, and recoverable. Git is the rol
 ## When Not To Use
 
 - Read-only exploration where the user explicitly does not want Git operations.
+- Projects without a Git repository initialized.
+- When the user has explicitly asked not to commit (e.g., "just show me the code, don't commit").
+- Emergency hotfixes where the user wants immediate changes without commit overhead (still record in WORK_REPORT.md).
 
 ## Inputs
 

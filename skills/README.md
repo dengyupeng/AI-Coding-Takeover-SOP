@@ -39,3 +39,5 @@ Use `_template/SKILL.md`.
 - `autonomous-coding-loop`: operate long-running multi-session coding loops with persistent state and regression sentinels.
 - `command-allowlist-safety`: design and test safe shell command allowlists for autonomous agents.
 - `spec-plan-from-source-docs`: analyze product/feature design documents and generate SPEC, PLAN, and tasks.
+- `database-migration`: manage database schema migrations safely, including versioning, rollback, data integrity, and zero-downtime strategies.
+- `api-version-management`: manage API versioning across breaking and non-breaking changes, with deprecation policies and client migration guides.

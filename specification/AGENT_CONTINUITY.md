@@ -86,12 +86,13 @@ INTAKE -> INVENTORY -> RESTORE CONTEXT -> IDENTIFY NEXT SAFE TASK -> PLAN -> ACT
 
 如果上下文冲突，以优先级处理：
 
-1. 用户当前明确指令。
-2. 当前项目 `AGENTS.md`。
-3. 当前项目 `docs/00_AI_WORKBOOK.md`。
-4. `docs/08_TECH_NOTES.md` 中已确认决策。
-5. 现有代码和测试。
-6. 旧文档或历史归档。
+1. 用户当前明确指令
+2. 当前项目 `AGENTS.md`
+3. 当前项目 `docs/00_AI_WORKBOOK.md`
+4. `HANDOFF.md`
+5. `docs/08_TECH_NOTES.md`
+6. 当前代码和测试
+7. 历史归档
 
 发现冲突必须明说，不要自行选择。
 
@@ -182,11 +183,12 @@ INTAKE -> INVENTORY -> RESTORE CONTEXT -> IDENTIFY NEXT SAFE TASK -> PLAN -> ACT
 
 每次切换模型或工具前，当前 agent 必须：
 
-1. 更新 `HANDOFF.md` 或 `progress.md`。
-2. 更新 `docs/06_PROGRESS.md` 和 `docs/07_CHANGELOG.md`，如有项目文档体系。
-3. 记录验证命令和结果。
-4. 确认 `git status`，说明是否有未提交改动。
-5. 如果任务完成，提交 commit。
+1. 更新 `HANDOFF.md`（项目总状态摘要：当前任务、最近验证、阻塞、下一步）。
+2. 如果使用长运行模式，更新 `progress.md`（轮次日志：本次做了什么、验证了什么）。
+3. 更新 `docs/06_PROGRESS.md` 和 `docs/07_CHANGELOG.md`，如有项目文档体系。
+4. 记录验证命令和结果。
+5. 确认 `git status`，说明是否有未提交改动。
+6. 如果任务完成，提交 commit。
 
 新 agent 接手时必须：
 
@@ -235,7 +237,7 @@ docs/06_PROGRESS.md、docs/08_TECH_NOTES.md，并查看 git status 和最近 5 �
 
 ## 5. Handoff 更新时机
 
-以下情况必须更新 `HANDOFF.md` 或 `progress.md`：
+以下情况必须更新 `HANDOFF.md`（总状态摘要）。如果使用长运行模式，同时更新 `progress.md`（轮次日志）：
 
 - 完成一个任务。
 - 中断前。

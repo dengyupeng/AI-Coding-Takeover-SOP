@@ -10,17 +10,21 @@
 | --- | --- | --- | --- |
 | `README.zh-CN.md` | 中文快速入口。说明这个包是什么、怎么快速开始。 | 第一次使用、给人介绍这个包时。 | 快速开始方式、目录结构、核心说明变化时。 |
 | `README.md` | 英文快速入口。 | 需要英文说明或给英文工具/团队阅读时。 | 与中文 README 的核心入口同步。 |
+| `QUICK_START.zh-CN.md` | 中文快速开始指南。5 分钟上手，从 0 到可接管的完整路径。 | 第一次使用，想最快跑通时。 | 快速开始流程变化时。 |
+| `QUICK_START.md` | 英文快速开始指南。 | 英文环境下首次使用时。 | 与中文版同步。 |
 | `QUICK_REFERENCE.zh-CN.md` | 中文一页速查。集中放最高频初始化命令、接管检查命令、五类提示词和失败默认处理。 | 想快速复制命令或提示词时。 | 高频入口、常用提示词、失败默认流程变化时。 |
 | `INTRO.zh-CN.md` | 中文完整介绍。说明背景、解决的问题、核心思想、适用场景。 | 想理解这套 SOP 为什么存在时。 | 包定位、核心思想、适用场景变化时。 |
+| `INTRO.md` | 英文完整介绍。与中文版保持同步。 | 需要英文介绍或给英文工具/团队阅读时。 | 包定位、核心思想、适用场景变化时。 |
 | `USAGE.zh-CN.md` | 中文使用手册。说明怎么初始化项目、第一次怎么执行、日常怎么使用。 | 准备实际使用这个包时。 | 使用流程、命令、提示词变化时。 |
 | `USAGE.md` | 英文使用手册。 | 需要英文使用说明时。 | 与中文使用手册保持核心流程一致。 |
-| `PLAYBOOK.zh-CN.md` | 中文场景化操作手册。按“新项目、旧项目、开始任务、完成任务、模型切换”等场景给流程。 | 不知道当前场景该怎么执行时。 | 新增场景、流程优化、提示词优化时。 |
+| `PLAYBOOK.zh-CN.md` | 中文场景化操作手册。按"新项目、旧项目、开始任务、完成任务、模型切换"等场景给流程。所有提示词以 `PROMPTS.zh-CN.md` 为准。 | 不知道当前场景该怎么执行时。 | 新增场景、流程优化、提示词优化时。 |
+| `PLAYBOOK.md` | 英文场景化操作手册。与中文版保持同步。所有提示词以 `PROMPTS.md` 为准。 | 需要英文场景手册时。 | 与中文 Playbook 同步。 |
 | `SOP_AGENTS.md` | SOP 包自身的 AI 维护规则。 | 修改 `AI-Coding-Takeover-SOP` 包本身前。 | 包维护规则、进化规则、边界变化时。 |
 | `SOP_AGENTS.zh-CN.md` | `SOP_AGENTS.md` 的中文说明版。 | 中文维护者修改 SOP 包本身前。 | 与 `SOP_AGENTS.md` 的核心规则同步。 |
 | `EVOLUTION.md` | SOP 自我进化规则。说明什么经验能进入 SOP、如何抽象、如何新增 skill。 | 要把项目经验反向沉淀到 SOP 时。 | 进化流程、skill 标准、沉淀规则变化时。 |
 | `EVOLUTION.zh-CN.md` | 自我进化规则中文版。 | 中文场景下沉淀 SOP 经验时。 | 与 `EVOLUTION.md` 的核心规则同步。 |
-| `PROMPTS.md` | 英文统一提示词库。 | 需要英文接管、恢复、日常任务、失败处理、交接、SOP 进化提示词时。 | 英文提示词优化，或与中文提示词库同步时。 |
-| `PROMPTS.zh-CN.md` | 中文统一提示词库。覆盖五类高频入口、任务收尾、失败处理、人工介入和 SOP 进化。 | 中文项目或中文 AI 会话中复制完整提示词时。 | 中文提示词优化，或 `QUICK_REFERENCE` / `USAGE` / `PLAYBOOK` 的提示词变化时。 |
+| `PROMPTS.md` | 英文权威提示词库。包内所有英文提示词均以本文件为准。 | 需要英文接管、恢复、日常任务、失败处理、交接、SOP 进化提示词时。 | 英文提示词优化，或与中文提示词库同步时。 |
+| `PROMPTS.zh-CN.md` | 中文权威提示词库。覆盖所有场景提示词（16+ 类）。包内所有中文提示词均以本文件为准。 | 中文项目或中文 AI 会话中复制完整提示词时。 | 中文提示词优化。其他文件中的提示词由此派生。 |
 | `PACKAGE_MANIFEST.json` | 机器可读包清单。记录版本、能力、入口文件、必需文件、必需目录和脚本示例。 | 自动化检查、备份、发布或判断包是否完整时。 | 版本、文件结构、脚本、能力变化时。 |
 | `PACKAGE_HASHES.json` | 包文件 SHA256 哈希清单。 | 检查 SOP 包文件是否被复制坏、漏改或和清单不一致时。 | 每次修改被哈希跟踪的文件后，通过 `update-package-hashes` 脚本更新。 |
 | `VERSION.md` | 版本记录。记录当前版本、版本规则、发布记录和下一版本候选。 | 需要知道当前 SOP 包版本或准备发布/备份时。 | 每次形成一个可识别版本时更新。 |
@@ -28,8 +32,10 @@
 | `CHANGELOG.md` | SOP 包变更记录。 | 查看 SOP 包演进历史时。 | 每次修改 SOP 包后都要更新。 |
 | `CHANGELOG.zh-CN.md` | 变更记录中文版。 | 中文查看 SOP 演进历史时。 | 每次修改 SOP 包后都要更新。 |
 | `FILES.zh-CN.md` | 当前文件。说明包内文件用途。 | 想快速知道每个文件干什么时。 | 新增、删除、改名文件或目录时。 |
-| `EVOLUTION_HISTORY.zh-CN.md` | SOP 包进化历史。记录版本演进、关键取舍、外部资料吸收情况和被舍弃方案。 | 想理解这套 SOP 为什么这样设计、后续 AI 接手维护本包时。 | 包演进路径、关键决策、外部资料吸收或舍弃方案变化时。 |
-| `EVOLUTION_BACKLOG.zh-CN.md` | SOP 包进化候选池。记录暂未进入主规范、但未来可能采纳的能力候选。 | 想判断某个高级能力为什么还没进主规范，或准备规划下一阶段演进时。 | 新增、调整、采纳或放弃未来候选能力时。 |
+| `EVOLUTION_HISTORY.zh-CN.md` | SOP 包进化历史中文版。记录版本演进、关键取舍、外部资料吸收情况和被舍弃方案。 | 想理解这套 SOP 为什么这样设计、后续 AI 接手维护本包时。 | 包演进路径、关键决策、外部资料吸收或舍弃方案变化时。 |
+| `EVOLUTION_HISTORY.md` | SOP 包进化历史英文版。与中文版保持同步。 | 需要英文进化历史时。 | 与中文版同步更新。 |
+| `EVOLUTION_BACKLOG.zh-CN.md` | SOP 包进化候选池中文版。记录暂未进入主规范、但未来可能采纳的能力候选。 | 想判断某个高级能力为什么还没进主规范，或准备规划下一阶段演进时。 | 新增、调整、采纳或放弃未来候选能力时。 |
+| `EVOLUTION_BACKLOG.md` | SOP 包进化候选池英文版。与中文版保持同步。 | 需要英文候选池时。 | 与中文版同步更新。 |
 
 ## 顶层目录
 
@@ -70,6 +76,8 @@
 | `PROGRESS_TEMPLATE.md` | `progress.md` 模板。 |
 | `REVIEW_CHECKLIST.md` | 审查和上线前检查清单。 |
 | `SOURCE_DOCS_ANALYSIS.md` | 源文档分析规范。定义分析规则、存放位置（`docs/source/`）、分析摘要格式和两阶段确认协议。 |
+| `CHANGE_IMPACT_ANALYSIS.md` | 变更影响分析规范。定义修改核心逻辑前必须执行的静态分析流程：搜索调用方、定位受影响 API 契约和关联测试、输出影响报告，通过门禁后才能开始改代码。 |
+| `tasks.schema.json` | `tasks.json` 的 JSON Schema 校验规则，用于自动化验证任务文件格式是否符合规范。 |
 | `COMMAND_ALLOWLIST_TEMPLATE.md` | 命令 allowlist 模板。用于设计 deny-by-default、参数级校验、命令拆分和测试用例。 |
 
 ## templates/ 目录
@@ -96,6 +104,9 @@
 | `templates/docs/09_DEPLOY_GUIDE.md` | `docs/09_DEPLOY_GUIDE.md` | 部署说明。 |
 | `templates/docs/10_GIT_WORKFLOW.md` | `docs/10_GIT_WORKFLOW.md` | Git 工作流。 |
 | `templates/workspace/docs/WORKSPACE_PROJECT_MAP.md` | `docs/WORKSPACE_PROJECT_MAP.md` | 工作区级项目地图模板，由工作区初始化脚本复制。 |
+| `templates/ci-cd/github-actions.yml` | — | GitHub Actions CI/CD 模板。包含包完整性、双语同步、链接检查和 Markdown lint 的完整流水线。 |
+| `templates/ci-cd/gitlab-ci.yml` | — | GitLab CI/CD 模板。功能同 GitHub Actions 模板。 |
+| `templates/ci-cd/README.md` | — | CI/CD 模板目录说明，介绍使用方式和自定义方法。 |
 
 ## scripts/ 目录
 
@@ -108,6 +119,9 @@
 | `scripts/refresh-takeover-pack.ps1` | 先运行项目级或工作区级 readiness 检查，再按 `task_closeout`、`model_switch`、`workspace_check` 等触发场景刷新接管包。 |
 | `scripts/test-takeover-readiness.ps1` | 只读检查目标项目是否具备 AI 接管条件，覆盖必需文件、Git、任务字段、安全规范和敏感文件风险。 |
 | `scripts/test-package-integrity.ps1` | Windows / PowerShell 下检查 SOP 包自身是否完整。 |
+| `scripts/test-bilingual-sync.ps1` | Windows / PowerShell 下检查 `.zh-CN.md` 与 `.md` 配对、时间戳漂移和章节结构差异。 |
+| `scripts/test-link-validity.ps1` | Windows / PowerShell 下扫描 Markdown 内部链接并验证目标文件存在性。 |
+| `scripts/test-integration.ps1` | Windows / PowerShell 下串行运行所有质量检查（包完整性、双语同步、链接检查、接管准备度），输出统一报告。 |
 | `scripts/update-package-hashes.ps1` | Windows / PowerShell 下根据 manifest 重算 `PACKAGE_HASHES.json`。 |
 | `scripts/init-agent-project.sh` | Linux/macOS / Bash 下初始化目标项目，支持 `--copy-package`、`--init-git`、`--source-docs`、`--dry-run`。 |
 | `scripts/init-agent-workspace.sh` | Linux/macOS / Bash 下初始化工作区层文件，支持 `--workspace-mode`、`--create-workspace-agents`、`--create-systems-dir`、`--init-git`、`--dry-run`。 |
@@ -116,6 +130,9 @@
 | `scripts/refresh-takeover-pack.sh` | Linux/macOS / Bash 下先做 readiness 检查，再按触发场景刷新接管包，默认要求 `python3`。 |
 | `scripts/test-takeover-readiness.sh` | Linux/macOS / Bash 下只读检查目标项目是否具备 AI 接管条件。 |
 | `scripts/test-package-integrity.sh` | Linux/macOS / Bash 下检查 SOP 包自身是否完整。 |
+| `scripts/test-bilingual-sync.sh` | Linux/macOS / Bash 下检查 `.zh-CN.md` 与 `.md` 配对、时间戳漂移和章节结构差异。 |
+| `scripts/test-link-validity.sh` | Linux/macOS / Bash 下扫描 Markdown 内部链接并验证目标文件存在性。 |
+| `scripts/test-integration.sh` | Linux/macOS / Bash 下串行运行所有质量检查，输出统一报告。 |
 | `scripts/update-package-hashes.sh` | Linux/macOS / Bash 下根据 manifest 重算 `PACKAGE_HASHES.json`。 |
 
 常用命令：
@@ -199,6 +216,8 @@ bash ./AI-Coding-Takeover-SOP/scripts/update-package-hashes.sh --package-path ./
 | `skills/autonomous-coding-loop/SKILL.md` | 长时间自动编码循环 skill。 |
 | `skills/command-allowlist-safety/SKILL.md` | 命令 allowlist 安全 skill。 |
 | `skills/spec-plan-from-source-docs/SKILL.md` | 源文档分析 skill。从产品/设计文档自动生成 SPEC、PLAN 和 tasks.json。 |
+| `skills/database-migration/SKILL.md` | 数据库迁移 skill。安全迁移、版本控制、回滚计划、零停机策略。 |
+| `skills/api-version-management/SKILL.md` | API 版本管理 skill。版本策略、破坏性变更管理、弃用通知、迁移指南。 |
 
 当一个流程跨项目反复出现，就可以沉淀成 skill。
 

@@ -233,6 +233,8 @@ progress.md
 docs/
 ```
 
+> **Note**: `-CopyPackage` copies the entire SOP package including `PACKAGE_HASHES.json`. If you later modify SOP files inside the project, run `scripts/update-package-hashes` within the copied package to keep hashes in sync, or run `scripts/test-package-integrity` against the original package outside the project. The copied `PACKAGE_HASHES.json` reflects the hash state at copy time.
+
 ### Mode C: Initialize Git Too
 
 Use this for new projects or old projects that need Git setup.

@@ -390,6 +390,11 @@ function Get-ProjectSnapshot {
         $Warnings.Add("Project path '$ProjectRoot' does not exist.") | Out-Null
     }
 
+    $DocsDir = Join-Path $ProjectRoot "docs"
+    if (!(Test-Path -LiteralPath $DocsDir)) {
+        $Warnings.Add("Project '$ProjectName' is missing docs/ directory. Most project documentation will be unavailable.") | Out-Null
+    }
+
     foreach ($Item in @(
         @{ path = $AgentsPath; reason = "project entrypoint" },
         @{ path = $WorkbookPath; reason = "project startup workflow" },

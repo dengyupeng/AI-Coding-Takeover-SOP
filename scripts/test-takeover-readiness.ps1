@@ -1,4 +1,4 @@
-param(
+﻿param(
     [Parameter(Mandatory=$true)]
     [string]$TargetPath,
 
@@ -238,6 +238,22 @@ if (Test-RelativePath "tasks.json") {
                         Add-Result "warning" "tasks" "task[$Index].$Field" "Task field is missing." "tasks.json" "Add this field so future agents can evaluate readiness consistently."
                     }
                 }
+
+                # Check runtime fields format if present
+                if ($Names -contains "completed_at") {
+                    $CompletedAt = $Task.completed_at
+                    if ($CompletedAt -match '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}') {
+                        Add-Result "pass" "tasks" "task[$Index].completed_at" "completed_at has valid ISO 8601 format." "tasks.json"
+                    } else {
+                        Add-Result "warning" "tasks" "task[$Index].completed_at" "completed_at does not match ISO 8601 format." "tasks.json" "Use ISO 8601 format: YYYY-MM-DDTHH:MM:SS."
+                    }
+                }
+            }
+
+            # Optional: Full JSON Schema validation if external tool is available
+            $SchemaPath = Join-Path $Target "AI-Coding-Takeover-SOP\specification\tasks.schema.json"
+            if (Test-Path -LiteralPath $SchemaPath) {
+                Add-Result "info" "tasks" "schema" "tasks.schema.json found. For full schema validation, use an external JSON Schema validator (e.g., ajv, jsonschema)." "tasks.json" "Run: npx ajv validate -s specification/tasks.schema.json -d tasks.json"
             }
         }
     } catch {

@@ -7,12 +7,12 @@
 ## 当前版本
 
 ```text
-0.15.0
+0.16.0
 ```
 
-状态：源文档分析管道版本
+状态：变更影响分析、技能解析规则与测试优先规则版本
 
-发布日期：2026-04-25
+发布日期：2026-04-26
 
 ## 版本规则
 
@@ -27,6 +27,18 @@ MAJOR.MINOR.PATCH
 - `PATCH`：修复和小改进，例如措辞优化、提示词优化、模板字段小调整、错别字修复。
 
 ## 发布记录
+
+### 0.16.0 - 2026-04-26
+
+变更影响分析、技能解析规则与测试优先规则版本。
+
+包含：
+
+- 新增 `specification/CHANGE_IMPACT_ANALYSIS.md`，定义修改核心逻辑前的静态分析流程和影响报告格式。
+- 在 `specification/ENGINEERING_RULES.md` 中新增 Skill Resolution Rule 和 Test-Driven/Test-First 规则。
+- 在 `specification/TASKS_TEMPLATE.json` 和 `templates/tasks.json` 中新增 `skill` 和 `test_driven` 字段。
+- 在 `templates/AGENTS.md` 中新增 Skill Resolution Rule 章节。
+- 更新 PACKAGE_MANIFEST、FILES.zh-CN.md、CHANGELOG、VERSION 和包哈希。
 
 ### 0.15.0 - 2026-04-25
 
@@ -489,8 +501,9 @@ MAJOR.MINOR.PATCH
 
 ## 下一版本候选
 
-潜在 `0.16.0` 改进：
+潜在 `0.17.0` 改进：
 
-- 增加第一个技术栈专用 skill。
-- 需要时补工作区 / 项目混放文档迁移指南。
-- 如果生成物漂移问题反复出现，再补接管包新鲜度或 Git 跟踪策略说明。
+- 增加第一个技术栈专用 skill（如 Laravel、Next.js、Vue、Supabase）。
+- 将 `tasks.schema.json` 接入 readiness 检查，实现自动化任务格式校验。
+- 优化 `ENGINEERING_RULES.md` 中"~100 行"阈值，改为按语言区分的可配置规则。
+- 将已采纳的候选池条目（EB-001、EB-007、EB-008、EB-009）归档到独立历史区。

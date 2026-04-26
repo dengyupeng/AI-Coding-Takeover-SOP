@@ -18,9 +18,11 @@ Use this skill when AI coding work must continue across many fresh sessions. The
 
 ## When Not To Use
 
-- One-off small fixes.
+- One-off small fixes that can be completed in a single session.
 - Projects without permission to run tests, commands, or Git commits.
 - Work involving production data, real payments, or sensitive accounts without a sandbox.
+- When the user wants interactive, back-and-forth collaboration rather than autonomous execution.
+- Exploratory prototyping where requirements are unclear and may change frequently.
 
 ## Inputs
 

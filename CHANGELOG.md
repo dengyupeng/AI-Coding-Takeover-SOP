@@ -1,5 +1,47 @@
 # Changelog
 
+## 2026-04-26
+
+- [FIX] Fixed `VERSION.md` and `VERSION.zh-CN.md` "Next Version Candidates" section to reference `0.17.0` instead of the already-released `0.16.0`. Updated candidate items to remove already-completed items (takeover-pack freshness, workspace migration) and add current priorities.
+- [FIX] Added `specification/tasks.schema.json` — a JSON Schema (draft-07) for validating `tasks.json` files used in long-running agent workflows.
+- [FIX] Synced `specification/PROJECT_AGENTS_TEMPLATE.md` with `templates/AGENTS.md` v0.16 changes: added Skill Resolution Rule section, updated Required Reading, Startup Directive, Task Completion Requirements, Git Rules, and Handoff Requirements to match the current template.
+- [FIX] Archived adopted backlog items (EB-001, EB-007, EB-008, EB-009) from the active candidates into a dedicated "已归档候选项" section in `EVOLUTION_BACKLOG.zh-CN.md`.
+- [DOCS] Added `-CopyPackage` / `--copy-package` behavior note in `USAGE.md` and `USAGE.zh-CN.md`: the package copy includes `PACKAGE_HASHES.json`, and hash state reflects copy-time snapshots.
+- [DOCS] Added `python3` dependency note to `QUICK_REFERENCE.zh-CN.md` for Linux/macOS users running takeover-pack scripts.
+- [DOCS] Added historical-reference header to `specification/Ai-Coding-Sop.md` with pointer to current authoritative specifications.
+- [FIX] Aligned task completion gate checklist in `specification/PERMISSIONS_AND_SAFETY.md` with `templates/AGENTS.md` (added verification evidence and permission boundary review items).
+- [FIX] Registered `specification/tasks.schema.json` in `PACKAGE_MANIFEST.json` required files and capabilities, and in `FILES.zh-CN.md`.
+- Updated `PACKAGE_MANIFEST.json`, `FILES.zh-CN.md`, and both CHANGELOG files.
+- [FIX] Created missing English versions: `INTRO.md`, `PLAYBOOK.md`, `EVOLUTION_BACKLOG.md`, `EVOLUTION_HISTORY.md` — bringing full language coverage for the intro, playbook, evolution backlog, and evolution history documents that previously only existed in Chinese.
+- [FIX] Elevated `PROMPTS.md` and `PROMPTS.zh-CN.md` to canonical prompt authority status. Added 4 missing prompt categories (Bug Fix Flow, Pre-Launch Checklist, SOP Package in Project Root, Model Switch Handoff, Universal Default Prompt) to both files, ensuring complete coverage. Added cross-reference notes in `QUICK_REFERENCE.zh-CN.md` and `PLAYBOOK.zh-CN.md` pointing to `PROMPTS` as canonical source.
+- [FIX] Clarified `HANDOFF.md` vs `progress.md` boundary in `specification/AGENT_CONTINUITY.md` section 3.2 and section 5: `HANDOFF.md` is the project-level summary state, `progress.md` is the turn-level log. Changed "or" to "and when applicable" to avoid the two being confused as interchangeable.
+- Updated `PACKAGE_MANIFEST.json` with 4 new English files, `FILES.zh-CN.md`, `INTRO.zh-CN.md`, both CHANGELOG files.
+- [FIX] Added Scenario 15 "Requirements Change" to `PLAYBOOK.zh-CN.md` and `PLAYBOOK.md`. Added corresponding "Requirements Change Handling" prompt to `PROMPTS.zh-CN.md` and `PROMPTS.md`. The workflow covers: understand change → impact assessment (with `CHANGE_IMPACT_ANALYSIS.md` reference for core logic/API/data model changes) → diff display → human gate → execute in small tasks → record updates. Closes the gap where the SOP had no structured handling for mid-development requirement changes.
+- Updated both CHANGELOG files.
+- [FIX] Resolved conflict between `tasks.schema.json` and `LONG_RUNNING_AGENT.md`: added `completed_at` field to schema to allow runtime completion timestamps as documented in the long-running agent specification.
+- [FIX] Added missing `ENGINEERING_RULES.md` reference to `templates/AGENTS.md` to match `specification/PROJECT_AGENTS_TEMPLATE.md`, ensuring initialized projects have access to implementation and testing rules.
+- [FIX] Replaced real personal information in `specification/WORKSPACE_CONFIG.md` example with generic placeholders to prevent accidental exposure of author credentials.
+- [FIX] Unified context conflict priority order between `specification/CONTEXT_RETRIEVAL.md` and `specification/AGENT_CONTINUITY.md`: both now use the same 7-level hierarchy including `HANDOFF.md` at level 4.
+- [FIX] Replaced hardcoded Windows paths (`E:\2026\Code\...`) in `specification/SYSTEM_RELATION_TEMPLATE.md` and `specification/WORKSPACE_PROJECT_MAP_TEMPLATE.md` with generic `/path/to/...` placeholders.
+- [FIX] Enhanced `scripts/test-takeover-readiness.ps1` and `scripts/test-takeover-readiness.sh` with runtime field format validation (ISO 8601 check for `completed_at`) and informational message about external JSON Schema validation tools.
+- [FIX] Created `templates/.env.example` template file, closing the gap where 7 files referenced `.env.example` but no template existed in the templates directory.
+- [FIX] Changed `specification/TASKS_TEMPLATE.json` skill field from placeholder string `"[skill-name or null]"` to `null` to align with schema definition.
+- [FIX] Removed example artifacts (`takeover-pack/TAKEOVER_BRIEF.md`, `takeover-pack/TAKEOVER_MANIFEST.json`) that were specific to the author's project and should not be distributed as part of the SOP package.
+- Updated both CHANGELOG files, `PACKAGE_HASHES.json`, and ran package integrity check.
+- [FIX] Synchronized `EVOLUTION.md` with `EVOLUTION.zh-CN.md`: added bilingual workflow notation and dual CHANGELOG reference to match the Chinese version's more complete format.
+- [FIX] Enhanced skill trigger boundaries: expanded "When Not To Use" sections in `git-versioning-discipline`, `autonomous-coding-loop`, and `security-hardening` skills with additional exclusion conditions for clearer activation boundaries.
+- [FIX] Added `docs/` directory existence warning to `scripts/generate-takeover-pack.ps1` and `scripts/generate-takeover-pack.sh`: when the target project's `docs/` directory is missing, the generator now emits a clear warning instead of silently skipping documentation collection.
+- Updated both CHANGELOG files, `PACKAGE_HASHES.json`, and ran package integrity check.
+
+- Added `specification/CHANGE_IMPACT_ANALYSIS.md` defining the static analysis process AI must run before modifying core logic: grep for callers, locate affected API contracts and related tests, output an impact report, then pass the gate before writing implementation code.
+- Added **Skill Resolution Rule** to `specification/ENGINEERING_RULES.md`: when a task declares a `skill` field, the Agent must load `skills/<name>/SKILL.md` before executing.
+- Strengthened **Test-Driven/Test-First rule** in `specification/ENGINEERING_RULES.md`: tasks marked `test_driven: true` or classified as bug fixes/new features must have failing test cases written before implementation code is changed.
+- Added `skill` and `test_driven` fields to `specification/TASKS_TEMPLATE.json` and `templates/tasks.json`.
+- Added **Skill Resolution Rule** section to `templates/AGENTS.md`.
+- Updated `PACKAGE_MANIFEST.json` with new capabilities (`change_impact_analysis`, `skill_resolution_rule`, `test_driven_task_enforcement`) and added `specification/CHANGE_IMPACT_ANALYSIS.md` to required files.
+- Updated `FILES.zh-CN.md` with `CHANGE_IMPACT_ANALYSIS.md` entry.
+- Bumped package version to `0.16.0`.
+
 ## 2026-04-25
 
 - Added `specification/SOURCE_DOCS_ANALYSIS.md` defining source document analysis rules, storage location, summary format, and two-stage confirmation protocol.

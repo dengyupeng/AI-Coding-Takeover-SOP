@@ -7,6 +7,8 @@
       "title": "Project takeover inventory",
       "description": "Read project entrypoints, inspect git state, identify missing docs, and produce a takeover summary.",
       "status": "pending",
+      "skill": null,
+      "test_driven": false,
       "depends_on": [],
       "priority": "high",
       "risk": "low",

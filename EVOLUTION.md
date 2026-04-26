@@ -27,13 +27,14 @@ Do not add:
 
 ```text
 OBSERVE -> GENERALIZE -> PATCH -> VERIFY -> LOG
+Observe -> Generalize -> Patch -> Verify -> Log
 ```
 
 1. Observe a repeated failure mode or useful pattern in a project.
 2. Generalize it into a project-neutral rule.
 3. Patch the smallest relevant file.
 4. Verify templates and scripts still work.
-5. Add a `CHANGELOG.md` entry.
+5. Add a `CHANGELOG.md` / `CHANGELOG.zh-CN.md` entry.
 
 ## When To Create A Skill
 
@@ -60,5 +61,9 @@ A skill must include:
 - Common failure modes.
 - Handoff notes.
 
-Use `skills/_template/SKILL.md`.
+Use template:
+
+```text
+skills/_template/SKILL.md
+```
 
