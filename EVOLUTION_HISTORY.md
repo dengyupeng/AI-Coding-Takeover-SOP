@@ -16,6 +16,22 @@ The AI Takeover Coding SOP itself changes continuously. Looking only at the fina
 
 ## Current Evolution Mainline
 
+### 0.21.0: First Tech-Stack-Specific Takeover Skill
+
+The package had already accumulated general takeover skills, but repeated Laravel + Filament work showed that startup recovery and safe change paths benefit from one framework-aware layer.
+
+Adopted:
+
+- Added `skills/laravel-filament-takeover`.
+- Focused the skill on reading order, framework entrypoints, migration safety, policy/auth checks, and Filament resource tracing.
+- Cleaned high-visibility English entry docs where encoding noise was lowering actual usability.
+
+Key judgments:
+
+- A stack-specific skill should narrow recovery and verification, not become a framework encyclopedia.
+- The first specialized skill should prove that package-neutral guidance can still be concrete enough to save takeover time.
+- Documentation quality is part of package quality; a manual with visible encoding noise is functionally incomplete even if the file exists.
+
 ### 0.1.0: Forming a Reusable Package
 
 The initial goal was to organize scattered specs into an AI coding takeover package copiable into project roots.

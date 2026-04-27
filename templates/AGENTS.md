@@ -33,8 +33,10 @@ Produce a takeover summary with current phase, git state, risks, blockers, permi
 
 ## Skill Resolution Rule
 
-When a project contains a `skills/` directory, the Agent MUST read `skills/README.md` at startup. 
+When a project contains a `skills/` directory, the Agent MUST read `skills/README.md` at startup.
 If the current task (in `tasks.json`) contains a `skill` field, or if the task matches a specific skill domain, the Agent MUST prioritize loading and strictly following the instructions in `skills/<name>/SKILL.md`.
+
+**Important — tool-agnostic loading**: Skills are triggered by reading files, not by any platform-specific tool (such as `use_skill`). This works identically in CodeBuddy, Codex, IDEA, VS Code, or any other AI coding tool. The Agent simply reads the `SKILL.md` file and follows its instructions.
 
 ## Project State Files
 

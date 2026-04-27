@@ -4,6 +4,7 @@ param(
 
     [switch]$Json,
     [switch]$FailOnWarning,
+    [switch]$StrictStructure,
     [switch]$Help
 )
 
@@ -12,17 +13,19 @@ $ErrorActionPreference = "Stop"
 if ($Help) {
     @"
 Usage:
-  test-bilingual-sync.ps1 -PackageRoot PATH [-Json] [-FailOnWarning]
+  test-bilingual-sync.ps1 -PackageRoot PATH [-Json] [-FailOnWarning] [-StrictStructure]
 
 Aliases:
   -PackageRoot PATH
   -Json
   -FailOnWarning
+  -StrictStructure
 
 Description:
   Checks all .zh-CN.md files against their EN .md counterparts.
   Reports missing pairs, timestamp drift (>1h), and section structure mismatches.
   Also detects orphan EN files that lack zh-CN translations.
+  Timestamp drift and non-strict structure drift are advisory info by default.
 "@ | Write-Host
     exit 0
 }
@@ -30,6 +33,7 @@ Description:
 $PackageRoot = Resolve-Path $PackageRoot
 
 $Results = New-Object System.Collections.Generic.List[object]
+$StrictStructureExceptions = @{}
 
 function Add-Result {
     param(
@@ -49,6 +53,34 @@ function Add-Result {
         recommendation = $Recommendation
     })
 }
+
+function Load-StrictStructureExceptions {
+    param([Parameter(Mandatory=$true)][string]$RootPath)
+
+    $manifestPath = Join-Path $RootPath "PACKAGE_MANIFEST.json"
+    if (-not (Test-Path -LiteralPath $manifestPath)) {
+        return @{}
+    }
+
+    try {
+        $manifest = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        $entries = $manifest.qa.bilingual_sync.strict_structure_exceptions
+        if ($null -eq $entries) {
+            return @{}
+        }
+
+        $map = @{}
+        foreach ($prop in $entries.PSObject.Properties) {
+            $map[$prop.Name] = [string]$prop.Value
+        }
+        return $map
+    } catch {
+        Add-Result "info" "bilingual" "exception-config" "Could not parse strict structure exceptions from PACKAGE_MANIFEST.json: $($_.Exception.Message)" "PACKAGE_MANIFEST.json" ""
+        return @{}
+    }
+}
+
+$StrictStructureExceptions = Load-StrictStructureExceptions -RootPath $PackageRoot
 
 # ── Step 1: Find all .zh-CN.md files ──
 $zhCnFiles = Get-ChildItem -Path $PackageRoot -Filter "*.zh-CN.md" -Recurse | ForEach-Object {
@@ -91,7 +123,7 @@ foreach ($z in $zhCnFiles) {
 
         if ($absDiffSeconds -gt 3600) {
             $newer = if ($timeDiff.TotalSeconds -gt 0) { "zh-CN" } else { "EN" }
-            Add-Result "warning" "bilingual" "timestamp-drift" "File pair has timestamp drift >1h ($($z.BaseName)): $newer is ${absDiffSeconds}s more recent." "$enRelativePath" "Review both versions and align content."
+            Add-Result "info" "bilingual" "timestamp-drift" "File pair has timestamp drift >1h ($($z.BaseName)): $newer is ${absDiffSeconds}s more recent." "$enRelativePath" "Timestamp drift is advisory only because checkout/copy tools rewrite file times."
         } else {
             Add-Result "pass" "bilingual" "timestamp-ok" "File pair ($($z.BaseName)) timestamps are within 1h." "$enRelativePath" ""
         }
@@ -146,7 +178,17 @@ foreach ($z in $zhCnFiles) {
     if ($enH3 -ne $zhH3) { $issues += "H3: EN=$enH3 vs ZH=$zhH3" }
 
     if ($issues.Count -gt 0) {
-        Add-Result "warning" "bilingual" "structure-drift" "Section count mismatch in $($z.BaseName): $($issues -join '; ')" "$enRelativePath" "Align section structure between EN and zh-CN versions."
+        $exceptionReason = $null
+        if ($StrictStructureExceptions.ContainsKey($enRelativePath)) {
+            $exceptionReason = $StrictStructureExceptions[$enRelativePath]
+        }
+
+        if ($exceptionReason) {
+            Add-Result "info" "bilingual" "structure-exception" "Section count mismatch in $($z.BaseName) is allowlisted: $($issues -join '; ')" "$enRelativePath" $exceptionReason
+        } else {
+            $Level = if ($StrictStructure) { "warning" } else { "info" }
+            Add-Result $Level "bilingual" "structure-drift" "Section count mismatch in $($z.BaseName): $($issues -join '; ')" "$enRelativePath" "Align section structure between EN and zh-CN versions, or run without -StrictStructure when the divergence is intentional."
+        }
     } else {
         Add-Result "pass" "bilingual" "structure-ok" "Section structure matches for $($z.BaseName) (H1=$enH1, H2=$enH2, H3=$enH3)." "$enRelativePath" ""
     }

@@ -1,6 +1,6 @@
 param(
-    [Parameter(Mandatory=$true)]
     [string]$TargetPath,
+    [string]$PackagePath,
 
     [switch]$Json,
     [switch]$FailOnWarning,
@@ -15,10 +15,11 @@ $ErrorActionPreference = "Stop"
 if ($Help) {
     @"
 Usage:
-  test-integration.ps1 -TargetPath PATH [-Json] [-FailOnWarning]
+  test-integration.ps1 [-PackagePath PACKAGE] [-TargetPath PROJECT] [-Json] [-FailOnWarning]
                        [-SkipReadiness] [-SkipBilingual] [-SkipLinks]
 
 Aliases:
+  -PackagePath PACKAGE
   -TargetPath PATH
   -Json
   -FailOnWarning
@@ -29,16 +30,30 @@ Aliases:
 Description:
   Runs all Quality Assurance scripts sequentially and generates a unified
   integration test report. This is the one-command full validation suite.
+
+  Package integrity, bilingual sync, and link checks run against PackagePath.
+  Takeover readiness runs against TargetPath when TargetPath is provided.
 "@ | Write-Host
     exit 0
 }
 
-$TargetPath = Resolve-Path $TargetPath
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$DefaultPackagePath = Join-Path $ScriptDir ".."
+
+if (!$PackagePath) {
+    $PackagePath = $DefaultPackagePath
+}
+
+$PackageRoot = (Resolve-Path -LiteralPath $PackagePath).Path
+$TargetRoot = $null
+if ($TargetPath) {
+    $TargetRoot = (Resolve-Path -LiteralPath $TargetPath).Path
+}
 
 $SuiteResults = [ordered]@{
     generated_at = (Get-Date).ToString("o")
-    target = "$TargetPath"
+    package = "$PackageRoot"
+    target = if ($TargetRoot) { "$TargetRoot" } else { "" }
     suites = @()
     overall = @{}
 }
@@ -62,27 +77,20 @@ function Run-Suite {
         }
     }
 
-    Write-Host "[integration] Running $Name ..." -NoNewline
+    if (-not $Json) {
+        Write-Host "[integration] Running $Name ..." -NoNewline
+    }
 
-    $out = ""
-    $err = ""
     $exitCode = 0
-
-    $tmpOut = Join-Path $env:TEMP "sop_int_stdout_$([Guid]::NewGuid().ToString()).txt"
-    $tmpErr = Join-Path $env:TEMP "sop_int_stderr_$([Guid]::NewGuid().ToString()).txt"
 
     try {
         $argList = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "$scriptPath") + $ScriptArgs + @("-Json")
-        $proc = Start-Process -FilePath "powershell.exe" -ArgumentList $argList -NoNewWindow -Wait -PassThru -RedirectStandardOutput $tmpOut -RedirectStandardError $tmpErr
-
-        $exitCode = $proc.ExitCode
-        $out = Get-Content -Path $tmpOut -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
-        $err = Get-Content -Path $tmpErr -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
+        $Output = & powershell.exe @argList 2>&1
+        $exitCode = $LASTEXITCODE
+        $out = ($Output | Out-String)
     } catch {
         $exitCode = 2
-        $err = $_.Exception.Message
-    } finally {
-        Remove-Item -Path $tmpOut, $tmpErr -ErrorAction SilentlyContinue
+        $out = $_.Exception.Message
     }
 
     # Parse JSON output
@@ -101,18 +109,52 @@ function Run-Suite {
         $status = $jsonObj.status
     } catch {}
 
-    if ($exitCode -eq 0) {
-        Write-Host " OK (pass=$($summary.pass), warn=$($summary.warning), err=$($summary.error))"
-    } else {
-        Write-Host " FAILED (exit=$exitCode)"
+    if (-not $Json) {
+        if ($exitCode -eq 0) {
+            Write-Host " OK (pass=$($summary.pass), warn=$($summary.warning), err=$($summary.error))"
+        } else {
+            Write-Host " FAILED (exit=$exitCode)"
+        }
     }
 
     return [ordered]@{
         name = $Name
         status = $status
+        normalized_status = (Normalize-SuiteStatus -Status $status)
         summary = $summary
         exit_code = $exitCode
         raw_results = $jsonObj
+        raw_output = if ($jsonObj) { "" } else { $out }
+    }
+}
+
+function Normalize-SuiteStatus {
+    param([string]$Status)
+
+    switch ($Status) {
+        "pass" { return "pass" }
+        "valid" { return "pass" }
+        "ready" { return "pass" }
+        "warning" { return "warn" }
+        "valid_with_warnings" { return "warn" }
+        "ready_with_warnings" { return "warn" }
+        "fail" { return "fail" }
+        "invalid" { return "fail" }
+        "not_ready" { return "fail" }
+        "unknown" { return "unknown" }
+        default { return "skip" }
+    }
+}
+
+function Get-SuiteIcon {
+    param([string]$Status)
+
+    switch (Normalize-SuiteStatus -Status $Status) {
+        "pass" { return "[PASS]" }
+        "warn" { return "[WARN]" }
+        "fail" { return "[FAIL]" }
+        "unknown" { return "[????]" }
+        default { return "[SKIP]" }
     }
 }
 
@@ -122,14 +164,14 @@ $totalPass = 0; $totalWarn = 0; $totalError = 0; $totalInfo = 0
 $globalFailed = $false
 
 # 1. Package Integrity (uses -PackagePath, not -PackageRoot)
-$pkg = Run-Suite -Name "package-integrity" -ScriptName "test-package-integrity.ps1" -ScriptArgs @("-PackagePath", "$TargetPath")
+$pkg = Run-Suite -Name "package-integrity" -ScriptName "test-package-integrity.ps1" -ScriptArgs @("-PackagePath", "$PackageRoot")
 $allSuites += $pkg
 $totalPass += $pkg.summary.pass; $totalWarn += $pkg.summary.warning; $totalError += $pkg.summary.error; $totalInfo += $pkg.summary.info
 if ($pkg.exit_code -ne 0) { $globalFailed = $true }
 
 # 2. Bilingual Sync
 if (-not $SkipBilingual) {
-    $bl = Run-Suite -Name "bilingual-sync" -ScriptName "test-bilingual-sync.ps1" -ScriptArgs @("-PackageRoot", "$TargetPath")
+    $bl = Run-Suite -Name "bilingual-sync" -ScriptName "test-bilingual-sync.ps1" -ScriptArgs @("-PackageRoot", "$PackageRoot")
     $allSuites += $bl
     $totalPass += $bl.summary.pass; $totalWarn += $bl.summary.warning; $totalError += $bl.summary.error; $totalInfo += $bl.summary.info
     if ($bl.exit_code -ne 0) { $globalFailed = $true }
@@ -137,18 +179,27 @@ if (-not $SkipBilingual) {
 
 # 3. Link Validity
 if (-not $SkipLinks) {
-    $lv = Run-Suite -Name "link-validity" -ScriptName "test-link-validity.ps1" -ScriptArgs @("-PackageRoot", "$TargetPath")
+    $lv = Run-Suite -Name "link-validity" -ScriptName "test-link-validity.ps1" -ScriptArgs @("-PackageRoot", "$PackageRoot")
     $allSuites += $lv
     $totalPass += $lv.summary.pass; $totalWarn += $lv.summary.warning; $totalError += $lv.summary.error; $totalInfo += $lv.summary.info
     if ($lv.exit_code -ne 0) { $globalFailed = $true }
 }
 
 # 4. Takeover Readiness (requires --target-path, not --package-root)
-if (-not $SkipReadiness) {
-    $tr = Run-Suite -Name "takeover-readiness" -ScriptName "test-takeover-readiness.ps1" -ScriptArgs @("-TargetPath", "$TargetPath")
+if ((-not $SkipReadiness) -and $TargetRoot) {
+    $tr = Run-Suite -Name "takeover-readiness" -ScriptName "test-takeover-readiness.ps1" -ScriptArgs @("-TargetPath", "$TargetRoot")
     $allSuites += $tr
     $totalPass += $tr.summary.pass; $totalWarn += $tr.summary.warning; $totalError += $tr.summary.error; $totalInfo += $tr.summary.info
     if ($tr.exit_code -ne 0) { $globalFailed = $true }
+} elseif ((-not $SkipReadiness) -and (-not $TargetRoot)) {
+    $allSuites += [ordered]@{
+        name = "takeover-readiness"
+        status = "skipped"
+        normalized_status = "skip"
+        summary = @{ pass = 0; warning = 0; error = 0; info = 0 }
+        exit_code = 0
+        raw_results = $null
+    }
 }
 
 # ── Overall status ──
@@ -158,12 +209,14 @@ else { $overallStatus = "pass" }
 
 $Overall = [ordered]@{
     status = $overallStatus
+    normalized_status = (Normalize-SuiteStatus -Status $overallStatus)
     summary = [ordered]@{ pass = $totalPass; warning = $totalWarn; error = $totalError; info = $totalInfo }
 }
 
 $Report = [ordered]@{
     generated_at = (Get-Date).ToString("o")
-    target = "$TargetPath"
+    package = "$PackageRoot"
+    target = if ($TargetRoot) { "$TargetRoot" } else { "" }
     overall = $Overall
     suites = $allSuites
 }
@@ -176,20 +229,16 @@ if ($Json) {
     Write-Host "=================================================="
     Write-Host "  Integration Test Suite Report"
     Write-Host "--------------------------------------------------"
-    Write-Host "  Target: $TargetPath"
+    Write-Host "  Package: $PackageRoot"
+    if ($TargetRoot) { Write-Host "  Target: $TargetRoot" }
+    else { Write-Host "  Target: (not provided; takeover readiness skipped)" }
     Write-Host "  Overall: $overallStatus"
     Write-Host "  Total: $totalPass pass | $totalWarn warning | $totalError error | $totalInfo info"
     Write-Host "=================================================="
     Write-Host ""
 
     foreach ($s in $allSuites) {
-        $icon = switch ($s.status) {
-            "pass" { "[PASS]" }
-            "warning" { "[WARN]" }
-            "fail" { "[FAIL]" }
-            "unknown" { "[????]" }
-            default { "[SKIP]" }
-        }
+        $icon = Get-SuiteIcon -Status $s.status
         Write-Host "  $icon $($s.name): pass=$($s.summary.pass) warn=$($s.summary.warning) err=$($s.summary.error)"
     }
     Write-Host ""

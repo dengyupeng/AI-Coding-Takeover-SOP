@@ -7,12 +7,12 @@ Use `CHANGELOG.md` for detailed change history. Use this file for release/versio
 ## Current Version
 
 ```text
-0.19.0
+0.21.1
 ```
 
-Status: version-block changelog format release
+Status: Chinese documentation encoding cleanup patch
 
-Release date: 2026-04-26
+Release date: 2026-04-28
 
 ## Versioning Rules
 
@@ -27,6 +27,52 @@ MAJOR.MINOR.PATCH
 - `PATCH`: Fixes, wording improvements, prompt improvements, small template adjustments, typo fixes.
 
 ## Release Records
+
+### 0.21.1 - 2026-04-28
+
+Chinese documentation encoding cleanup patch.
+
+Includes:
+
+- Rewrote and cleaned the main Chinese entry docs: `README.zh-CN.md`, `QUICK_START.zh-CN.md`, and `QUICK_REFERENCE.zh-CN.md`.
+- Rewrote and cleaned the main Chinese indexes and version chain: `SKILLS_USAGE.zh-CN.md`, `FILES.zh-CN.md`, `VERSION.zh-CN.md`, and `CHANGELOG.zh-CN.md`.
+- Synced the English version records, package manifest, and package hashes to match the patch release.
+
+### 0.21.0 - 2026-04-28
+
+First tech-stack-specific takeover skill release.
+
+Includes:
+
+- Added `skills/laravel-filament-takeover` for Laravel + Filament projects.
+- Cleaned high-visibility English manual encoding issues in entry docs and indexes.
+- Updated skills indexes, manifest, evolution backlog/history, and package hashes.
+
+### 0.20.1 - 2026-04-27
+
+Quality hardening patch.
+
+Includes:
+
+- Fixed integration QA so package checks use `PackagePath`, project readiness checks use `TargetPath`, and JSON mode emits parseable JSON.
+- Added English `QUICK_REFERENCE.md` and `SKILLS_USAGE.md` counterparts.
+- Registered `skill-quality-evaluator` in skill indexes and package manifest.
+- Fixed project initialization to copy `.env.example`, matching readiness expectations.
+- Hardened `refresh-takeover-pack.ps1` sensitive-content scanning to avoid interactive prompts and skip heavy/generated directories.
+- Reduced false-positive QA warnings for missing Bash and intentionally divergent bilingual document structure.
+- Updated autonomous coding and frontend UI skills to remove tool-specific assumptions and absolute design rules.
+- Updated PACKAGE_MANIFEST, CHANGELOG, VERSION, and package hashes.
+
+### 0.20.0 - 2026-04-26
+
+Memory-augmented coding release.
+
+Includes:
+
+- Added `skills/memory-augmented-coding`.
+- Added supersede-not-delete history guidance and structured frontmatter workflow.
+- Added session-aware context logging guidance.
+- Bumped package version to `0.20.0`.
 
 ### 0.19.0 - 2026-04-26
 
@@ -535,9 +581,9 @@ Notes:
 
 ## Next Version Candidates
 
-Potential `0.17.0` improvements:
+Potential `0.22.0` improvements:
 
-- Add the first tech-stack-specific skill (e.g., Laravel, Next.js, Vue, Supabase).
-- Add a `tasks.schema.json` integration into readiness checks for automated task validation.
+- Add the next tech-stack-specific skill (e.g., Next.js, Vue, or Supabase).
+- Add built-in `tasks.schema.json` validation to readiness checks when a validator is available.
 - Improve ENGINEERING_RULES.md "~100 lines" threshold to be language-aware or configurable.
-- Archive adopted backlog items (EB-001, EB-007, EB-008, EB-009) into a dedicated history section.
+- Add stricter bilingual sync metadata so intentionally language-specific files can be declared explicitly.

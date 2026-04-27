@@ -12,7 +12,10 @@ If you are opening this package for the first time, reading this file will quick
 | `README.zh-CN.md` | Chinese quick entry. | When Chinese documentation is preferred. | Keep in sync with `README.md` core content. |
 | `QUICK_START.md` | English quick-start guide. Get an AI agent to take over your project in 5 minutes. | First-time users who want a minimal step-by-step guide. | When initialization flow or common commands change. |
 | `QUICK_START.zh-CN.md` | Chinese quick-start guide. | Chinese first-time users. | Keep in sync with `QUICK_START.md`. |
+| `QUICK_REFERENCE.md` | English one-page cheat sheet. Concentrates the most frequent initialization commands, takeover checks, prompt categories, and failure handling. | When you want to quickly copy English commands or prompts. | When high-frequency entry points, common prompts, or failure default flows change. |
 | `QUICK_REFERENCE.zh-CN.md` | Chinese one-page cheat sheet. Concentrates the most frequent initialization commands, takeover checks, five prompt categories, and failure default handling. | When you want to quickly copy commands or prompts. | When high-frequency entry points, common prompts, or failure default flows change. |
+| `SKILLS_USAGE.md` | English guide for when and how to load reusable skills. | When an agent or maintainer needs skill trigger rules and usage examples. | When skills are added, removed, renamed, or significantly changed. |
+| `SKILLS_USAGE.zh-CN.md` | Chinese guide for when and how to load reusable skills. | Chinese skill usage reference. | Keep in sync with `SKILLS_USAGE.md`. |
 | `INTRO.md` | English full introduction. Covers background, problems solved, core philosophy, and applicable scenarios. | When you want to understand why this SOP exists. | When package positioning, core philosophy, or applicable scenarios change. |
 | `INTRO.zh-CN.md` | Chinese full introduction. Keep in sync with `INTRO.md`. | When Chinese introduction is needed. | Keep in sync with `INTRO.md` core content. |
 | `USAGE.md` | English usage manual. Covers how to initialize a project, first-time execution, and daily usage. | When preparing to actually use this package. | When usage flows, commands, or prompts change. |
@@ -93,6 +96,7 @@ These files are copied into the target project by `scripts/init-agent-project.ps
 | `templates/WORK_REPORT.md` | `WORK_REPORT.md` | Human-facing work item report, including security/permission audit section. |
 | `templates/tasks.json` | `tasks.json` | Long-running agent task queue, including acceptance gates, permission levels, environments, and human intervention fields. |
 | `templates/progress.md` | `progress.md` | Long-running agent turn-by-turn log. |
+| `templates/.env.example` | `.env.example` | Safe environment variable example template; never stores real secrets. |
 | `templates/docs/00_AI_WORKBOOK.md` | `docs/00_AI_WORKBOOK.md` | Target project AI session startup entry. |
 | `templates/docs/01_PRODUCT_SPEC.md` | `docs/01_PRODUCT_SPEC.md` | Product specification. |
 | `templates/docs/02_REQUIREMENTS.md` | `docs/02_REQUIREMENTS.md` | Requirements specification. |
@@ -107,7 +111,7 @@ These files are copied into the target project by `scripts/init-agent-project.ps
 | `templates/workspace/docs/WORKSPACE_PROJECT_MAP.md` | `docs/WORKSPACE_PROJECT_MAP.md` | Workspace-level project map template, copied by workspace initialization script. |
 | `templates/ci-cd/github-actions.yml` | `.github/workflows/sop-checks.yml` (copy manually) | GitHub Actions CI/CD pipeline template for SOP quality checks. |
 | `templates/ci-cd/gitlab-ci.yml` | `.gitlab-ci.yml` (copy manually) | GitLab CI/CD pipeline template for SOP quality checks. |
-| `templates/ci-cd/README.md` | — | Documentation for CI/CD templates. |
+| `templates/ci-cd/README.md` | Documentation for CI/CD templates. |
 
 ## scripts/ Directory
 
@@ -123,7 +127,7 @@ These files are copied into the target project by `scripts/init-agent-project.ps
 | `scripts/update-package-hashes.ps1` | Recalculate `PACKAGE_HASHES.json` from manifest on Windows / PowerShell. |
 | `scripts/test-bilingual-sync.ps1` | Check consistency between `.zh-CN.md` and `.md` file pairs, including timestamp drift and section structure mismatches. |
 | `scripts/test-link-validity.ps1` | Scan all Markdown files for internal links and verify target file existence. |
-| `scripts/test-integration.ps1` | Run all quality checks sequentially and generate a unified integration test report. |
+| `scripts/test-integration.ps1` | Run package quality checks and optional target-project readiness checks sequentially. Uses `PackagePath` for SOP package QA and `TargetPath` for project takeover readiness. |
 | `scripts/init-agent-project.sh` | Linux/macOS / Bash target project initialization. Supports `--copy-package`, `--init-git`, `--source-docs`, `--dry-run`. |
 | `scripts/init-agent-workspace.sh` | Linux/macOS / Bash workspace-level file initialization. Supports `--workspace-mode`, `--create-workspace-agents`, `--create-systems-dir`, `--init-git`, `--dry-run`. |
 | `scripts/test-workspace-readiness.sh` | Linux/macOS / Bash read-only workspace layer takeover condition check. |
@@ -134,7 +138,7 @@ These files are copied into the target project by `scripts/init-agent-project.ps
 | `scripts/update-package-hashes.sh` | Linux/macOS / Bash recalculate `PACKAGE_HASHES.json` from manifest. |
 | `scripts/test-bilingual-sync.sh` | Linux/macOS / Bash bilingual sync check. |
 | `scripts/test-link-validity.sh` | Linux/macOS / Bash link validity check. |
-| `scripts/test-integration.sh` | Linux/macOS / Bash integration test runner. |
+| `scripts/test-integration.sh` | Linux/macOS / Bash integration test runner. Uses `--package-path` for SOP package QA and optional `--target-path` for project takeover readiness. |
 
 Common commands:
 
@@ -213,7 +217,7 @@ Refresh project or workspace takeover pack:
 
 | File/Directory | Purpose |
 | --- | --- |
-| `skills/README.md` | Describes how to沉淀 skills. |
+| `skills/README.md` | Describes how to accumulate skills. |
 | `skills/_template/SKILL.md` | New skill template. |
 | `skills/browser-runtime-verification/SKILL.md` | Browser runtime verification skill. |
 | `skills/debugging-error-recovery/SKILL.md` | Systematic debugging and error recovery skill. |
@@ -226,6 +230,9 @@ Refresh project or workspace takeover pack:
 | `skills/spec-plan-from-source-docs/SKILL.md` | Source document analysis skill. Automatically generates SPEC, PLAN, and tasks.json from product/design documents. |
 | `skills/database-migration/SKILL.md` | Database migration skill. Safe schema migrations, versioning, rollback, data integrity, and zero-downtime strategies. |
 | `skills/api-version-management/SKILL.md` | API version management skill. Breaking/non-breaking change management, deprecation policies, and client migration guides. |
+| `skills/laravel-filament-takeover/SKILL.md` | Laravel + Filament takeover skill. Startup reading order, runtime checks, service boundaries, migration safety, and admin-panel review workflow. |
+| `skills/memory-augmented-coding/SKILL.md` | Memory-augmented coding skill. Local-first session memory, supersede-not-delete history, and structured handoff state. |
+| `skills/skill-quality-evaluator/SKILL.md` | Skill quality evaluator. Scores and optimizes `SKILL.md` files with an 8-dimension rubric. |
 
 When a workflow appears repeatedly across projects, it can be沉淀 as a skill.
 
@@ -243,14 +250,14 @@ First-time exploration:
 
 1. `README.md`
 2. `QUICK_START.md`
-3. `QUICK_REFERENCE.zh-CN.md`
+3. `QUICK_REFERENCE.md`
 4. `INTRO.md`
 5. `USAGE.md`
 6. `PLAYBOOK.md`
 
 Preparing to take over a project:
 
-1. `QUICK_REFERENCE.zh-CN.md`
+1. `QUICK_REFERENCE.md`
 2. `USAGE.md`
 3. `PLAYBOOK.md`
 4. `templates/AGENTS.md`

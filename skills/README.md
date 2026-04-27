@@ -41,4 +41,6 @@ Use `_template/SKILL.md`.
 - `spec-plan-from-source-docs`: analyze product/feature design documents and generate SPEC, PLAN, and tasks.
 - `database-migration`: manage database schema migrations safely, including versioning, rollback, data integrity, and zero-downtime strategies.
 - `api-version-management`: manage API versioning across breaking and non-breaking changes, with deprecation policies and client migration guides.
+- `laravel-filament-takeover`: take over Laravel + Filament projects with framework-aware startup reading order, runtime checks, migration safety, and admin-panel review patterns.
 - `memory-augmented-coding`: enhance coding workflows with local-first memory management, supersede-not-delete history, and structured session-aware context (inspired by OpenChronicle).
+- `skill-quality-evaluator`: evaluate and optimize `SKILL.md` files with an 8-dimension quality rubric.

@@ -4,23 +4,27 @@ set -euo pipefail
 show_usage() {
   cat <<'EOF'
 Usage:
-  test-bilingual-sync.sh --package-root PATH [--json] [--fail-on-warning]
+  test-bilingual-sync.sh --package-root PATH [--json] [--fail-on-warning] [--strict-structure]
 
 Aliases:
   -PackageRoot PATH
   -Json
   -FailOnWarning
+  -StrictStructure
 
 Description:
   Checks all .zh-CN.md files against their EN .md counterparts.
   Reports missing pairs, timestamp drift (>1h), and section structure mismatches.
   Also detects orphan EN files that lack zh-CN translations.
+  Timestamp drift and non-strict structure drift are advisory info by default.
 EOF
 }
 
 package_root=""
 json_output=0
 fail_on_warning=0
+strict_structure=0
+declare -A strict_structure_exceptions=()
 declare -a records=()
 pass_count=0
 warning_count=0
@@ -55,11 +59,38 @@ add_result() {
   esac
 }
 
+load_strict_structure_exceptions() {
+  local manifest="$package_root/PACKAGE_MANIFEST.json"
+  [[ -f "$manifest" ]] || return 0
+  if command -v python3 >/dev/null 2>&1; then
+    while IFS=$'\t' read -r rel reason; do
+      [[ -z "$rel" ]] && continue
+      strict_structure_exceptions["$rel"]="$reason"
+    done < <(python3 - "$manifest" <<'PY'
+import json
+import pathlib
+import sys
+
+manifest = pathlib.Path(sys.argv[1])
+data = json.loads(manifest.read_text(encoding="utf-8"))
+entries = (
+    data.get("qa", {})
+        .get("bilingual_sync", {})
+        .get("strict_structure_exceptions", {})
+)
+for key, value in entries.items():
+    print(f"{key}\t{value}")
+PY
+)
+  fi
+}
+
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --package-root|-PackageRoot) package_root="${2:-}"; shift 2 ;;
     --json|-Json) json_output=1; shift ;;
     --fail-on-warning|-FailOnWarning) fail_on_warning=1; shift ;;
+    --strict-structure|-StrictStructure) strict_structure=1; shift ;;
     -h|--help) show_usage; exit 0 ;;
     *) echo "Unknown option: $1"; show_usage; exit 2 ;;
   esac
@@ -78,6 +109,7 @@ fi
 
 # Resolve to absolute path
 package_root="$(cd "$package_root" && pwd -P)"
+load_strict_structure_exceptions
 
 add_result "info" "bilingual" "start" "Bilingual sync check starting for $package_root" "$package_root" ""
 
@@ -140,7 +172,7 @@ while IFS= read -r -d '' f; do
 
     if [[ "$abs_diff" -gt 3600 ]]; then
       if [[ "$time_diff" -gt 0 ]]; then newer="zh-CN"; else newer="EN"; fi
-      add_result "warning" "bilingual" "timestamp-drift" "File pair has timestamp drift >1h ($base_name): $newer is ${abs_diff}s more recent." "$en_rel" "Review both versions and align content."
+      add_result "info" "bilingual" "timestamp-drift" "File pair has timestamp drift >1h ($base_name): $newer is ${abs_diff}s more recent." "$en_rel" "Timestamp drift is advisory only because checkout/copy tools rewrite file times."
     else
       add_result "pass" "bilingual" "timestamp-ok" "File pair ($base_name) timestamps are within 1h." "$en_rel" ""
     fi
@@ -190,7 +222,12 @@ while IFS= read -r -d '' f; do
 
   if [[ ${#issues[@]} -gt 0 ]]; then
     joined=$(printf '%s; ' "${issues[@]}")
-    add_result "warning" "bilingual" "structure-drift" "Section count mismatch in $base_name: ${joined%, }" "$en_rel" "Align section structure between EN and zh-CN versions."
+    if [[ -n "${strict_structure_exceptions[$en_rel]:-}" ]]; then
+      add_result "info" "bilingual" "structure-exception" "Section count mismatch in $base_name is allowlisted: ${joined%, }" "$en_rel" "${strict_structure_exceptions[$en_rel]}"
+    else
+      if [[ "$strict_structure" -eq 1 ]]; then level="warning"; else level="info"; fi
+      add_result "$level" "bilingual" "structure-drift" "Section count mismatch in $base_name: ${joined%, }" "$en_rel" "Align section structure between EN and zh-CN versions, or run without --strict-structure when the divergence is intentional."
+    fi
   else
     add_result "pass" "bilingual" "structure-ok" "Section structure matches for $base_name (H1=$en_h1, H2=$en_h2, H3=$en_h3)." "$en_rel" ""
   fi

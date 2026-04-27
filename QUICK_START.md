@@ -39,11 +39,12 @@ bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh \
 ```
 
 What this does:
-- Creates `AGENTS.md` — AI entry rules for your project
-- Creates `docs/00_AI_WORKBOOK.md` — startup workflow
-- Creates `HANDOFF.md` — model switching state
-- Creates `tasks.json` — task queue template
-- Creates `docs/06_PROGRESS.md`, `docs/07_CHANGELOG.md`, `docs/08_TECH_NOTES.md`
+
+- Creates `AGENTS.md` - AI entry rules for your project
+- Creates `docs/00_AI_WORKBOOK.md` - startup workflow
+- Creates `HANDOFF.md` - model switching state
+- Creates `tasks.json` - task queue template
+- Creates `docs/06_PROGRESS.md`, `docs/07_CHANGELOG.md`, and `docs/08_TECH_NOTES.md`
 - Initializes Git if not already present
 
 ## Step 3: Check Readiness
@@ -66,22 +67,22 @@ Fix any warnings before proceeding.
 
 ## Step 4: Start AI Takeover
 
-Open your project in your AI coding tool. The AI will read `AGENTS.md` first, then `docs/00_AI_WORKBOOK.md`, then assess the project state and begin work.
+Open your project in your AI coding tool. The AI should read `AGENTS.md` first, then `docs/00_AI_WORKBOOK.md`, then assess the project state and begin work.
 
 ## Step 5: Generate Takeover Pack (Optional)
 
-When switching models or editors, generate a takeover pack so the next AI doesn't start from scratch:
+When switching models or editors, generate a takeover pack so the next AI does not start from scratch:
 
 ```powershell
 .\AI-Coding-Takeover-SOP\scripts\generate-takeover-pack.ps1 `
   -TargetPath C:\path\to\your-project
 ```
 
-The pack is saved to `takeover-pack/` and contains everything the next AI needs to resume work.
+The pack is saved to `takeover-pack/` and contains the summary and reading order needed to resume work.
 
 ## Multi-Project Workspace
 
-If you manage multiple related projects (e.g., frontend + backend):
+If you manage multiple related projects, for example frontend + backend:
 
 ```powershell
 .\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 `
@@ -96,7 +97,7 @@ Then initialize each sub-project with `init-agent-project`.
 ## Common Commands
 
 | Command | Purpose |
-|---------|---------|
+| --- | --- |
 | `init-agent-project` | Bootstrap a single project for AI takeover |
 | `init-agent-workspace` | Bootstrap a workspace with multiple projects |
 | `test-takeover-readiness` | Check if a project is ready for AI takeover |

@@ -1,9 +1,9 @@
 {
   "name": "AI-Coding-Takeover-SOP",
-  "version": "0.20.0",
-  "release_date": "2026-04-26",
-  "status": "version-block changelog format release",
-  "description": "Reusable AI coding project takeover SOP package with project initialization, workspace initialization scripts, machine-readable workspace configuration, workspace readiness checks, generated takeover packs with freshness metadata and Git-tracking guidance, a read-only takeover-pack freshness checker, refresh wrappers that emit post-refresh freshness status, multi-project workspace guidance, structured handoff patterns, layered context retrieval, subagent templates, readiness checks, package integrity checks, safety rules, handoff records, work reports, an evolution backlog, evolving skills, and memory-augmented coding workflows (supersede-not-delete history, structured frontmatter, session-aware context).",
+  "version": "0.21.1",
+  "release_date": "2026-04-28",
+  "status": "Chinese documentation encoding cleanup patch",
+  "description": "Reusable AI coding project takeover SOP package with project initialization, workspace initialization scripts, machine-readable workspace configuration, workspace readiness checks, generated takeover packs with freshness metadata and Git-tracking guidance, a read-only takeover-pack freshness checker, refresh wrappers that emit post-refresh freshness status and optional sensitive-content scan, multi-project workspace guidance, structured handoff patterns, layered context retrieval, subagent templates, readiness checks, package integrity checks, split package/target integration checks, safety rules, handoff records, work reports, an evolution backlog, evolving skills, skill quality evaluation, memory-augmented coding workflows (supersede-not-delete history, structured frontmatter, session-aware context), a first stack-specific Laravel + Filament takeover skill, and cleaned Chinese entry documentation.",
   "platforms": [
     "windows-powershell",
     "linux-bash",
@@ -56,14 +56,22 @@
     "memory_augmented_coding",
     "supersede_not_delete_history",
     "structured_frontmatter_docs",
-    "session_aware_context_logging"
+    "session_aware_context_logging",
+    "skill_quality_evaluation",
+    "skills_usage_guide",
+    "integration_qa_split_package_target",
+    "sensitive_content_scan",
+    "laravel_filament_takeover_skill"
   ],
   "entrypoints": {
     "quick_start_zh": "README.zh-CN.md",
     "quick_start_en": "README.md",
     "quick_start_guide_en": "QUICK_START.md",
     "quick_start_guide_zh": "QUICK_START.zh-CN.md",
+    "quick_reference_en": "QUICK_REFERENCE.md",
     "quick_reference_zh": "QUICK_REFERENCE.zh-CN.md",
+    "skills_usage_en": "SKILLS_USAGE.md",
+    "skills_usage_zh": "SKILLS_USAGE.zh-CN.md",
     "usage_zh": "USAGE.zh-CN.md",
     "usage_en": "USAGE.md",
     "file_index_zh": "FILES.zh-CN.md",
@@ -115,12 +123,17 @@
     "skills/spec-plan-from-source-docs",
     "skills/database-migration",
     "skills/api-version-management",
-    "skills/memory-augmented-coding"
+    "skills/laravel-filament-takeover",
+    "skills/memory-augmented-coding",
+    "skills/skill-quality-evaluator"
   ],
   "required_files": [
     "README.md",
     "README.zh-CN.md",
+    "QUICK_REFERENCE.md",
     "QUICK_REFERENCE.zh-CN.md",
+    "SKILLS_USAGE.md",
+    "SKILLS_USAGE.zh-CN.md",
     "INTRO.zh-CN.md",
     "INTRO.md",
     "USAGE.md",
@@ -179,6 +192,7 @@
     "templates/tasks.json",
     "templates/progress.md",
     "templates/.gitignore",
+    "templates/.env.example",
     "templates/docs/00_AI_WORKBOOK.md",
     "templates/docs/01_PRODUCT_SPEC.md",
     "templates/docs/02_REQUIREMENTS.md",
@@ -230,7 +244,9 @@
     "skills/spec-plan-from-source-docs/SKILL.md",
     "skills/database-migration/SKILL.md",
     "skills/api-version-management/SKILL.md",
+    "skills/laravel-filament-takeover/SKILL.md",
     "skills/memory-augmented-coding/SKILL.md",
+    "skills/skill-quality-evaluator/SKILL.md",
     "specification/SOURCE_DOCS_ANALYSIS.md",
     "specification/CHANGE_IMPACT_ANALYSIS.md",
     "specification/tasks.schema.json"
@@ -259,6 +275,20 @@
     "linux_integrity": "bash ./AI-Coding-Takeover-SOP/scripts/test-package-integrity.sh --package-path ./AI-Coding-Takeover-SOP",
     "linux_hash_update": "bash ./AI-Coding-Takeover-SOP/scripts/update-package-hashes.sh --package-path ./AI-Coding-Takeover-SOP"
   },
+  "qa": {
+    "bilingual_sync": {
+      "strict_structure_exceptions": {
+        "CHANGELOG.md": "Chinese changelog may keep localized summaries and condensed archival wording that is not maintained as a strict 1:1 translation of the English changelog.",
+        "CHANGELOG.zh-CN.md": "Chinese changelog may keep localized summaries and condensed archival wording that is not maintained as a strict 1:1 translation of the English changelog.",
+        "README.md": "Chinese README includes extra onboarding and navigation sections for Chinese-first users.",
+        "README.zh-CN.md": "Chinese README includes extra onboarding and navigation sections for Chinese-first users.",
+        "USAGE.md": "Chinese usage guide includes a denser prompt index and additional step-by-step operational breakdowns.",
+        "USAGE.zh-CN.md": "Chinese usage guide includes a denser prompt index and additional step-by-step operational breakdowns.",
+        "PLAYBOOK.md": "Chinese playbook uses localized scenario headings and expanded operator prompts that are intentionally not kept 1:1 with English.",
+        "PLAYBOOK.zh-CN.md": "Chinese playbook uses localized scenario headings and expanded operator prompts that are intentionally not kept 1:1 with English."
+      }
+    }
+  },
   "safety_authority": "specification/PERMISSIONS_AND_SAFETY.md",
   "evolution_authority": "EVOLUTION.md",
   "notes": [
@@ -272,6 +302,7 @@
     "Use test-takeover-pack-freshness before trusting an existing pack after local edits, commits, or branch changes.",
     "refresh-takeover-pack should be the default regeneration path because it now emits readiness and post-refresh freshness status together.",
     "Use refresh-takeover-pack as the preferred handoff entrypoint when you want readiness checks before generating a new takeover pack.",
+    "Use test-integration with PackagePath for package QA and TargetPath for project takeover readiness; these are separate concepts.",
     "Use package integrity checks before backing up or copying this package as a stable version."
   ]
 }

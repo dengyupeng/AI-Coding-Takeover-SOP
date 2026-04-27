@@ -4,10 +4,11 @@ set -euo pipefail
 show_usage() {
   cat <<'EOF'
 Usage:
-  test-integration.sh --target-path PATH [--json] [--fail-on-warning]
+  test-integration.sh [--package-path PACKAGE] [--target-path PROJECT] [--json] [--fail-on-warning]
                       [--skip-readiness] [--skip-bilingual] [--skip-links]
 
 Aliases:
+  -PackagePath PACKAGE
   -TargetPath PATH
   -Json
   -FailOnWarning
@@ -19,6 +20,9 @@ Description:
   Runs all Quality Assurance scripts sequentially and generates a unified
   integration test report. This is the one-command full validation suite.
 
+  Package integrity, bilingual sync, and link checks run against PackagePath.
+  Takeover readiness runs against TargetPath when TargetPath is provided.
+
   Suites executed:
     1. test-package-integrity.sh    -- Validates PACKAGE_HASHES.json
     2. test-bilingual-sync.sh       -- Checks EN/zh-CN file pair consistency
@@ -28,6 +32,7 @@ EOF
 }
 
 target_path=""
+package_path=""
 json_output=0
 fail_on_warning=0
 skip_readiness=0
@@ -46,6 +51,7 @@ json_escape() {
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    --package-path|-PackagePath) package_path="${2:-}"; shift 2 ;;
     --target-path|-TargetPath) target_path="${2:-}"; shift 2 ;;
     --json|-Json) json_output=1; shift ;;
     --fail-on-warning|-FailOnWarning) fail_on_warning=1; shift ;;
@@ -57,24 +63,48 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-if [[ -z "$target_path" ]]; then
-  echo "Error: --target-path is required." >&2
-  show_usage
-  exit 2
-fi
-
-if [[ ! -d "$target_path" ]]; then
-  echo "Error: $target_path is not a directory." >&2
-  exit 2
-fi
-
-target_path="$(cd "$target_path" && pwd -P)"
 script_dir="$(cd "$(dirname "$0")" && pwd -P)"
+if [[ -z "$package_path" ]]; then
+  package_path="$(cd "$script_dir/.." && pwd -P)"
+elif [[ -d "$package_path" ]]; then
+  package_path="$(cd "$package_path" && pwd -P)"
+else
+  echo "Error: $package_path is not a directory." >&2
+  exit 2
+fi
+
+if [[ -n "$target_path" ]]; then
+  if [[ ! -d "$target_path" ]]; then
+    echo "Error: $target_path is not a directory." >&2
+    exit 2
+  fi
+  target_path="$(cd "$target_path" && pwd -P)"
+fi
 
 generated_at="$(date -u +"%Y-%m-%dT%H:%M:%SZ" 2>/dev/null || date +"%Y-%m-%dT%H:%M:%SZ")"
 total_pass=0; total_warn=0; total_error=0; total_info=0
 global_failed=0
 declare -a suites_json
+
+suite_icon() {
+  case "$(normalize_suite_status "${1:-}")" in
+    pass) printf '%s' "[PASS]" ;;
+    warn) printf '%s' "[WARN]" ;;
+    fail) printf '%s' "[FAIL]" ;;
+    unknown) printf '%s' "[????]" ;;
+    *) printf '%s' "[SKIP]" ;;
+  esac
+}
+
+normalize_suite_status() {
+  case "${1:-}" in
+    pass|valid|ready) printf '%s' "pass" ;;
+    warning|valid_with_warnings|ready_with_warnings) printf '%s' "warn" ;;
+    fail|invalid|not_ready) printf '%s' "fail" ;;
+    unknown) printf '%s' "unknown" ;;
+    *) printf '%s' "skip" ;;
+  esac
+}
 
 # ── Helper: run a suite and capture JSON output ──
 run_suite() {
@@ -85,11 +115,11 @@ run_suite() {
 
   if [[ ! -f "$script_path" ]]; then
     suites_json+=("{\"name\":\"${name}\",\"status\":\"skipped\",\"summary\":{\"pass\":0,\"warning\":0,\"error\":0,\"info\":0},\"exit_code\":-1}")
-    echo "[integration] $name: SKIPPED (script not found)"
+    [[ "$json_output" -eq 0 ]] && echo "[integration] $name: SKIPPED (script not found)"
     return
   fi
 
-  echo -n "[integration] Running $name ... "
+  [[ "$json_output" -eq 0 ]] && echo -n "[integration] Running $name ... "
 
   local out
   local exit_code=0
@@ -101,6 +131,7 @@ run_suite() {
   # Try to parse summary from JSON output
   local sp=0 sw=0 se=0 si=0
   local status="unknown"
+  local normalized_status="unknown"
 
   if command -v python3 >/dev/null 2>&1; then
     local parsed
@@ -127,30 +158,34 @@ except:
   total_info=$((total_info + si))
 
   if [[ "$exit_code" -ne 0 ]]; then global_failed=1; fi
+  normalized_status="$(normalize_suite_status "$status")"
 
-  suites_json+=("{\"name\":\"${name}\",\"status\":\"${status}\",\"summary\":{\"pass\":${sp},\"warning\":${sw},\"error\":${se},\"info\":${si}},\"exit_code\":${exit_code}}")
+  suites_json+=("{\"name\":\"${name}\",\"status\":\"${status}\",\"normalized_status\":\"${normalized_status}\",\"summary\":{\"pass\":${sp},\"warning\":${sw},\"error\":${se},\"info\":${si}},\"exit_code\":${exit_code}}")
 
-  echo "OK (pass=$sp, warn=$sw, err=$se)"
+  [[ "$json_output" -eq 0 ]] && echo "OK (pass=$sp, warn=$sw, err=$se)"
 }
 
 # ── Run suites ──
 
 # 1. Package Integrity (uses --package-path, not --package-root)
-run_suite "package-integrity" "test-package-integrity.sh" --package-path "$target_path"
+run_suite "package-integrity" "test-package-integrity.sh" --package-path "$package_path"
 
 # 2. Bilingual Sync
 if [[ "$skip_bilingual" -eq 0 ]]; then
-  run_suite "bilingual-sync" "test-bilingual-sync.sh" --package-root "$target_path"
+  run_suite "bilingual-sync" "test-bilingual-sync.sh" --package-root "$package_path"
 fi
 
 # 3. Link Validity
 if [[ "$skip_links" -eq 0 ]]; then
-  run_suite "link-validity" "test-link-validity.sh" --package-root "$target_path"
+  run_suite "link-validity" "test-link-validity.sh" --package-root "$package_path"
 fi
 
 # 4. Takeover Readiness
-if [[ "$skip_readiness" -eq 0 ]]; then
+if [[ "$skip_readiness" -eq 0 && -n "$target_path" ]]; then
   run_suite "takeover-readiness" "test-takeover-readiness.sh" --target-path "$target_path"
+elif [[ "$skip_readiness" -eq 0 ]]; then
+  suites_json+=("{\"name\":\"takeover-readiness\",\"status\":\"skipped\",\"normalized_status\":\"skip\",\"summary\":{\"pass\":0,\"warning\":0,\"error\":0,\"info\":0},\"exit_code\":0}")
+  [[ "$json_output" -eq 0 ]] && echo "[integration] takeover-readiness: SKIPPED (no --target-path)"
 fi
 
 # ── Overall status ──
@@ -158,11 +193,12 @@ if [[ "$total_error" -gt 0 ]]; then overall_status="fail"
 elif [[ "$total_warn" -gt 0 ]]; then overall_status="warning"
 else overall_status="pass"
 fi
+overall_normalized_status="$(normalize_suite_status "$overall_status")"
 
 # ── Output ──
 if [[ "$json_output" -eq 1 ]]; then
-  printf '{"generated_at":"%s","target":"%s","overall":{"status":"%s","summary":{"pass":%s,"warning":%s,"error":%s,"info":%s}},"suites":[' \
-    "$(json_escape "$generated_at")" "$(json_escape "$target_path")" "$overall_status" "$total_pass" "$total_warn" "$total_error" "$total_info"
+  printf '{"generated_at":"%s","package":"%s","target":"%s","overall":{"status":"%s","normalized_status":"%s","summary":{"pass":%s,"warning":%s,"error":%s,"info":%s}},"suites":[' \
+    "$(json_escape "$generated_at")" "$(json_escape "$package_path")" "$(json_escape "$target_path")" "$overall_status" "$overall_normalized_status" "$total_pass" "$total_warn" "$total_error" "$total_info"
   first=1
   for s in "${suites_json[@]}"; do
     [[ "$first" -eq 0 ]] && printf ','
@@ -175,7 +211,12 @@ else
   echo "=================================================="
   echo "  Integration Test Suite Report"
   echo "--------------------------------------------------"
-  echo "  Target: $target_path"
+  echo "  Package: $package_path"
+  if [[ -n "$target_path" ]]; then
+    echo "  Target: $target_path"
+  else
+    echo "  Target: (not provided; takeover readiness skipped)"
+  fi
   echo "  Overall: $overall_status"
   echo "  Total: $total_pass pass | $total_warn warning | $total_error error | $total_info info"
   echo "=================================================="
@@ -188,13 +229,7 @@ else
     sw=$(echo "$s" | python3 -c "import sys,json;print(json.load(sys.stdin)['summary']['warning'])" 2>/dev/null || echo 0)
     se=$(echo "$s" | python3 -c "import sys,json;print(json.load(sys.stdin)['summary']['error'])" 2>/dev/null || echo 0)
 
-    case "$st" in
-      pass) ico="[PASS]" ;;
-      warning) ico="[WARN]" ;;
-      fail) ico="[FAIL]" ;;
-      unknown) ico="[????]" ;;
-      *) ico="[SKIP]" ;;
-    esac
+    ico="$(suite_icon "$st")"
     echo "  $ico $name: pass=$sp warn=$sw err=$se"
   done
   echo ""

@@ -8,7 +8,7 @@
 
 `AGENTS.md` 应该存在于项目根目录。
 
-规范包中的 `AGENTS.md` 或 `specification/templates/AGENTS.project.md` 是模板；真正运行项目时，项目根目录必须有自己的：
+规范包中的 `AGENTS.md` 或 `templates/AGENTS.md` 是模板；真正运行项目时，项目根目录必须有自己的：
 
 ```text
 project-root/

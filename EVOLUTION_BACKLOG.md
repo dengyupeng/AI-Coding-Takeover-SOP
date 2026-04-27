@@ -79,19 +79,6 @@ For a candidate to enter main specs, it must at minimum:
 - Re-evaluation conditions:
   - Multiple projects encounter the fixed scenario of "needing to quickly explain historical evolution to humans."
 
-### EB-005 Tech-Stack-Specific Starter Skills
-
-- Source: real projects repeatedly show takeover patterns for Laravel, Next.js, Vue, Supabase, WeChat, etc.
-- Status: `planned`
-- Priority: medium
-- Target form: a small number of high-value, verifiable tech-stack-specific skills.
-- Why valuable:
-  - Extends the general SOP into special-purpose workflows for high-frequency stacks.
-- Why not adopted all at once:
-  - Without stable boundaries, easily degrades into a large character library or fragmented trick collection.
-- Re-evaluation conditions:
-  - The same tech stack is reused across multiple projects with minimal process variation.
-
 ### EB-006 Curated Sub-Agent Sample Set
 
 - Source: role organization approaches from `agency-agents`-type projects, plus the existing `SUBAGENT_TEMPLATE.md`.
@@ -137,6 +124,13 @@ The following candidates have been formally adopted and implemented. They are pr
 - Adopted version: 0.14.1
 - Implementation: `specification/TAKEOVER_PACK.md` (updated), `scripts/generate-takeover-pack.ps1/.sh` (updated), `scripts/test-takeover-pack-freshness.ps1/.sh`
 - Notes: Defines source-of-truth drift and Git drift as primary freshness checks, defaults `takeover-pack/` to gitignore, 7-day soft warning threshold.
+
+### [Archived] EB-005 Tech-Stack-Specific Starter Skills
+
+- Original status: `planned`
+- Adopted version: 0.21.0
+- Implementation: `skills/laravel-filament-takeover/SKILL.md`, plus skill indexes and manifest updates
+- Notes: The first stack-specific skill is intentionally narrow and evidence-driven. It proves the pattern on Laravel + Filament before adding more framework-specific takeover skills.
 
 ## Usage Rules
 

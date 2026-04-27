@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026-04-28 (0.21.1)
+
+- Rewrote and cleaned the Chinese entry manuals `README.zh-CN.md`, `QUICK_START.zh-CN.md`, and `QUICK_REFERENCE.zh-CN.md` to remove visible old-encoding corruption.
+- Rewrote and cleaned the Chinese skills/index/version chain in `SKILLS_USAGE.zh-CN.md`, `FILES.zh-CN.md`, `VERSION.zh-CN.md`, and `CHANGELOG.zh-CN.md`.
+- Synced `VERSION.md`, `PACKAGE_MANIFEST.json`, and `PACKAGE_HASHES.json` for the Chinese documentation cleanup patch.
+
+## 2026-04-28 (0.21.0)
+
+- Added `skills/laravel-filament-takeover` as the first stack-specific takeover skill, covering Laravel entrypoints, Filament resource tracing, auth/policy checks, queue awareness, and migration safety.
+- Cleaned visible encoding noise in high-traffic English docs such as `README.md`, `QUICK_START.md`, and `FILES.md` so the package entry manuals are readable without manual cleanup.
+- Updated skill indexes, evolution docs, package manifest, and hashes to register the new capability.
+
+## 2026-04-27 (0.20.1)
+
+- Fixed `scripts/test-integration.ps1` and `.sh` so package QA and target-project readiness no longer share one ambiguous path.
+- Fixed integration test JSON mode so it emits parseable JSON without progress text.
+- Added English `QUICK_REFERENCE.md` and `SKILLS_USAGE.md` counterparts.
+- Registered `skill-quality-evaluator` in `skills/README.md`, file indexes, and package manifest.
+- Fixed project initialization to copy `templates/.env.example`, matching readiness expectations.
+- Hardened `scripts/refresh-takeover-pack.ps1` sensitive-content scanning: it now avoids interactive prompts, skips heavy/generated directories, and can fail explicitly with `-FailOnSensitiveContent`.
+- Reduced false-positive QA warnings: missing Bash is advisory unless `-RequireBash` is used, and bilingual section drift is advisory unless strict structure mode is enabled.
+- Refined `autonomous-coding-loop` and `frontend-ui-quality` skills to stay tool-agnostic and domain-sensitive.
+- Bumped package version to `0.20.1`.
+
 ## 2026-04-26 (0.20.0)
 
 - Added **`memory-augmented-coding` skill**: local-first memory management inspired by OpenChronicle. Includes supersede-not-delete history, structured frontmatter for docs, session-aware context logging, and optional MCP query interface.

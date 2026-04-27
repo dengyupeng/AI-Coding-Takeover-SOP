@@ -119,7 +119,48 @@ Session boundaries are auto-detected by:
 - App/task switch with no clear continuity
 - Max session length 2 hours (force flush)
 
-### 5. (Future) MCP Query Interface
+### 5. Hook Lifecycle Concepts (from claude-mem)
+
+These concepts are adapted from claude-mem's 5-lifecycle hook architecture. They describe ideal moments for memory capture and injection, adapted for the CodeBuddy / SOP context.
+
+#### The 5 Lifecycle Hooks
+
+| Hook | When It Fires | Memory Action |
+|------|---------------|---------------|
+| **SessionStart** | Agent session begins | Inject relevant memory from previous sessions (read `HANDOFF.md`, `progress.md`) |
+| **PreToolUse** | Before a tool call executes | Log intent (what tool, what for) — useful for replay/debug |
+| **PostToolUse** | After a tool call completes | Capture outcome (success/failure, output summary) |
+| **Summary** | Before session ends | Generate session summary, update `HANDOFF.md`, `WORK_REPORT.md` |
+| **SessionEnd** | Session terminates | Finalize memory, flush to disk, mark session closed |
+
+#### Mapping to SOP Files
+
+| Hook | SOP File | Action |
+|------|----------|--------|
+| SessionStart | `HANDOFF.md`, `progress.md` | Read to recover context |
+| PostToolUse | `progress.md` | Append outcome line (optional, for long sessions) |
+| Summary | `HANDOFF.md` | Write structured session block |
+| SessionEnd | `WORK_REPORT.md` | Update work report with session summary |
+
+#### Implementation Notes for CodeBuddy
+
+- CodeBuddy does not expose hook APIs like Claude Code. Use **file-based triggers** instead:
+  - Session start → read `HANDOFF.md` (already in SOP)
+  - Session end → ensure `HANDOFF.md` is written before exit (already in SOP)
+  - PostToolUse → optional: append to `progress.md` for long-running sessions
+- Future: If CodeBuddy adds hook support, map these concepts to the hook API.
+
+#### Persistent Storage Options (Reference)
+
+| Option | Pros | Cons |
+|--------|------|------|
+| Markdown files (current SOP) | Simple, git-tracked, human-readable | No semantic search |
+| SQLite (claude-mem approach) | Fast, queryable, structured | Requires DB setup |
+| Vector store (Chroma) | Semantic search across sessions | Heavy dependency, overkill for small projects |
+
+**Recommendation**: Stay with markdown for SOP. Consider SQLite for projects with >100 sessions.
+
+### 6. (Future) MCP Query Interface
 
 Reserved for future enhancement. When MCP integration is implemented, memory files in `docs/` can be exposed as an MCP resource/tool endpoint so that MCP-capable agents (Claude Code, Cursor, etc.) can query project memory programmatically.
 

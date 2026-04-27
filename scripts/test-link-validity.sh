@@ -14,7 +14,8 @@ Aliases:
 
 Description:
   Scans all .md files for Markdown internal links, resolves relative paths,
-  and verifies that linked target files exist.
+  and verifies that linked target files exist. Also checks path-like file
+  references wrapped in backticks such as `README.md` or `scripts/foo.ps1`.
   Skips external URLs (http/https/ftp/mailto) and pure anchor-only links (#).
 EOF
 }
@@ -82,11 +83,146 @@ fi
 package_root="$(cd "$package_root" && pwd -P)"
 
 total_files=0
-total_links=0
+total_markdown_links=0
+total_code_refs=0
 valid_links=0
 broken_links=0
 skipped_external=0
 skipped_anchors=0
+skipped_code_refs=0
+template_root="$package_root/templates"
+workspace_template_root="$template_root/workspace"
+declare -A basename_count
+declare -A basename_path
+
+while IFS= read -r -d '' pkg_file; do
+  leaf="$(basename "$pkg_file" | tr '[:upper:]' '[:lower:]')"
+  basename_count["$leaf"]=$(( ${basename_count["$leaf"]:-0} + 1 ))
+  basename_path["$leaf"]="$pkg_file"
+done < <(find "$package_root" -type f -print0 2>/dev/null)
+
+is_path_like_code_ref() {
+  local candidate="${1:-}"
+  candidate="${candidate#"${candidate%%[![:space:]]*}"}"
+  candidate="${candidate%"${candidate##*[![:space:]]}"}"
+  [[ -z "$candidate" ]] && return 1
+  [[ "$candidate" =~ [\<\>\*\{\}] ]] && return 1
+  [[ "$candidate" =~ ^(http|https|ftp|mailto): ]] && return 1
+  [[ "$candidate" =~ ^[-/]{1,2}[A-Za-z0-9] ]] && return 1
+  [[ "$candidate" =~ [[:space:]] ]] && return 1
+  [[ "$candidate" =~ ^\.[A-Za-z0-9.-]+$ ]] && return 1
+  [[ "$candidate" =~ \.(md|json|ps1|sh|yml|yaml|txt|env|xml|csv)/ ]] && return 1
+  case "$candidate" in
+    *.md|*.json|*.ps1|*.sh|*.yml|*.yaml|*.txt|*.env|*.xml|*.csv|*.schema.json|*.env.example) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+should_skip_code_ref() {
+  local candidate="${1:-}"
+  candidate="${candidate//\\//}"
+  [[ "$candidate" =~ ^takeover-pack/ ]] && return 0
+  [[ "$candidate" =~ (^|/)(TAKEOVER_BRIEF|TAKEOVER_MANIFEST)\.(md|json)$ ]] && return 0
+  [[ "$candidate" =~ (^|/)(PLAN|progress|tasks|workspace\.config)\.(md|json)$ ]] && return 0
+  return 1
+}
+
+resolve_code_ref() {
+  local candidate="${1:-}"
+  local file_dir="${2:-}"
+  local source_file="${3:-}"
+  candidate="${candidate%%#*}"
+  candidate="${candidate#./}"
+  candidate="${candidate//\\//}"
+  case "$candidate" in
+    AI-Coding-Takeover-SOP/*) candidate="${candidate#AI-Coding-Takeover-SOP/}" ;;
+  esac
+
+  if should_skip_code_ref "$candidate"; then
+    printf '%s\t%s\n' "skip" ""
+    return
+  fi
+
+  local option1=""
+  local option2=""
+  local option3=""
+  local option4=""
+  local option5=""
+  local candidate_leaf="$(basename "$candidate" | tr '[:upper:]' '[:lower:]')"
+  local has_slash=0
+  local is_skill_short_ref=0
+  local is_explicit_package_ref=0
+  local is_template_scoped_doc_ref=0
+  local is_unique_bare_ref=0
+  [[ "$candidate" == */* ]] && has_slash=1
+  [[ "$candidate" =~ ^[^/]+/SKILL\.md$ ]] && is_skill_short_ref=1
+  [[ "$candidate" =~ ^(scripts|skills|specification|templates|takeover-pack)/ ]] && is_explicit_package_ref=1
+  if [[ "$candidate" =~ ^docs/ ]] && ([[ "$source_file" == "$template_root"* ]] || [[ "$source_file" == "$workspace_template_root"* ]]); then
+    is_template_scoped_doc_ref=1
+  fi
+  if [[ "$candidate" != */* && "${basename_count["$candidate_leaf"]:-0}" -eq 1 ]]; then
+    is_unique_bare_ref=1
+  fi
+  if [[ "$candidate" = /* ]]; then
+    option1="$candidate"
+  else
+    if [[ "$has_slash" -eq 1 && "$is_explicit_package_ref" -eq 0 && "$is_template_scoped_doc_ref" -eq 0 && "$is_skill_short_ref" -eq 0 ]]; then
+      printf '%s\t%s\n' "skip" ""
+      return
+    fi
+    if [[ "$has_slash" -eq 0 && "$is_unique_bare_ref" -eq 0 ]]; then
+      printf '%s\t%s\n' "skip" ""
+      return
+    fi
+    option1="$file_dir/$candidate"
+    option2="$package_root/$candidate"
+    if [[ "$is_skill_short_ref" -eq 1 ]]; then
+      option5="$package_root/skills/$candidate"
+    fi
+    if [[ "$source_file" == "$template_root"* ]]; then
+      option3="$template_root/$candidate"
+    fi
+    if [[ "$source_file" == "$workspace_template_root"* ]]; then
+      option4="$workspace_template_root/$candidate"
+    fi
+    if [[ "$is_template_scoped_doc_ref" -eq 1 ]]; then
+      option3="${option3:-$template_root/$candidate}"
+      option4="${option4:-$workspace_template_root/$candidate}"
+    fi
+    if [[ -z "$option5" && "$candidate" != */* && "${basename_count["$candidate_leaf"]:-0}" -eq 1 ]]; then
+      option5="${basename_path["$candidate_leaf"]}"
+    fi
+  fi
+
+  option1="$(echo "$option1" | sed 's|/\./|/|g; s|//\+|/|g')"
+  option2="$(echo "$option2" | sed 's|/\./|/|g; s|//\+|/|g')"
+  option3="$(echo "$option3" | sed 's|/\./|/|g; s|//\+|/|g')"
+  option4="$(echo "$option4" | sed 's|/\./|/|g; s|//\+|/|g')"
+  option5="$(echo "$option5" | sed 's|/\./|/|g; s|//\+|/|g')"
+
+  if [[ -n "$option1" && -f "$option1" ]]; then
+    printf '%s\t%s\n' "1" "$option1"
+    return
+  fi
+  if [[ -n "$option2" && -f "$option2" ]]; then
+    printf '%s\t%s\n' "1" "$option2"
+    return
+  fi
+  if [[ -n "$option3" && -f "$option3" ]]; then
+    printf '%s\t%s\n' "1" "$option3"
+    return
+  fi
+  if [[ -n "$option4" && -f "$option4" ]]; then
+    printf '%s\t%s\n' "1" "$option4"
+    return
+  fi
+  if [[ -n "$option5" && -f "$option5" ]]; then
+    printf '%s\t%s\n' "1" "$option5"
+    return
+  fi
+
+  printf '%s\t%s\n' "0" "${option1:-${option2:-${option3:-${option4:-$option5}}}}"
+}
 
 add_result "info" "links" "scan-start" "Scanning .md files for internal links under $package_root" "" ""
 
@@ -132,7 +268,7 @@ while IFS= read -r -d '' f; do
         continue
       fi
 
-      ((total_links++))
+      ((total_markdown_links++))
 
       # Strip anchor
       cleaned_url="${link_url%%#*}"
@@ -222,7 +358,7 @@ while IFS= read -r -d '' f; do
         continue
       fi
 
-      ((total_links++))
+      ((total_markdown_links++))
       cleaned_url="${target_url%%#*}"
       [[ -z "$cleaned_url" ]] && { ((skipped_anchors++)); continue; }
 
@@ -256,6 +392,44 @@ while IFS= read -r -d '' f; do
     done <<< "$ref_links"
   fi
 
+  code_refs=$(echo "$content" | awk '{
+      s = $0
+      while (match(s, /`[^`\r\n]+`/)) {
+          m = substr(s, RSTART + 1, RLENGTH - 2)
+          print m
+          s = substr(s, RSTART + RLENGTH)
+      }
+  }')
+  if [[ -n "$code_refs" ]]; then
+    while IFS= read -r code_ref; do
+      [[ -z "$code_ref" ]] && continue
+      if ! is_path_like_code_ref "$code_ref"; then
+        ((skipped_code_refs++))
+        continue
+      fi
+
+      resolved_data="$(resolve_code_ref "$code_ref" "$file_dir" "$f")"
+      found="$(printf '%s' "$resolved_data" | cut -f1)"
+      resolved="$(printf '%s' "$resolved_data" | cut -f2-)"
+
+      if [[ "$found" == "skip" ]]; then
+        ((skipped_code_refs++))
+        continue
+      fi
+
+      ((total_code_refs++))
+
+      if [[ "$found" == "1" ]]; then
+        ((valid_links++))
+        [[ "$verbose" -eq 1 ]] && add_result "pass" "links" "valid-code-ref" "Valid code-formatted file reference: \`$code_ref\`" "$rel" ""
+      else
+        ((broken_links++))
+        resolved_rel="${resolved#$package_root/}"
+        add_result "error" "links" "broken-code-ref" "Broken code-formatted file reference: \`$code_ref\` -> $resolved_rel (not found)" "$rel" "Fix path or create the target file."
+      fi
+    done <<< "$code_refs"
+  fi
+
   ref_defs=""
 done < <(find "$package_root" -type f -name '*.md' -print0 2>/dev/null)
 
@@ -266,9 +440,9 @@ else status="pass"
 fi
 
 if [[ "$json_output" -eq 1 ]]; then
-  printf '{"target":"%s","status":"%s","summary":{"pass":%s,"warning":%s,"error":%s,"info":%s},"details":{"total_files_scanned":%s,"total_internal_links":%s,"valid_links":%s,"broken_links":%s,"skipped_external":%s,"skipped_anchor_only":%s},"results":[' \
+  printf '{"target":"%s","status":"%s","summary":{"pass":%s,"warning":%s,"error":%s,"info":%s},"details":{"total_files_scanned":%s,"total_internal_links":%s,"total_markdown_links":%s,"total_code_refs":%s,"valid_links":%s,"broken_links":%s,"skipped_external":%s,"skipped_anchor_only":%s,"skipped_code_refs":%s},"results":[' \
     "$(json_escape "$package_root")" "$status" "$pass_count" "$warning_count" "$error_count" "$info_count" \
-    "$total_files" "$total_links" "$valid_links" "$broken_links" "$skipped_external" "$skipped_anchors"
+    "$total_files" "$total_markdown_links" "$total_markdown_links" "$total_code_refs" "$valid_links" "$broken_links" "$skipped_external" "$skipped_anchors" "$skipped_code_refs"
   first=1
   for record in "${records[@]}"; do
     IFS='|' read -r level area item message path recommendation <<<"$record"
@@ -287,8 +461,8 @@ else
   echo "  Status: $status"
   echo "  Summary: $pass_count pass, $warning_count warning, $error_count error, $info_count info"
   echo "  Files scanned: $total_files"
-  echo "  Internal links: $total_links | Valid: $valid_links | Broken: $broken_links"
-  echo "  Skipped: $skipped_external external, $skipped_anchors anchor-only"
+  echo "  Markdown links: $total_markdown_links | Code refs: $total_code_refs | Valid: $valid_links | Broken: $broken_links"
+  echo "  Skipped: $skipped_external external, $skipped_anchors anchor-only, $skipped_code_refs non-path code refs"
   echo "=================================================="
   echo ""
 
@@ -301,10 +475,10 @@ else
       echo "  File: $path"
       [[ -n "$recommendation" ]] && echo "  Fix: $recommendation"
     done
-  elif [[ "$broken_links" -eq 0 && "$total_links" -gt 0 ]]; then
-    echo "All internal links are valid."
+  elif [[ "$broken_links" -eq 0 && ( "$total_markdown_links" -gt 0 || "$total_code_refs" -gt 0 ) ]]; then
+    echo "All internal links and code-formatted file references are valid."
   else
-    echo "No internal links found."
+    echo "No internal links or code-formatted file references found."
   fi
 fi
 

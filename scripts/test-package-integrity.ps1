@@ -1,6 +1,7 @@
 ﻿param(
     [string]$PackagePath,
     [switch]$FailOnWarning,
+    [switch]$RequireBash,
     [switch]$Json
 )
 
@@ -157,7 +158,7 @@ if ($Manifest -and (Test-PackagePath "PACKAGE_HASHES.json")) {
     }
 }
 
-foreach ($Script in @("scripts/init-agent-project.ps1", "scripts/init-agent-workspace.ps1", "scripts/test-workspace-readiness.ps1", "scripts/generate-takeover-pack.ps1", "scripts/refresh-takeover-pack.ps1", "scripts/test-takeover-pack-freshness.ps1", "scripts/test-takeover-readiness.ps1", "scripts/test-package-integrity.ps1", "scripts/update-package-hashes.ps1")) {
+foreach ($Script in @("scripts/init-agent-project.ps1", "scripts/init-agent-workspace.ps1", "scripts/test-workspace-readiness.ps1", "scripts/generate-takeover-pack.ps1", "scripts/refresh-takeover-pack.ps1", "scripts/test-takeover-pack-freshness.ps1", "scripts/test-takeover-readiness.ps1", "scripts/test-package-integrity.ps1", "scripts/update-package-hashes.ps1", "scripts/bump-version.ps1", "scripts/test-bilingual-sync.ps1", "scripts/test-link-validity.ps1", "scripts/test-integration.ps1")) {
     if (Test-PackagePath $Script) {
         try {
             $null = [scriptblock]::Create([System.IO.File]::ReadAllText((Join-Path $PackageRoot $Script), [System.Text.Encoding]::UTF8))
@@ -169,7 +170,7 @@ foreach ($Script in @("scripts/init-agent-project.ps1", "scripts/init-agent-work
 }
 
 $BashCommand = Get-Command bash -ErrorAction SilentlyContinue
-foreach ($Script in @("scripts/init-agent-project.sh", "scripts/init-agent-workspace.sh", "scripts/test-workspace-readiness.sh", "scripts/generate-takeover-pack.sh", "scripts/refresh-takeover-pack.sh", "scripts/test-takeover-pack-freshness.sh", "scripts/test-takeover-readiness.sh", "scripts/test-package-integrity.sh", "scripts/update-package-hashes.sh")) {
+foreach ($Script in @("scripts/init-agent-project.sh", "scripts/init-agent-workspace.sh", "scripts/test-workspace-readiness.sh", "scripts/generate-takeover-pack.sh", "scripts/refresh-takeover-pack.sh", "scripts/test-takeover-pack-freshness.sh", "scripts/test-takeover-readiness.sh", "scripts/test-package-integrity.sh", "scripts/update-package-hashes.sh", "scripts/bump-version.sh", "scripts/test-bilingual-sync.sh", "scripts/test-link-validity.sh", "scripts/test-integration.sh")) {
     if (Test-PackagePath $Script) {
         if ($BashCommand) {
             & bash -n (Join-Path $PackageRoot $Script)
@@ -179,7 +180,8 @@ foreach ($Script in @("scripts/init-agent-project.sh", "scripts/init-agent-works
                 Add-Result "error" "bash" $Script "Bash syntax check failed." $Script "Run bash -n and fix syntax."
             }
         } else {
-            Add-Result "warning" "bash" $Script "bash is not available; skipped Bash syntax check." $Script "Run bash -n on Linux/macOS before release."
+            $Level = if ($RequireBash) { "warning" } else { "info" }
+            Add-Result $Level "bash" $Script "bash is not available; skipped Bash syntax check." $Script "Run bash -n on Linux/macOS before release, or pass -RequireBash to make this a warning."
         }
     }
 }

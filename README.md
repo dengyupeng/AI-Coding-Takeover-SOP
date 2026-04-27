@@ -4,14 +4,15 @@ AI-Coding-Takeover-SOP is a reusable AI coding project takeover package.
 
 Copy this directory into a new or existing project when you want an AI coding agent to take over work in a controlled, recoverable, auditable way.
 
-Quick Start: `QUICK_START.md` / `QUICK_START.zh-CN.md` — get started in 5 minutes.
-中文介绍见 `INTRO.zh-CN.md`.
-中文 README 见 `README.zh-CN.md`.
-中文一页速查见 `QUICK_REFERENCE.zh-CN.md`.
-中文文件说明索引见 `FILES.zh-CN.md`.
-中文进化历史见 `EVOLUTION_HISTORY.zh-CN.md`.
-中文进化候选池见 `EVOLUTION_BACKLOG.zh-CN.md`.
-Package version record: `VERSION.md`.
+Quick Start: `QUICK_START.md` / `QUICK_START.zh-CN.md` - get started in 5 minutes.  
+One-page reference: `QUICK_REFERENCE.md` / `QUICK_REFERENCE.zh-CN.md`.  
+Skills guide: `SKILLS_USAGE.md` / `SKILLS_USAGE.zh-CN.md`.  
+Chinese introduction: `INTRO.zh-CN.md`.  
+Chinese README: `README.zh-CN.md`.  
+Chinese file index: `FILES.zh-CN.md`.  
+Chinese evolution history: `EVOLUTION_HISTORY.zh-CN.md`.  
+Chinese evolution backlog: `EVOLUTION_BACKLOG.zh-CN.md`.  
+Package version record: `VERSION.md`.  
 Chinese version record: `VERSION.zh-CN.md`.
 
 In one sentence: this package helps an AI coding agent take over a project through file-based context recovery, small verified tasks, Git-backed traceability, human-facing reports, and continuously evolving skills.
@@ -34,12 +35,14 @@ It gives a project:
 - A reusable subagent template for narrow, evidence-driven delegation.
 - Starter skills for browser verification, debugging, security, Git discipline, documentation decisions, and frontend UI quality.
 - Additional skills for autonomous coding loops and command allowlist safety.
-- A source document analysis pipeline that reads product/design documents, generates SPEC and PLAN with two human confirmation gates, then produces tasks.json for execution.
+- Skill quality evaluation and a tool-agnostic skills usage guide.
+- A source document analysis pipeline that reads product/design documents, generates SPEC and PLAN with two human confirmation gates, then produces `tasks.json` for execution.
 - A reusable command allowlist template for autonomous shell safety.
 - A multi-project workspace spec plus workspace-map and system-relation templates for independent repos and frontend/backend split systems.
 - A machine-readable `workspace.config.json` convention plus workspace readiness checks for multi-repo routing and repo-local Git identity expectations.
 - Generated takeover packs plus readiness-first refresh wrappers for model/editor switching so the next AI does not have to re-scan everything from scratch.
 - A workspace-initialization spec that keeps workspace-level setup separate from project-level setup.
+- A first stack-specific takeover skill for Laravel + Filament projects.
 - A self-improvement process so the package can evolve after real project use.
 
 ## Quick Start
@@ -130,13 +133,13 @@ Linux/macOS:
 bash ./AI-Coding-Takeover-SOP/scripts/update-package-hashes.sh --package-path ./AI-Coding-Takeover-SOP
 ```
 
-中文使用手册见 `USAGE.zh-CN.md`.
-中文一页速查见 `QUICK_REFERENCE.zh-CN.md`.
-中文场景化操作手册见 `PLAYBOOK.zh-CN.md`.
+Chinese usage manual: `USAGE.zh-CN.md`.  
+Chinese one-page reference: `QUICK_REFERENCE.zh-CN.md`.  
+Chinese scenario playbook: `PLAYBOOK.zh-CN.md`.
 
-第一次使用建议先看 `QUICK_REFERENCE.zh-CN.md`，再看 `USAGE.zh-CN.md` 的“最短路径速查”。
+For the shortest startup path, read `QUICK_REFERENCE.md` first, then `USAGE.md`.
 
-If the whole `AI-Coding-Takeover-SOP/` directory has already been copied into a project root, see `USAGE.zh-CN.md` section “已经把 SOP 包复制进项目根目录后，第一次怎么执行”.
+If the whole `AI-Coding-Takeover-SOP/` directory has already been copied into a project root, see `USAGE.md` for the first-run path from inside the project.
 
 Then start a new AI session in the target project and say:
 
@@ -150,10 +153,15 @@ Produce a takeover summary: current stage, git state, risks, blockers, and the s
 ```text
 AI-Coding-Takeover-SOP/
   README.md
+  QUICK_REFERENCE.md
   QUICK_REFERENCE.zh-CN.md
+  SKILLS_USAGE.md
+  SKILLS_USAGE.zh-CN.md
   SOP_AGENTS.md
   CHANGELOG.md
+  EVOLUTION_HISTORY.md
   EVOLUTION_HISTORY.zh-CN.md
+  EVOLUTION_BACKLOG.md
   EVOLUTION_BACKLOG.zh-CN.md
   EVOLUTION.md
   PROMPTS.md
@@ -161,10 +169,10 @@ AI-Coding-Takeover-SOP/
   PACKAGE_HASHES.json
   VERSION.md
   VERSION.zh-CN.md
-  specification/        -> reusable rules and SOPs
-  templates/            -> files copied into target projects and workspaces
-  scripts/              -> Windows/Linux project init, workspace init, takeover-pack generation, dry-run, readiness, integrity, and hash-update scripts
-  skills/               -> accumulated reusable skills and starter skills
+  specification/  -> reusable rules and SOPs
+  templates/      -> files copied into target projects and workspaces
+  scripts/        -> initialization, readiness, takeover-pack, integrity, and hash-update scripts
+  skills/         -> reusable and evolving takeover skills
 ```
 
 ## AGENTS File Layers
@@ -244,4 +252,3 @@ Update AI-Coding-Takeover-SOP when:
 - A project-specific solution becomes generally reusable.
 
 Follow `EVOLUTION.md` before changing this package.
-
