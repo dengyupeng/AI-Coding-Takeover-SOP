@@ -21,11 +21,22 @@ Add a skill when you have a repeatable process for:
 skills/
   skill-name/
     SKILL.md
-    scripts/
+    assets/
     references/
+    examples/
+    scripts/
+    LICENSE
 ```
 
 Use `_template/SKILL.md`.
+
+Notes:
+
+- `assets/` is for starter files, templates, fixtures, or reusable artifacts the skill expects the agent to read first.
+- `references/` is for checklists, research notes, and decision aids.
+- `examples/` is for concrete sample outputs when the workflow benefits from them.
+- `LICENSE` is required when vendoring or adapting upstream skill material with its own license terms.
+- Record upstream provenance in the skill frontmatter `origin` and keep the adapted bundle project-neutral.
 
 ## Current Skills
 

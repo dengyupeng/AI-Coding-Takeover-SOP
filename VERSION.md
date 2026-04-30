@@ -7,12 +7,12 @@ Use `CHANGELOG.md` for detailed change history. Use this file for release/versio
 ## Current Version
 
 ```text
-0.21.1
+0.26.3
 ```
 
-Status: Chinese documentation encoding cleanup patch
+Status: default entrypoint drift cleanup across docs and generated setup
 
-Release date: 2026-04-28
+Release date: 2026-04-30
 
 ## Versioning Rules
 
@@ -27,6 +27,121 @@ MAJOR.MINOR.PATCH
 - `PATCH`: Fixes, wording improvements, prompt improvements, small template adjustments, typo fixes.
 
 ## Release Records
+
+### 0.26.3 - 2026-04-30
+
+Default entrypoint drift cleanup across docs and generated setup.
+
+Includes:
+
+- Fixed top-level operator docs so the default path consistently points to `start-takeover` with short aliases instead of older bootstrap-style wording.
+- Fixed generated `TAKEOVER_SETUP.md` so it records the short `takeover.ps1` or `takeover.sh` command rather than the longer internal script path.
+- Updated manifest script examples so PowerShell and Bash examples match the current default operator flow.
+
+### 0.26.2 - 2026-04-30
+
+Aligned Bash short aliases with the Windows default entrypoint.
+
+Includes:
+
+- Added Bash `start-takeover.sh` short flags `-P`, `-T`, `-D`, and `-C`.
+- Added Bash preset aliases `existing`, `new`, and `docs` so the default Bash and PowerShell takeover commands now match semantically.
+- Updated first-read and quick-start docs to show Bash and PowerShell one-command takeover examples side by side.
+
+### 0.26.1 - 2026-04-30
+
+Short preset aliases and clarified Chinese operator docs.
+
+Includes:
+
+- Added short `start-takeover.ps1` aliases: `-P`, `-T`, `-D` plus preset values `existing`, `new`, and `docs`.
+- Repositioned Chinese entry manuals so `FIRST_README.zh-CN.md` stays the default operator bridge and longer split commands are documented as advanced-only usage.
+- Expanded `FIRST_README.zh-CN.md` with concrete directory-layout examples for single-project, project-local, multi-project, source-doc, and mixed-workspace scenarios.
+
+### 0.26.0 - 2026-04-30
+
+First-read bridge guide and 3-question wizard release.
+
+Includes:
+
+- Added `FIRST_README.md` and `FIRST_README.zh-CN.md` as the first operator-facing scenario, directory, and command guides.
+- Promoted `start-takeover` as the default visible operator path in entry manuals and demoted older split commands to advanced usage.
+- Tightened wizard positioning around the 3-question flow: scenario, target path, and source-doc path only when needed.
+
+### 0.25.0 - 2026-04-30
+
+One-command takeover bridge and wizard release.
+
+Includes:
+
+- Added `start-takeover.ps1` and `start-takeover.sh` as the default one-command takeover entrypoints.
+- Added interactive wizard behavior so `start-takeover` and `new-takeover-config` can ask a small set of questions when run without required parameters.
+- Updated the visible entry manuals so operators see the one-command bridge first, while the lower-level generator remains available for split workflows.
+
+### 0.24.0 - 2026-04-30
+
+Takeover bridge and config generator release.
+
+Includes:
+
+- Added preset-based config generators: `new-takeover-config.ps1` and `new-takeover-config.sh`.
+- Added package-root generator wrappers so operators can create `takeover.config.json` without hand-editing the template.
+- Elevated the takeover bridge in entry docs: `new-takeover-config` -> `takeover.config.json` -> `takeover.ps1` -> `TAKEOVER_SETUP.md`.
+
+### 0.23.1 - 2026-04-30
+
+Bootstrap entrypoint and placement guidance patch.
+
+Includes:
+
+- Added package-root `takeover.ps1` and `takeover.sh` wrappers so the common bootstrap command no longer needs the long `scripts/bootstrap-project-takeover.*` path.
+- Changed bootstrap scripts so `takeover.config.json` in the current directory is the default config path.
+- Updated the top-level manuals to document where the SOP package should live and where operators should run commands for single-project, project-local, multi-project, and mixed-workspace setups.
+
+### 0.23.0 - 2026-04-30
+
+Config-driven bootstrap takeover release.
+
+Includes:
+
+- Added `scripts/bootstrap-project-takeover.ps1` and `.sh` so operators can configure takeover once and bootstrap a project with one command.
+- Added `templates/takeover.config.example.json` as the config template for target path, scenario, Git fallback identity, source-doc path, and bootstrap behavior.
+- Added generated `TAKEOVER_SETUP.md` workflow so the first AI session can infer takeover type and constraints from project files instead of relying on a manual operator prompt.
+- Updated project templates, entry docs, and indexes to document the config-driven bootstrap path.
+- Repaired remaining high-traffic Chinese docs that were still unusable or outdated in the takeover entry chain.
+
+### 0.22.2 - 2026-04-30
+
+Chinese manual chain repair patch.
+
+Includes:
+
+- Rewrote `README.zh-CN.md` so the Chinese package entrypoint is readable again.
+- Rewrote `QUICK_START.zh-CN.md`, `QUICK_REFERENCE.zh-CN.md`, and `USAGE.zh-CN.md` to restore the Chinese manual chain after systemic encoding corruption.
+- Rewrote `VERSION.zh-CN.md` and `CHANGELOG.zh-CN.md` so the Chinese release records are usable again.
+- Synced `CHANGELOG.md`, `VERSION.md`, `PACKAGE_MANIFEST.json`, and package hashes for the patch release.
+
+### 0.22.1 - 2026-04-30
+
+File index sync and Chinese file index cleanup patch.
+
+Includes:
+
+- Rewrote `FILES.md` so the package index reflects the current package structure and new conventions.
+- Rewrote `FILES.zh-CN.md` to remove visible encoding corruption and restore Chinese file-index usability.
+- Synced `CHANGELOG.md`, `CHANGELOG.zh-CN.md`, `VERSION.md`, `VERSION.zh-CN.md`, `PACKAGE_MANIFEST.json`, and package hashes for the patch release.
+
+### 0.22.0 - 2026-04-30
+
+Change-spec and portable skill-bundle conventions release.
+
+Includes:
+
+- Added an optional `specs/current` plus `specs/change/<YYYYMMDD-scope>/spec.md` workflow to `specification/PROJECT_DOCS_SYSTEM.md`.
+- Extended `specification/SOURCE_DOCS_ANALYSIS.md` so large source-doc-driven work can materialize a scoped change spec without replacing canonical `docs/`.
+- Expanded `SKILLS_USAGE.md` and `skills/README.md` with portable skill bundle structure, support-material guidance, and vendored-skill provenance/license rules.
+- Updated `EVOLUTION.md` and `README.md` so external repositories are absorbed as reusable patterns with explicit provenance instead of being mirrored wholesale.
+- Synced `CHANGELOG.md`, `VERSION.md`, `PACKAGE_MANIFEST.json`, and package hashes for the release.
 
 ### 0.21.1 - 2026-04-28
 
@@ -581,7 +696,7 @@ Notes:
 
 ## Next Version Candidates
 
-Potential `0.22.0` improvements:
+Potential `0.23.0` improvements:
 
 - Add the next tech-stack-specific skill (e.g., Next.js, Vue, or Supabase).
 - Add built-in `tasks.schema.json` validation to readiness checks when a validator is available.

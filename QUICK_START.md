@@ -2,6 +2,8 @@
 
 Get an AI coding agent to take over your project in **5 minutes**.
 
+Read `FIRST_README.md` first if you want the scenario, directory, and command matrix before doing anything else.
+
 ## Prerequisites
 
 - PowerShell 5.1+ (Windows) or Bash 4+ (Linux/macOS)
@@ -14,6 +16,65 @@ Clone or download this repository to your workspace:
 
 ```bash
 git clone https://github.com/your-org/AI-Coding-Takeover-SOP.git
+```
+
+## Step 1A: Default One-Command Takeover
+
+If you want to start takeover in one command:
+
+```powershell
+.\AI-Coding-Takeover-SOP\start-takeover.ps1 -P existing -T C:\path\to\your-project
+```
+
+```bash
+bash ./AI-Coding-Takeover-SOP/start-takeover.sh -P existing -T ./your-project
+```
+
+This is the takeover bridge:
+
+```text
+start-takeover -> new-takeover-config -> takeover.config.json -> takeover.ps1 -> TAKEOVER_SETUP.md
+```
+
+This flow:
+
+- initializes the target project
+- optionally copies source docs into `docs/source/`
+- generates `TAKEOVER_SETUP.md` as the first scenario/config reading doc
+- runs readiness
+- refreshes takeover pack
+
+When your AI tool respects `AGENTS.md` startup reading, this path usually removes the need for a separate manual takeover prompt.
+
+Default behavior:
+
+- run from the current directory
+- default config path is `.\takeover.config.json`
+- actual target project still comes from `target_path` inside the config
+
+Useful presets:
+
+- `new` / `new_project`
+- `existing` / `existing_project`
+- `docs` / `source_docs_project`
+
+Interactive wizard:
+
+```powershell
+.\AI-Coding-Takeover-SOP\start-takeover.ps1
+```
+
+```bash
+bash ./AI-Coding-Takeover-SOP/start-takeover.sh
+```
+
+When run without parameters, it asks a small set of questions and then generates the config automatically before starting takeover.
+
+Advanced split path still exists, but it is no longer the default:
+
+```powershell
+.\AI-Coding-Takeover-SOP\new-takeover-config.ps1 -Preset existing_project -TargetPath C:\path\to\your-project
+.\AI-Coding-Takeover-SOP\takeover.ps1
 ```
 
 ## Step 2: Initialize Your Project

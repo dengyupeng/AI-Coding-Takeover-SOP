@@ -1,107 +1,150 @@
-# 源文档分析规范
+# Source Docs Analysis
 
-## 目的
+## Purpose
 
-定义 AI 从产品/设计文档自动生成 SPEC、PLAN 和 tasks.json 的规则和约束。
+This specification defines how AI should analyze product, design, or feature source documents and turn them into structured implementation planning outputs.
 
-## 源文档定义
+The default pipeline is:
 
-以下类型的文件可作为源文档：
-
-- 产品需求文档（PRD）
-- 产品说明书 / 产品规格
-- 功能设计文档
-- API 契约 / 接口设计
-- 用户故事集合
-- 线框图描述（文本形式）
-- 数据模型设计
-- 技术方案草案
-
-不支持的格式：二进制文件、图片、PDF 需先转换为 Markdown 或纯文本后放入。
-
-## 存放位置
-
-源文档统一存放在项目的 `docs/source/` 目录下。
-
-- `init-agent-project` 脚本的 `--source-docs PATH` 参数会将指定路径下的文件复制到 `docs/source/`。
-- 也可以手动将文件放入 `docs/source/`。
-- `docs/source/` 中的文件是只读输入，AI 不应修改原始源文档。
-- AI 生成的分析摘要写入 `docs/source/ANALYSIS_SUMMARY.md`，这是唯一允许 AI 在 `docs/source/` 中创建的文件。
-
-## 分析摘要格式
-
-`docs/source/ANALYSIS_SUMMARY.md` 必须包含：
-
-```markdown
-# 源文档分析摘要
-
-## 文档清单
-
-| 文件 | 类型 | 覆盖范围 | 遗漏/不足 |
-| --- | --- | --- | --- |
-
-## 关键提取
-
-- 项目目标：
-- 目标用户：
-- 核心功能需求：
-- 非功能需求：
-- 技术栈提及：
-- 约束条件：
-- 风险：
-
-## 文档间冲突
-
-- （如有冲突，逐条列出）
-
-## 开放问题
-
-- （源文档未覆盖但 SPEC 需要的信息）
+```text
+SOURCE DOCS -> ANALYSIS SUMMARY -> SPEC -> PLAN -> tasks.json
 ```
 
-## 核心规则
+## What Counts As Source Documents
 
-### 不得发明需求
+These may be treated as source documents:
 
-AI 生成的 SPEC 中每一条需求都必须能追溯到具体的源文档。如果 AI 认为某个需求是合理的但源文档未提及，必须在 Open Questions 中标注，而不是直接写入 SPEC。
+- PRDs
+- product specifications
+- feature design documents
+- API contracts
+- user story collections
+- text wireframes
+- data model notes
+- technical proposal drafts
 
-### 歧义必须标记
+Unsupported formats:
 
-源文档信息不足以填写 SPEC 某个字段时，使用 `[NEEDS CLARIFICATION: 原因]` 标记，不得用假设静默填充。
+- binary-only files
+- images without extracted text
+- PDFs that have not been converted to Markdown or plain text
 
-### 两阶段确认协议
+## Storage Location
 
-1. **SPEC Gate**: AI 完成 SPEC.md 草稿后，必须展示给人工确认。展示内容包括：
-   - SPEC 草稿全文
-   - 做出的假设列表
-   - 开放问题列表
-   - 文档间冲突（如有）
+Source documents should be stored under `docs/source/`.
 
-   人工可以：确认、修正、补充信息、或要求重新分析。AI 不得在未获确认的情况下进入 PLAN 阶段。
+- `init-agent-project` with `--source-docs` / `-SourceDocs` copies inputs into `docs/source/`
+- users may also place files there manually
+- files under `docs/source/` are read-only inputs
+- AI should not edit original source documents
+- AI may create `docs/source/ANALYSIS_SUMMARY.md` as the only analysis-side output in that folder
 
-2. **PLAN Gate**: AI 完成 PLAN.md 草稿后，必须展示给人工确认。展示内容包括：
-   - PLAN 草稿全文
-   - 任务拆分依据
-   - 实施顺序和理由
-   - 风险评估
+## Required Analysis Summary Format
 
-   人工可以：确认、调整任务粒度、修改优先级、或要求重新拆分。AI 不得在未获确认的情况下生成 tasks.json。
+`docs/source/ANALYSIS_SUMMARY.md` should include:
 
-### 任务粒度
+```markdown
+# Source Docs Analysis Summary
 
-遵循 `ENGINEERING_RULES.md` 的实施标准：
+## Document List
 
-- 每个任务应在单个 session 内可完成
-- 每个任务涉及的核心文件不超过约 5 个
-- 每个任务必须有可验证的验收标准
-- 优先垂直切片（端到端的小功能），而非水平分层
+| File | Type | Coverage | Gaps |
+| --- | --- | --- | --- |
 
-### 执行衔接
+## Key Extraction
 
-tasks.json 生成并提交后，AI 应提示用户：
+- Project goal:
+- Target users:
+- Core feature requirements:
+- Non-functional requirements:
+- Mentioned stack or platform constraints:
+- Business or process constraints:
+- Risks:
 
-- 使用 Long-Running Mode 提示词开始逐任务执行
-- 或切换到 `autonomous-coding-loop` skill 进行自动执行
-- 或手动逐个触发任务
+## Cross-Document Conflicts
 
-skill 本身只负责分析和生成，不负责执行。
+- List explicit conflicts, if any
+
+## Open Questions
+
+- List information required by SPEC but not supplied by the source docs
+```
+
+## Core Rules
+
+### Do Not Invent Requirements
+
+Every requirement placed into SPEC must trace back to source documents.
+
+If the AI believes a requirement is reasonable but the source documents do not actually state it, put it under Open Questions instead of silently adding it to SPEC.
+
+### Mark Unclear Fields Explicitly
+
+When the source documents do not contain enough information to fill a SPEC field, write:
+
+```text
+[NEEDS CLARIFICATION: reason]
+```
+
+Do not fill gaps with silent assumptions.
+
+### Two Confirmation Gates
+
+1. **SPEC Gate**
+   The AI drafts `SPEC.md` and then stops for human confirmation.
+
+   The review package must include:
+
+   - the full SPEC draft
+   - explicit assumptions
+   - open questions
+   - source-document conflicts, if any
+
+   The AI may proceed only after confirmation or correction.
+
+2. **PLAN Gate**
+   After SPEC is approved, the AI drafts `PLAN.md` and then stops again for human confirmation.
+
+   The review package must include:
+
+   - the full PLAN draft
+   - task breakdown logic
+   - execution order and rationale
+   - risk assessment
+
+   The AI may generate `tasks.json` only after PLAN is approved.
+
+## Task Granularity
+
+Follow `ENGINEERING_RULES.md`:
+
+- each task should fit within one session
+- each task should touch a bounded working set
+- each task should have verifiable acceptance criteria
+- prefer thin vertical slices over broad layer-by-layer decomposition
+
+## Execution Handoff
+
+After `tasks.json` is generated, the AI should suggest one of these paths:
+
+- use long-running mode to execute tasks one by one
+- switch to the `autonomous-coding-loop` skill
+- trigger the tasks manually one at a time
+
+This specification covers analysis and planning output, not execution behavior.
+
+## Optional Large-Change Output
+
+If the approved work is large enough to span multiple implementation waves, the AI may also materialize a scoped change spec at:
+
+```text
+specs/change/YYYYMMDD-scope-name/spec.md
+```
+
+Use this only when the change needs deeper research, design rationale, file lists, or staged verification beyond what fits cleanly in `PLAN.md` and `tasks.json`.
+
+Rules:
+
+- `docs/03-08` remains the durable project-wide record
+- `specs/change/.../spec.md` is a scoped working spec for one large change, not a replacement for the project docs system
+- after implementation, push stable outcomes back into the canonical `docs/` files

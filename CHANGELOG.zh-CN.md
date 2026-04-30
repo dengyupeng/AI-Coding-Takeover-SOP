@@ -1,33 +1,37 @@
 # 变更记录
 
-## 2026-04-28 (0.21.1)
+## 2026-04-30 (0.26.3)
 
-- 重写并清洗中文入口文档：`README.zh-CN.md`、`QUICK_START.zh-CN.md`、`QUICK_REFERENCE.zh-CN.md`
-- 重写并清洗中文索引与版本链：`SKILLS_USAGE.zh-CN.md`、`FILES.zh-CN.md`、`VERSION.zh-CN.md`、`CHANGELOG.zh-CN.md`
-- 同步更新英文 `CHANGELOG.md`、`VERSION.md`、`PACKAGE_MANIFEST.json` 和 `PACKAGE_HASHES.json`
+- Fixed top-level docs that still showed older bootstrap wording or longer default commands after `start-takeover` became the primary operator path.
+- Fixed generated `TAKEOVER_SETUP.md` to record the short `takeover.ps1` / `takeover.sh` command instead of the longer internal bootstrap script path.
+- Updated manifest script examples so Windows and Bash defaults now align with the current short-alias entry flow.
 
-## 2026-04-28 (0.21.0)
+## 2026-04-30 (0.26.2)
 
-- 新增 `skills/laravel-filament-takeover`，作为第一个栈专项接管 Skill
-- 清理高频英文入口文档中的可见编码噪音
-- 更新 Skill 索引、演进文档、manifest 和哈希
+- Added Bash `start-takeover.sh` short flags `-P`, `-T`, `-D`, and `-C`.
+- Added Bash preset aliases `existing`, `new`, and `docs` so the default Bash and PowerShell one-command takeover paths now match.
+- Updated first-read and quick-start docs to show Bash and PowerShell entry examples side by side.
 
-## 2026-04-27 (0.20.1)
+## 2026-04-30 (0.26.1)
 
-- 修复 `scripts/test-integration.ps1` 和 `.sh`，让包 QA 与目标项目 readiness 不再混用同一路径
-- 修复集成测试 JSON 模式，确保输出可直接解析的纯 JSON
-- 新增英文 `QUICK_REFERENCE.md` 和 `SKILLS_USAGE.md`
-- 修复项目初始化时复制 `templates/.env.example`
-- 加固 `scripts/refresh-takeover-pack.ps1` 的敏感内容扫描
-- 降低 Bash 缺失与中英结构差异带来的 QA 误报
+- Added short `start-takeover.ps1` aliases: `-P`, `-T`, `-D`, plus preset values `existing`, `new`, and `docs`.
+- Reworked the Chinese entry-manual chain so the short one-command path stays visible first and longer split-flow commands are now clearly advanced-only.
+- Expanded `FIRST_README.zh-CN.md` with concrete placement and command examples for single-project, project-local, multi-project, source-doc, and mixed-workspace setups.
 
-## 2026-04-26 (0.20.0)
+## 2026-04-30 (0.26.0)
 
-- 新增 `memory-augmented-coding` Skill
-- 更新 `documentation-and-decision-records`，支持 supersede-not-delete 决策历史
-- 更新 `HANDOFF.md` 模板，加入结构化 frontmatter 和 session log
+- Added `FIRST_README.md` and `FIRST_README.zh-CN.md`.
+- Made `start-takeover` the default visible operator path.
+- Tightened the wizard around the 3-question flow.
 
-## 说明
+## 2026-04-30 (0.25.0)
 
-- `CHANGELOG.zh-CN.md` 现在只保留干净、可维护的中文版本块记录
-- 更细的历史演进背景请看 `VERSION.zh-CN.md`、`EVOLUTION_HISTORY.zh-CN.md` 和 Git 历史
+- Added `start-takeover.ps1` and `start-takeover.sh`.
+- Added interactive wizard behavior for config generation.
+- Promoted the one-command takeover bridge as the default visible operator path.
+
+## 2026-04-30 (0.24.0)
+
+- Added `new-takeover-config.ps1` and `new-takeover-config.sh`.
+- Added takeover bridge guidance to the visible entry manuals.
+- Reduced manual editing of `takeover.config.json`.

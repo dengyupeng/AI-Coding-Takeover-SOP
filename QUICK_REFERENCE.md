@@ -6,6 +6,7 @@ Use this page when you need the fastest path through initialization, readiness c
 
 | Scenario | Use |
 | --- | --- |
+| Config-first takeover bridge | Run `start-takeover`, let it generate `takeover.config.json`, then let AI read `TAKEOVER_SETUP.md` automatically. |
 | New project | Initialize project files, optionally copy the SOP package and initialize Git. |
 | Existing project | Add takeover files, read project docs, and produce a takeover summary before editing. |
 | Multi-repo workspace | Initialize workspace routing and use `workspace.config.json`. |
@@ -13,6 +14,47 @@ Use this page when you need the fastest path through initialization, readiness c
 | Long-running work | Use `tasks.json`, `progress.md`, `HANDOFF.md`, Git, and verification evidence. |
 
 ## 1. Initialization Commands
+
+Default one-command takeover:
+
+```powershell
+.\AI-Coding-Takeover-SOP\start-takeover.ps1 -P existing -T E:\2026\Code\your-project
+```
+
+```bash
+bash ./AI-Coding-Takeover-SOP/start-takeover.sh -P existing -T ./your-project
+```
+
+Bridge:
+
+```text
+start-takeover -> new-takeover-config -> takeover.config.json -> takeover.ps1 -> TAKEOVER_SETUP.md
+```
+
+Wizard:
+
+```powershell
+.\AI-Coding-Takeover-SOP\start-takeover.ps1
+```
+
+```bash
+bash ./AI-Coding-Takeover-SOP/start-takeover.sh
+```
+
+Advanced split path:
+
+```powershell
+.\AI-Coding-Takeover-SOP\new-takeover-config.ps1 -Preset existing_project -TargetPath E:\2026\Code\your-project
+.\AI-Coding-Takeover-SOP\takeover.ps1
+```
+
+Placement shorthand:
+
+| Situation | Run from | Command |
+| --- | --- | --- |
+| Workspace root, single project | workspace root | `.\AI-Coding-Takeover-SOP\start-takeover.ps1 -P existing -T E:\2026\Code\your-project` |
+| Project root, package copied in | project root | `.\AI-Coding-Takeover-SOP\start-takeover.ps1 -P existing -T .` |
+| Workspace root, named config | workspace root | `.\AI-Coding-Takeover-SOP\start-takeover.ps1 -P existing -T E:\2026\Code\api -ConfigPath .\configs\api.takeover.json` |
 
 Windows / PowerShell:
 

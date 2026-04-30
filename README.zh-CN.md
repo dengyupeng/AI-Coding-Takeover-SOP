@@ -1,178 +1,145 @@
 # AI-Coding-Takeover-SOP
 
-`AI-Coding-Takeover-SOP` 是一套可复用的 **AI 编码项目接管 SOP 包**。
+`AI-Coding-Takeover-SOP` 是一套可复用的 AI 编码项目接管包。
 
-当你希望 AI 接手一个新项目、旧项目、半途项目，或者需要在 Codex、Gemini、Claude Code 等不同模型/工具之间切换时，可以把这套 SOP 放进项目，让 AI 按统一流程恢复上下文、拆任务、写代码、验证、记录、提交和交接。
+它的目标不是只让 AI “会写代码”，而是让 AI 能通过文件和 Git 稳定接管项目，在多轮会话、模型切换、半途接手和长任务场景里持续工作。
 
-快速入口：
+## 先看哪里
 
-- `QUICK_START.zh-CN.md`：5 分钟快速上手
-- `QUICK_REFERENCE.zh-CN.md`：一页速查
-- `SKILLS_USAGE.zh-CN.md`：Skills 使用手册
-- `INTRO.zh-CN.md`：完整介绍
-- `FILES.zh-CN.md`：文件索引
-- `VERSION.zh-CN.md`：版本记录
-- `CHANGELOG.zh-CN.md`：变更记录
+- 第一阅读：`FIRST_README.zh-CN.md`
+- 快速开始：`QUICK_START.zh-CN.md`
+- 一页速查：`QUICK_REFERENCE.zh-CN.md`
+- 使用手册：`USAGE.zh-CN.md`
+- 场景手册：`PLAYBOOK.zh-CN.md`
+- Skills 说明：`SKILLS_USAGE.zh-CN.md`
 
-如果需要英文文档，对应入口为：
+默认用户路径是：
 
-- `README.md`
-- `QUICK_START.md`
-- `QUICK_REFERENCE.md`
-- `SKILLS_USAGE.md`
-- `VERSION.md`
-- `CHANGELOG.md`
-
-## 一句话说明
-
-这套包让 AI 从“会写代码”升级为“能接管项目、恢复上下文、执行小任务、验证结果、记录状态、提交 Git、支持换模型继续干活”的工程化协作系统。
-
-## 它解决的问题
-
-- 新 AI session 没有上下文
-- 换模型后不知道项目做到哪里
-- 中途接手旧项目时容易乱改代码
-- AI 写完代码不更新文档、不做工作汇报
-- 长时间运行后任务状态丢失
-- 多个 AI 工具接力时互相覆盖
-- 缺少统一的 Git、handoff、progress、report 规范
-- 单一 `HANDOFF.md` 难以覆盖 QA 打回、升级、事故和阶段门禁等交接场景
-- 缺少明确的权限边界、安全检查、验收门禁和人工介入条件
-- 缺少适合长时间自动编码的 harness 规则，以及命令 allowlist 模板和测试思路
-- 有产品/设计文档却不知道怎么让 AI 自动分析、规划任务并经人工确认后执行
-- 一个工作区里同时有多个独立项目、前后端分仓项目时，AI 容易混淆边界
-- AI 容易一次性读满所有文档，导致上下文浪费、重点丢失，甚至把敏感信息写进长期记录
-- 模型或编辑器切换时，新的 AI 往往还要从头重扫工作区和项目文档
-
-## 推荐先读
-
-首次使用建议按这个顺序：
-
-1. `QUICK_REFERENCE.zh-CN.md`
-2. `QUICK_START.zh-CN.md`
-3. `USAGE.zh-CN.md`
-4. `PLAYBOOK.zh-CN.md`
-5. `FILES.zh-CN.md`
-
-如果你要维护这套 SOP 包本身，再加读：
-
-1. `SOP_AGENTS.zh-CN.md`
-2. `EVOLUTION.zh-CN.md`
-3. `EVOLUTION_HISTORY.zh-CN.md`
-4. `EVOLUTION_BACKLOG.zh-CN.md`
-
-## 快速开始
-
-从父工作区初始化一个项目：
-
-```powershell
-.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project
+```text
+FIRST_README.zh-CN.md -> start-takeover.ps1 / start-takeover.sh
 ```
 
-初始化前预览会创建和跳过哪些文件：
+## 默认接管桥梁
 
-```powershell
-.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit -DryRun
+现在的默认桥梁是：
+
+```text
+start-takeover
+  -> new-takeover-config
+  -> takeover.config.json
+  -> takeover.ps1
+  -> TAKEOVER_SETUP.md
 ```
 
-把完整 SOP 包也复制进项目：
+这条路径的含义是：
+
+1. 先生成或补全配置
+2. 再按配置执行接管
+3. 在目标项目里写入 `TAKEOVER_SETUP.md`
+4. 跑 readiness
+5. 刷新 takeover pack
+
+如果 AI 工具遵守 `AGENTS.md` 启动读取规则，通常不需要你再额外手输一段“请先接管项目”。
+
+## 默认命令
+
+PowerShell：
 
 ```powershell
-.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage
+.\AI-Coding-Takeover-SOP\start-takeover.ps1 -P existing -T E:\2026\Code\your-project
 ```
 
-同时初始化 Git：
-
-```powershell
-.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit
-```
-
-带产品/设计文档初始化：
-
-```powershell
-.\AI-Coding-Takeover-SOP\scripts\init-agent-project.ps1 -TargetPath E:\2026\Code\your-project -CopyPackage -InitGit -SourceDocs C:\path\to\design-docs
-```
-
-检查项目是否已具备 AI 接管条件：
-
-```powershell
-.\AI-Coding-Takeover-SOP\scripts\test-takeover-readiness.ps1 -TargetPath E:\2026\Code\your-project
-```
-
-Linux/macOS 使用 Bash：
+Bash：
 
 ```bash
-bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project --copy-package --init-git --dry-run
-bash ./AI-Coding-Takeover-SOP/scripts/init-agent-project.sh --target-path ./your-project --copy-package --init-git
-bash ./AI-Coding-Takeover-SOP/scripts/test-takeover-readiness.sh --target-path ./your-project
+bash ./AI-Coding-Takeover-SOP/start-takeover.sh -P existing -T ./your-project
 ```
 
-## 工作区模式
+如果不想写参数，就直接运行：
 
-如果你要管理多个相关项目，例如前端 + 后端：
+PowerShell：
 
 ```powershell
-.\AI-Coding-Takeover-SOP\scripts\init-agent-workspace.ps1 -WorkspacePath E:\2026\Code -WorkspaceMode multi_project_systems -CreateWorkspaceAgents -CreateSystemsDir
+.\AI-Coding-Takeover-SOP\start-takeover.ps1
 ```
 
-检查工作区路由是否健康：
+Bash：
 
-```powershell
-.\AI-Coding-Takeover-SOP\scripts\test-workspace-readiness.ps1 -WorkspacePath E:\2026\Code
+```bash
+bash ./AI-Coding-Takeover-SOP/start-takeover.sh
 ```
 
-## 切换模型前的推荐动作
+向导默认只问 3 个问题：
 
-在切换模型或编辑器前，先刷新接管包：
+1. 场景
+2. 项目路径
+3. 源文档路径，仅在 `docs` 场景出现
 
-```powershell
-.\AI-Coding-Takeover-SOP\scripts\refresh-takeover-pack.ps1 -TargetPath E:\2026\Code\your-project -Trigger model_switch
+## `start-takeover` 和 `takeover` 的区别
+
+它们不是重复关系。
+
+- `start-takeover.ps1` / `.sh`：默认入口。负责“先生成配置，再执行接管”。
+- `takeover.ps1` / `.sh`：低层入口。只负责“按已有配置执行接管”。
+
+也就是说：
+
+```text
+start-takeover = 生成配置 + takeover
+takeover       = 只执行 takeover.config.json
 ```
 
-如果要先判断现有接管包是否过期：
+所以：
 
-```powershell
-.\AI-Coding-Takeover-SOP\scripts\test-takeover-pack-freshness.ps1 -TargetPath E:\2026\Code\your-project
-```
+- 普通用户先用 `start-takeover`
+- 高级用户、自动化脚本、拆分流程才直接用 `takeover`
 
-## 这套包包含什么
+## 这个包解决什么问题
+
+- AI 新开会话后没有上下文
+- 中途接手旧项目时容易误改
+- 模型或工具切换后状态丢失
+- AI 只改代码，不更新 handoff / progress / changelog
+- 多项目工作区边界混乱
+- 有源文档，但缺少稳定的 `source docs -> SPEC -> PLAN -> tasks` 落地路径
+
+## 主要能力
 
 - 项目级 `AGENTS.md` 入口
-- 工作区 / 项目 / 系统 三层接管模型
 - 标准 `docs/00-10` 文档体系
-- 文件化 handoff 和进度恢复
-- QA、升级、阶段门禁、事故交接模板
-- 分层上下文读取规则
-- 长时间运行 agent 的任务状态管理
-- Git 初始化和提交规范
-- 面向人的工作报告
-- 权限边界、安全检查、验收门禁和人工介入规则
-- 本地 `skills/` 目录，用于沉淀项目无关的可复用工作流
-- 子代理模板和技能评估能力
-- 源文档分析流程：从产品/设计文档生成 SPEC、PLAN、`tasks.json`
-- 命令 allowlist 模板
-- 多项目工作区和系统关系模板
-- `workspace.config.json` 机器可读约定
-- 接管包生成、刷新和新鲜度检查
-- 第一个栈专项 skill：Laravel + Filament 接管流程
+- `TAKEOVER_SETUP.md` 首读场景文档
+- readiness / integrity / freshness 检查
+- takeover pack 生成与刷新
+- 单项目 / 多项目 / 混合工作区支持
+- `skills/` 可积累项目接管能力
+- 源文档分析流程：`docs/source/` -> `SPEC` -> `PLAN` -> `tasks.json`
 
-## 核心规则
+## 低层命令还有没有用
 
-不要依赖对话记忆。
+还有用，但不再是默认入口。
 
-重要状态必须写进：
+典型场景：
 
-- `HANDOFF.md`
-- `WORK_REPORT.md`
-- `docs/06_PROGRESS.md`
-- `docs/07_CHANGELOG.md`
-- `docs/08_TECH_NOTES.md`
-- `tasks.json`
-- `progress.md`
-- Git 提交
+- 你想先生成人工检查过的 `takeover.config.json`
+- 你想把“生成配置”和“执行接管”拆成两个阶段
+- 你想在自动化脚本里单独调用接管执行器
 
-## 文档会演进
+对应命令：
 
-这套包里的所有文档都是活文档。
+```powershell
+.\AI-Coding-Takeover-SOP\new-takeover-config.ps1
+.\AI-Coding-Takeover-SOP\takeover.ps1
+```
 
-当真实项目暴露出更好的工作流、更安全的边界、更清晰的模板或新的可复用 skill 时，就应该更新这套包，而不是把它当作冻结规范。
+```bash
+bash ./AI-Coding-Takeover-SOP/new-takeover-config.sh
+bash ./AI-Coding-Takeover-SOP/takeover.sh
+```
+
+## 继续阅读
+
+- `FIRST_README.zh-CN.md`：看场景、放置目录、执行目录、默认命令
+- `QUICK_REFERENCE.zh-CN.md`：回头查命令
+- `USAGE.zh-CN.md`：看高级流程
+- `FILES.zh-CN.md`：查文件索引
+- `VERSION.zh-CN.md` / `CHANGELOG.zh-CN.md`：看版本和变更

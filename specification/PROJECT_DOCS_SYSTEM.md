@@ -1,36 +1,38 @@
 # Project Docs System
 
-这份规范用于项目级 `docs/` 文档体系。它解决的问题是：让 AI 每次进入一个项目时，读固定入口、固定索引、固定进度，而不是随机扫描过期文档或 vendor 目录。
+This specification defines the project-level documentation system under `docs/`.
 
-上下文读取顺序和深度控制，进一步遵守 `CONTEXT_RETRIEVAL.md`。
+Its purpose is to give every AI session a fixed entrypoint, fixed status records, and a controlled read order so agents do not start by randomly scanning stale folders, historical notes, or vendor trees.
 
-## 1. 适用场景
+Context read order and depth control are further constrained by `CONTEXT_RETRIEVAL.md`.
 
-使用本规范：
+## 1. When To Use This
 
-- 项目已有多份 PRD、技术方案、进度、变更记录。
-- 多个 AI 工具或多轮会话需要共享上下文。
-- 旧文档目录和新文档目录并存，需要确定唯一标准来源。
-- 项目长期迭代，需要记录技术决策和历史风险。
+Use this system when:
 
-## 2. 推荐目录
+- a project already has multiple PRDs, technical notes, or progress records
+- more than one AI tool or more than one session needs to share context
+- old and new document directories coexist and one source of truth must be declared
+- the project will iterate long enough to need decision history and change tracking
+
+## 2. Recommended Core Directory
 
 ```text
 docs/
-  00_AI_WORKBOOK.md       -> AI 必读入口和启动流程
-  01_PRODUCT_SPEC.md      -> 产品定位、品牌、核心机制
-  02_REQUIREMENTS.md      -> 当前需求和 PRD 索引
-  03_TECH_DESIGN.md       -> 技术架构和模块边界
-  04_API_SPEC.md          -> API/工具接口索引
-  05_DATA_MODEL.md        -> 数据模型索引
-  06_PROGRESS.md          -> 当前进度、待办、阻塞
-  07_CHANGELOG.md         -> 最近变更
-  08_TECH_NOTES.md        -> 技术决策、问题记录、风险
-  09_DEPLOY_GUIDE.md      -> 部署说明
-  10_GIT_WORKFLOW.md      -> 分支与提交规范
+  00_AI_WORKBOOK.md       -> AI startup entrypoint and required read order
+  01_PRODUCT_SPEC.md      -> product positioning, brand, and product boundaries
+  02_REQUIREMENTS.md      -> active requirements and PRD index
+  03_TECH_DESIGN.md       -> architecture and module boundaries
+  04_API_SPEC.md          -> API and tool contracts
+  05_DATA_MODEL.md        -> data model index
+  06_PROGRESS.md          -> current progress, blockers, next steps
+  07_CHANGELOG.md         -> recent user-visible or behavior-relevant changes
+  08_TECH_NOTES.md        -> decisions, compatibility notes, risks
+  09_DEPLOY_GUIDE.md      -> deployment and environment operations
+  10_GIT_WORKFLOW.md      -> branch, commit, and release rules
 ```
 
-深度文档从 `11_` 开始编号，例如：
+Deep documents start at `11_`, for example:
 
 ```text
 11_PRODUCT_SYSTEM_PRD.md
@@ -43,11 +45,41 @@ docs/
 18_DOCS_MIGRATION_MAP.md
 ```
 
-## 3. AI Session 启动流程
+## 2.1 Optional Change-Spec Track
 
-如果项目存在 `docs/00_AI_WORKBOOK.md`，每次新会话必须先读它。
+For change-heavy repositories, architecture programs, or large multi-step refactors, add an optional `specs/` tree beside `docs/`:
 
-默认读取顺序：
+```text
+specs/
+  current/
+    status.md
+    architecture-boundaries.md
+    roadmap.md
+  change/
+    YYYYMMDD-scope-name/
+      spec.md
+```
+
+Use it for:
+
+- multi-step architectural changes
+- maintainability programs or migration waves
+- work that needs deeper research and design than `docs/06_PROGRESS.md` should hold
+- cases where "current state" and "proposed change" should stay visibly separate
+
+Rules:
+
+- `docs/00-10` remains the project startup and operating source of truth.
+- `specs/current/` is optional and records current-state design facts that are too detailed or too fast-moving for the core `docs/` set.
+- `specs/change/<id>/spec.md` is optional and scoped to one change program or implementation wave.
+- After implementation, promote durable outcomes back into `docs/03_TECH_DESIGN.md`, `docs/04_API_SPEC.md`, `docs/05_DATA_MODEL.md`, `docs/06_PROGRESS.md`, and `docs/08_TECH_NOTES.md` as appropriate.
+- Do not let `specs/change/` become a graveyard of stale proposals. Mark status clearly and archive or supersede old change specs.
+
+## 3. AI Session Startup Flow
+
+If `docs/00_AI_WORKBOOK.md` exists, every new session must read it first.
+
+Default read order:
 
 1. `docs/00_AI_WORKBOOK.md`
 2. `docs/01_PRODUCT_SPEC.md`
@@ -56,217 +88,220 @@ docs/
 5. `docs/04_API_SPEC.md`
 6. `docs/05_DATA_MODEL.md`
 7. `docs/06_PROGRESS.md`
-8. `docs/07_CHANGELOG.md` 最近 5 条
+8. `docs/07_CHANGELOG.md` latest entries
 9. `docs/08_TECH_NOTES.md`
 
-深度文档只在任务相关时读取。不要为了“多了解”一次性加载所有大文档。
+Deep documents should be read only when they are relevant to the task. Do not load every large document just to "know more."
 
-推荐做法：
+If `specs/current/` exists and the task is architectural, migration-heavy, or tied to an active change program, read the relevant `specs/current/*` file and matching `specs/change/<id>/spec.md` after the normal `docs/00-08` startup path.
 
-- 先读索引和摘要
-- 再读当前任务相关文档
-- 最后才读历史深文档
+Recommended reading discipline:
 
-启动后必须汇报：
+- read indexes and summaries first
+- then read the documents directly related to the current task
+- only then read historical deep documents
 
-- 项目当前阶段。
-- 最近完成的功能或变更。
-- 当前待办或建议下一步。
-- 是否存在阻塞或高风险事项。
+After startup, the AI should report:
 
-## 4. 首次建项流程
+- current project stage
+- most recently completed feature or change
+- current recommended next step
+- blockers or high-risk items, if any
 
-首次建立项目，或把旧项目纳入 AI 协作体系时，按以下顺序执行：
+## 4. First-Time Project Setup Flow
 
-1. 创建或整理 `docs/` 目录。
-2. 编写 `docs/00_AI_WORKBOOK.md`，明确项目专属启动流程、必读文档顺序、禁止事项和汇报格式。
-3. 编写或迁入 `docs/01_PRODUCT_SPEC.md` 与 `docs/02_REQUIREMENTS.md`。
-4. 编写或迁入 `docs/03_TECH_DESIGN.md`、`docs/04_API_SPEC.md`、`docs/05_DATA_MODEL.md`。
-5. 建立 `docs/06_PROGRESS.md`、`docs/07_CHANGELOG.md`、`docs/08_TECH_NOTES.md`。
-6. 建立 `docs/09_DEPLOY_GUIDE.md` 与 `docs/10_GIT_WORKFLOW.md`。
-7. 将完整 PRD、设计说明、测试账号、历史交接等深度资料归档到 `docs/11_*.md`。
-8. 如存在旧文档目录，建立 `docs/18_DOCS_MIGRATION_MAP.md`。
-9. 在项目 `README.md` 或根目录 `AGENTS.md` 标注：AI 请先阅读 `docs/00_AI_WORKBOOK.md`。
-10. 从下一次 session 开始，直接执行 `docs/00_AI_WORKBOOK.md`，不再反复读取通用 SOP。
+When creating a new project or bringing an old project into this system:
 
-## 5. 唯一标准上下文源
+1. Create or normalize the `docs/` directory.
+2. Write `docs/00_AI_WORKBOOK.md` with project-specific startup rules, read order, forbidden areas, and reporting format.
+3. Create or migrate `docs/01_PRODUCT_SPEC.md` and `docs/02_REQUIREMENTS.md`.
+4. Create or migrate `docs/03_TECH_DESIGN.md`, `docs/04_API_SPEC.md`, and `docs/05_DATA_MODEL.md`.
+5. Create `docs/06_PROGRESS.md`, `docs/07_CHANGELOG.md`, and `docs/08_TECH_NOTES.md`.
+6. Create `docs/09_DEPLOY_GUIDE.md` and `docs/10_GIT_WORKFLOW.md`.
+7. Archive full PRDs, design docs, test accounts, and historical handoff materials into `docs/11_*.md`.
+8. If legacy document directories exist, create `docs/18_DOCS_MIGRATION_MAP.md`.
+9. If the project has ongoing architecture programs or large refactor tracks, add optional `specs/current/` and `specs/change/`.
+10. In project `README.md` or root `AGENTS.md`, state that AI should read `docs/00_AI_WORKBOOK.md` first.
+11. From the next session onward, execute `docs/00_AI_WORKBOOK.md` directly instead of re-reading the general SOP.
 
-项目必须声明哪个目录是标准上下文源。
+## 5. Single Source Of Truth
 
-推荐规则：
+Each project must declare which directory is the standard context source.
 
-- `docs/` 是当前标准上下文源。
-- 旧目录只作为历史原件保留。
-- 如果 `docs/` 和旧目录内容冲突，以 `docs/` 为准。
-- 只有用户明确要求核对历史原件时，才读取旧目录。
+Recommended rule:
 
-迁移关系写入 `docs/18_DOCS_MIGRATION_MAP.md`。
+- `docs/` is the current source of truth
+- old directories are preserved only as historical originals
+- if `docs/` conflicts with an old directory, `docs/` wins
+- old directories are read only when the user explicitly asks to verify historical originals
 
-## 6. 文档更新规则
+Migration relationships belong in `docs/18_DOCS_MIGRATION_MAP.md`.
 
-每次完成代码、配置、数据库、文案、部署或重要调试后，按影响范围更新文档：
+## 6. Update Rules
 
-- 进度变化：更新 `docs/06_PROGRESS.md`。
-- 用户可见或行为变化：更新 `docs/07_CHANGELOG.md`。
-- 技术决策、风险、兼容策略：更新 `docs/08_TECH_NOTES.md`。
-- API 变化：更新 `docs/04_API_SPEC.md`。
-- 数据结构变化：更新 `docs/05_DATA_MODEL.md`。
-- 部署步骤变化：更新 `docs/09_DEPLOY_GUIDE.md`。
-- Git 规则变化：更新 `docs/10_GIT_WORKFLOW.md`。
+After code, config, database, docs, deployment, or important debugging work, update the affected documents:
 
-不要只改代码不改交接文档。
+- progress changes -> `docs/06_PROGRESS.md`
+- user-visible or behavior-relevant changes -> `docs/07_CHANGELOG.md`
+- technical decisions, risk, compatibility strategy -> `docs/08_TECH_NOTES.md`
+- API changes -> `docs/04_API_SPEC.md`
+- data structure changes -> `docs/05_DATA_MODEL.md`
+- deployment flow changes -> `docs/09_DEPLOY_GUIDE.md`
+- Git rule changes -> `docs/10_GIT_WORKFLOW.md`
 
-## 7. 核心文档模板
+Do not update code without updating the handoff and documentation records that explain the new state.
+
+## 7. Core Templates
 
 ### 7.1 `docs/06_PROGRESS.md`
 
 ```markdown
-# 开发进度表
+# Progress
 
-## 项目信息
+## Project Info
 
-- 项目名称：
-- 当前版本：
-- 当前阶段：
-- 最近更新：
+- Project name:
+- Current version:
+- Current stage:
+- Last updated:
 
-## 总体进度
+## Overall Status
 
-- [ ] 需求确认
-- [ ] 技术选型
-- [ ] MVP 开发
-- [ ] 测试
-- [ ] 上线
+- [ ] Requirements confirmed
+- [ ] Technical direction chosen
+- [ ] MVP implemented
+- [ ] Tested
+- [ ] Released
 
-## 功能清单
+## Feature List
 
-| 编号 | 功能名称 | 状态 | 最近记录 | 备注 |
+| ID | Feature | Status | Last Note | Notes |
 | --- | --- | --- | --- | --- |
-| F001 | 用户登录 | 待开始 | - | - |
+| F001 | User login | not_started | - | - |
 
-## 阻塞与风险
+## Blockers And Risks
 
-- 暂无
+- None
 
-## 下一步计划
+## Next Steps
 
-1. 
-2. 
+1.
+2.
 ```
 
 ### 7.2 `docs/07_CHANGELOG.md`
 
 ```markdown
-# 变更日志
+# Changelog
 
 ## YYYY-MM-DD
 
-- [FEAT][AI工具] 新增功能说明。
-- [FIX][AI工具] 修复问题说明。
-- [DOCS][AI工具] 更新文档说明。
+- [FEAT][AI Tool] Added feature summary.
+- [FIX][AI Tool] Fixed issue summary.
+- [DOCS][AI Tool] Updated documentation summary.
 ```
 
-常用类型：
+Common categories:
 
-- `FEAT`：新功能。
-- `FIX`：Bug 修复。
-- `DOCS`：文档。
-- `TEST`：测试。
-- `REFACTOR`：重构。
-- `CHORE`：配置、构建、依赖。
+- `FEAT`
+- `FIX`
+- `DOCS`
+- `TEST`
+- `REFACTOR`
+- `CHORE`
 
 ### 7.3 `docs/10_GIT_WORKFLOW.md`
 
 ```markdown
-# Git 版本管理规范
+# Git Workflow
 
-## 分支策略
+## Branch Strategy
 
-- `main`：稳定分支
-- `develop`：开发分支
-- `feature/<scope>`：功能分支
-- `fix/<scope>`：修复分支
-- `release/<version>`：发布分支
+- `main`: stable branch
+- `develop`: integration branch
+- `feature/<scope>`: feature work
+- `fix/<scope>`: fixes
+- `release/<version>`: release prep
 
-## Commit 格式
+## Commit Format
 
 <type>(<scope>): <subject>
 
-[AI: 工具名]
+[AI: tool-name]
 ```
 
-## 8. 技术决策记录格式
+## 8. Technical Decision Record Format
 
-`docs/08_TECH_NOTES.md` 中的每条技术决策建议使用：
+Each decision in `docs/08_TECH_NOTES.md` should preferably follow this shape:
 
 ```markdown
-## [YYYY-MM-DD] [标题]
+## [YYYY-MM-DD] [Title]
 
-**问题**：[遇到的问题或背景]
+**Problem**: [What issue or background exists]
 
-**定位**：[如何判断原因]
+**Diagnosis**: [How the cause was identified]
 
-**决策/解决**：[最终做法]
+**Decision / Fix**: [What was decided or changed]
 
-**影响范围**：[影响哪些模块、环境或历史数据]
+**Impact**: [Which modules, environments, or historical data are affected]
 
-**验证**：[命令、测试、日志、截图或人工验证]
+**Verification**: [Commands, tests, logs, screenshots, or manual checks]
 
-**后续**：[剩余风险或下一步]
+**Follow-up**: [Remaining risk or next step]
 ```
 
-## 9. AI 切换交接检查清单
+## 9. AI Switch / Handoff Checklist
 
-从一个 AI 工具切换到另一个 AI 工具，或从一个长会话切换到新会话时，确认：
+When switching AI tools, models, or long sessions:
 
-- 上一个任务是否完成。
-- `docs/06_PROGRESS.md` 是否准确。
-- `docs/07_CHANGELOG.md` 是否记录最近变更。
-- `docs/08_TECH_NOTES.md` 是否记录新增技术决策。
-- 是否存在未提交或未说明的本地改动。
-- 新 AI 是否已执行 `docs/00_AI_WORKBOOK.md` 中的启动流程。
+- Is the previous task actually complete?
+- Is `docs/06_PROGRESS.md` accurate?
+- Is `docs/07_CHANGELOG.md` updated?
+- Is `docs/08_TECH_NOTES.md` updated for new decisions?
+- Are there local changes that are uncommitted or unexplained?
+- Has the new AI executed the startup flow from `docs/00_AI_WORKBOOK.md`?
 
-## 10. 上线协作流程
+## 10. Release Collaboration Checklist
 
-上线前至少确认：
+Before release, confirm at least:
 
-1. 上线范围在进度表中明确。
-2. 测试通过。
-3. 环境变量已核对。
-4. 数据库迁移可执行，且有回滚策略。
-5. 构建产物可复现。
-6. 灰度、冒烟或回归检查清单已准备。
-7. 上线完成后更新进度、变更日志和版本记录。
+1. the release scope is explicit in progress records
+2. tests passed
+3. environment variables were checked
+4. database migrations are runnable and rollback strategy exists
+5. build artifacts are reproducible
+6. smoke or regression checks are prepared
+7. progress, changelog, and version records are updated after release
 
-## 11. 禁忌事项
+## 11. Forbidden Moves
 
-- 不得在未执行项目 session 启动流程的情况下直接改代码。
-- 不得推翻 `docs/08_TECH_NOTES.md` 中已确认的技术决策，除非用户明确同意。
-- 不得遗忘更新 `docs/06_PROGRESS.md` 与 `docs/07_CHANGELOG.md`。
-- 不得把通用 SOP 写成具体项目需求文档。
-- 不得在项目稳定后要求每次 session 重读通用 SOP。
-- 不得在没有任务需要的情况下把整个 `docs/11_*.md` 深度文档全部重新读取一遍。
-- 不得在未经确认的情况下删除或大范围重构既有代码。
-- 不得把多个无关功能混入同一次提交或同一条变更记录。
+- Do not edit code before running the project startup flow.
+- Do not overturn confirmed decisions in `docs/08_TECH_NOTES.md` without explicit approval.
+- Do not forget `docs/06_PROGRESS.md` and `docs/07_CHANGELOG.md`.
+- Do not turn the general SOP into product-specific requirements.
+- Do not require stable projects to re-read the general SOP every session.
+- Do not reload every `docs/11_*.md` file unless the task actually requires it.
+- Do not delete or broadly refactor existing code without confirmation.
+- Do not combine unrelated changes into one commit or one changelog note.
 
-## 12. 测试账号与密钥
+## 12. Test Accounts And Secrets
 
-测试账号可以记录在 `docs/17_TEST_ACCOUNTS.md`，但必须遵守：
+Test accounts may be documented in `docs/17_TEST_ACCOUNTS.md`, but:
 
-- 只记录测试环境账号。
-- 不记录真实用户账号。
-- 不记录生产密码、API key、私钥、token。
-- 如果必须说明密钥获取方式，只写步骤，不写真实值。
+- only record test-environment accounts
+- never record real-user accounts
+- never record production passwords, API keys, private keys, or tokens
+- if access steps must be explained, record the process, not the real secret value
 
-## 13. 和 Long-Running Agent 的关系
+## 13. Relationship To Long-Running Agents
 
-项目级 docs 系统负责“上下文源”。
+The project-level `docs/` system is the human-readable context source.
 
-长时间运行 agent 还需要额外文件：
+Long-running agents usually still need:
 
 ```text
 tasks.json
 progress.md
 ```
 
-如果项目已经有 `docs/06_PROGRESS.md`，它可以作为人类可读总进度；`progress.md` 仍建议作为 agent 每轮交接日志，避免把自动运行日志和产品进度混在一起。
+If the project already has `docs/06_PROGRESS.md`, that file can remain the human-facing overall status record. `progress.md` should still be used as the agent's turn-by-turn log so machine execution traces do not pollute the main project progress document.

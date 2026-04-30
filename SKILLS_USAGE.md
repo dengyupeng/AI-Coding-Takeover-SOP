@@ -11,6 +11,34 @@ A skill is a reusable workflow stored as a `SKILL.md` file under `skills/`.
 - Agents should load a matching skill when a task fits its domain.
 - Users may also explicitly ask the agent to read and follow a skill.
 
+## Skill Bundle Anatomy
+
+The minimum skill is one file:
+
+```text
+skills/<name>/SKILL.md
+```
+
+When the workflow needs supporting material, prefer this portable shape:
+
+```text
+skills/
+  skill-name/
+    SKILL.md
+    assets/       # starter files, templates, sample payloads
+    references/   # checklists, research notes, decision criteria
+    examples/     # optional example outputs or fixtures
+    scripts/      # optional helper scripts that belong to the workflow
+    LICENSE       # optional, required when vendoring upstream material
+```
+
+Rules:
+
+- Keep bundles file-based and tool-agnostic.
+- Put reusable support material next to the skill instead of retyping it in prompts.
+- Prefer small, inspectable assets and references over large copied repositories.
+- If a skill is adapted or vendored from an external source, record provenance in frontmatter `origin`, preserve any required license file, and note what was generalized for this package.
+
 ## How To Trigger A Skill
 
 Skills are file-based and tool-agnostic. They do not require a platform-specific command such as `use_skill`; the agent reads the relevant `skills/<name>/SKILL.md` file and follows it.
@@ -233,9 +261,11 @@ Add a skill for repeated workflows such as tech-stack takeover, recurring debugg
 1. Copy `skills/_template/SKILL.md`.
 2. Fill in frontmatter: `name`, `description`, and optional `origin`.
 3. Write `When To Use` and `When Not To Use`.
-4. Define concrete process steps and outputs.
-5. Add verification checks.
-6. Update `skills/README.md`, this guide, `FILES.md`, `PACKAGE_MANIFEST.json`, and hashes.
+4. Add `assets/`, `references/`, `examples/`, or `scripts/` only when they materially improve repeatability.
+5. Define concrete process steps and outputs.
+6. Add verification checks.
+7. Preserve provenance and license metadata when adapting upstream skill material.
+8. Update `skills/README.md`, this guide, `FILES.md`, `PACKAGE_MANIFEST.json`, and hashes.
 
 ### Skill Quality Check
 

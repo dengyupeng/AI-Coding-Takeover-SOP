@@ -36,6 +36,29 @@ Observe -> Generalize -> Patch -> Verify -> Log
 4. Verify templates and scripts still work.
 5. Add a `CHANGELOG.md` / `CHANGELOG.zh-CN.md` entry.
 
+## When Absorbing External Repositories
+
+External repositories are input material, not something to mirror wholesale.
+
+Absorb only the reusable pattern:
+
+- stable folder conventions that improve portability
+- verification or review loops that generalize
+- context structures that reduce re-reading and drift
+- provenance practices that make vendored material auditable
+
+Do not absorb:
+
+- product-specific positioning or branding
+- repo-local architecture that only makes sense inside that product
+- large copied trees when one rule or small template captures the lesson
+
+When a lesson comes from an external repo, record the provenance in the nearest useful place:
+
+- `CHANGELOG.md` for the release-level note
+- skill frontmatter `origin` when a skill is adapted or vendored
+- nearby README/spec text when the pattern affects structure, not just one skill
+
 ## When To Create A Skill
 
 Create a skill when the lesson is a repeatable workflow, not just a rule.
@@ -65,5 +88,18 @@ Use template:
 
 ```text
 skills/_template/SKILL.md
+```
+
+Preferred bundle structure when the skill needs supporting material:
+
+```text
+skills/
+  skill-name/
+    SKILL.md
+    assets/
+    references/
+    examples/
+    scripts/
+    LICENSE        # optional, when vendoring upstream material
 ```
 

@@ -1,5 +1,72 @@
 # Changelog
 
+## 2026-04-30 (0.26.3)
+
+- Fixed top-level docs that still showed older bootstrap wording or longer default commands after `start-takeover` became the primary operator path.
+- Fixed generated `TAKEOVER_SETUP.md` to record the short `takeover.ps1` / `takeover.sh` command instead of the longer internal bootstrap script path.
+- Updated manifest script examples so Windows and Bash defaults now align with the current short-alias entry flow.
+
+## 2026-04-30 (0.26.2)
+
+- Added Bash `start-takeover.sh` short flags `-P`, `-T`, `-D`, and `-C`.
+- Added Bash preset aliases `existing`, `new`, and `docs` so the default Bash and PowerShell one-command takeover paths now match.
+- Updated first-read and quick-start docs to show Bash and PowerShell entry examples side by side.
+
+## 2026-04-30 (0.26.1)
+
+- Added short `start-takeover.ps1` aliases: `-P`, `-T`, `-D`, plus preset values `existing`, `new`, and `docs`.
+- Reworked the Chinese entry-manual chain so the short one-command path stays visible first and longer split-flow commands are now clearly advanced-only.
+- Expanded `FIRST_README.zh-CN.md` with concrete placement and command examples for single-project, project-local, multi-project, source-doc, and mixed-workspace setups.
+
+## 2026-04-30 (0.26.0)
+
+- Added `FIRST_README.md` and `FIRST_README.zh-CN.md` as the first-read operator guides for scenario choice, package placement, command location, and exact one-command takeover usage.
+- Updated visible entry manuals so `start-takeover` is the default operator path and older split commands are now documented as advanced usage.
+- Clarified the wizard model around the minimal 3-question flow: scenario, target path, and source-doc path only when needed.
+
+## 2026-04-30 (0.25.0)
+
+- Added `start-takeover.ps1` and `start-takeover.sh` as the default one-command takeover entrypoints.
+- Added interactive wizard behavior for takeover config generation when operators omit parameters.
+- Updated entry manuals so the default path is now `start-takeover`, with `new-takeover-config` kept as the lower-level config-only tool.
+
+## 2026-04-30 (0.24.0)
+
+- Added `new-takeover-config.ps1` and `new-takeover-config.sh` so operators can generate preset-based takeover configs instead of hand-editing JSON from scratch.
+- Added package-root generator wrappers and documented the takeover bridge as `new-takeover-config -> takeover.config.json -> takeover.ps1 -> TAKEOVER_SETUP.md`.
+- Updated the main entry manuals so the bridge is visible from the README, quick start, quick reference, and usage guide.
+
+## 2026-04-30 (0.23.1)
+
+- Added package-root `takeover.ps1` and `takeover.sh` wrappers so the common bootstrap path is shorter and defaults to `takeover.config.json` in the current directory.
+- Updated `scripts/bootstrap-project-takeover.ps1` and `.sh` so the config path is optional when using the default local config filename.
+- Updated the main manuals to document package placement and command location for single-project, project-local, multi-project, and mixed-workspace layouts.
+
+## 2026-04-30 (0.23.0)
+
+- Added `scripts/bootstrap-project-takeover.ps1` and `.sh` plus `templates/takeover.config.example.json` for config-driven bootstrap takeover.
+- Added generated `TAKEOVER_SETUP.md` workflow so scenario, Git fallback settings, source-doc location, and startup constraints are written into the target project as a first-read document.
+- Updated `templates/AGENTS.md` and `templates/docs/00_AI_WORKBOOK.md` so agents read `TAKEOVER_SETUP.md` when present.
+- Updated high-traffic entry manuals and file indexes for the new bootstrap path.
+- Repaired remaining Chinese prompt/index docs so the config-driven path is usable from Chinese entry docs.
+
+## 2026-04-30 (0.22.2)
+
+- Rewrote `README.zh-CN.md` so the Chinese top-level package entrypoint is readable again and aligned with the current package capabilities.
+- Rewrote `QUICK_START.zh-CN.md`, `QUICK_REFERENCE.zh-CN.md`, and `USAGE.zh-CN.md` to remove systemic encoding corruption and restore the Chinese manual chain.
+- Rewrote `VERSION.zh-CN.md` and `CHANGELOG.zh-CN.md` so the Chinese release records are maintainable again.
+
+## 2026-04-30 (0.22.1)
+
+- Rewrote `FILES.md` so the package index now reflects the current package structure, including the optional `specs/current` and `specs/change/` track plus the newer portable skill-bundle convention.
+- Rewrote `FILES.zh-CN.md` to remove visible encoding corruption and bring the Chinese file index back in sync with the current package structure and maintenance rules.
+
+## 2026-04-30 (0.22.0)
+
+- Added an optional `specs/current` plus `specs/change/<YYYYMMDD-scope>/spec.md` convention to the documentation system, so large migrations and architecture programs can separate current-state notes from scoped change specs without replacing `docs/00-10`.
+- Added portable skill-bundle guidance covering `assets/`, `references/`, `examples/`, helper `scripts/`, and required provenance/license handling for vendored or adapted upstream skills.
+- Updated the evolution protocol and package README so external repository lessons are absorbed as reusable patterns with explicit provenance, rather than mirrored wholesale.
+
 ## 2026-04-28 (0.21.1)
 
 - Rewrote and cleaned the Chinese entry manuals `README.zh-CN.md`, `QUICK_START.zh-CN.md`, and `QUICK_REFERENCE.zh-CN.md` to remove visible old-encoding corruption.
