@@ -7,10 +7,10 @@
 ## 当前版本
 
 ```text
-0.26.3
+0.26.4
 ```
 
-状态：default entrypoint drift cleanup across docs and generated setup
+状态：中文变更记录和中文版本记录清理
 
 发布日期：2026-04-30
 
@@ -28,34 +28,42 @@ MAJOR.MINOR.PATCH
 
 ## 发布记录
 
+### 0.26.4 - 2026-04-30
+
+中文变更记录和中文版本记录清理。
+
+- 将 `CHANGELOG.zh-CN.md` 的近期版本记录改为中文。
+- 将 `VERSION.zh-CN.md` 的当前状态和近期发布记录改为中文。
+- 同步版本、清单和哈希。
+
 ### 0.26.3 - 2026-04-30
 
-Default entrypoint drift cleanup across docs and generated setup.
+默认入口漂移清理。
 
-- Fixed top-level docs that still showed older bootstrap wording or longer default commands after `start-takeover` became the primary operator path.
-- Fixed generated `TAKEOVER_SETUP.md` to record the short `takeover.ps1` / `takeover.sh` command instead of the longer internal bootstrap script path.
-- Updated manifest script examples so Windows and Bash defaults now align with the current short-alias entry flow.
+- 修正顶层文档中残留的旧 bootstrap 说法和较长默认命令。
+- 修正生成的 `TAKEOVER_SETUP.md`，让它记录较短的 `takeover.ps1` / `takeover.sh` 命令。
+- 更新清单中的脚本示例，让 Windows 和 Bash 默认入口保持一致。
 
 ### 0.26.2 - 2026-04-30
 
-Aligned Bash short aliases with the Windows default entrypoint.
+Bash 短别名与 Windows 默认入口对齐。
 
-- Added Bash `start-takeover.sh` short flags `-P`, `-T`, `-D`, and `-C`.
-- Added Bash preset aliases `existing`, `new`, and `docs` so the default Bash and PowerShell takeover commands now match semantically.
-- Updated first-read and quick-start docs to show Bash and PowerShell one-command takeover examples side by side.
+- 为 Bash `start-takeover.sh` 增加短参数 `-P`、`-T`、`-D` 和 `-C`。
+- 增加 Bash 场景别名 `existing`、`new` 和 `docs`。
+- 在第一阅读和快速开始文档中补充 Windows / Bash 对照示例。
 
 ### 0.26.1 - 2026-04-30
 
-Short preset aliases and clarified Chinese operator docs.
+短别名和中文入口文档清理。
 
-- Added short `start-takeover.ps1` aliases: `-P`, `-T`, `-D` plus preset values `existing`, `new`, and `docs`.
-- Repositioned Chinese entry manuals so `FIRST_README.zh-CN.md` stays the default operator bridge and longer split commands are documented as advanced-only usage.
-- Expanded `FIRST_README.zh-CN.md` with concrete directory-layout examples for single-project, project-local, multi-project, source-doc, and mixed-workspace scenarios.
+- 为 PowerShell `start-takeover.ps1` 增加短参数 `-P`、`-T`、`-D`。
+- 增加场景别名 `existing`、`new` 和 `docs`。
+- 扩展 `FIRST_README.zh-CN.md` 的目录放置示例。
 
 ### 0.26.0 - 2026-04-30
 
-First-read bridge guide and 3-question wizard release.
+第一阅读桥梁和 3 问向导发布。
 
-- Added `FIRST_README.md` and `FIRST_README.zh-CN.md`.
-- Made `start-takeover` the default visible operator path.
-- Tightened the wizard around the 3-question flow.
+- 新增 `FIRST_README.md` 和 `FIRST_README.zh-CN.md`。
+- 将 `start-takeover` 作为默认可见入口。
+- 将向导流程收敛为 3 个问题。

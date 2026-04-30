@@ -7,10 +7,10 @@ Use `CHANGELOG.md` for detailed change history. Use this file for release/versio
 ## Current Version
 
 ```text
-0.26.3
+0.26.4
 ```
 
-Status: default entrypoint drift cleanup across docs and generated setup
+Status: Chinese changelog and version record localization cleanup
 
 Release date: 2026-04-30
 
@@ -27,6 +27,16 @@ MAJOR.MINOR.PATCH
 - `PATCH`: Fixes, wording improvements, prompt improvements, small template adjustments, typo fixes.
 
 ## Release Records
+
+### 0.26.4 - 2026-04-30
+
+Chinese changelog and version record localization cleanup.
+
+Includes:
+
+- Rewrote `CHANGELOG.zh-CN.md` recent release records in Chinese.
+- Rewrote `VERSION.zh-CN.md` current status and recent release records in Chinese.
+- Synced manifest, version records, changelog records, and package hashes.
 
 ### 0.26.3 - 2026-04-30
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-04-30 (0.26.4)
+
+- Rewrote `CHANGELOG.zh-CN.md` recent release records in Chinese.
+- Rewrote `VERSION.zh-CN.md` current status and recent release records in Chinese.
+- Synced manifest, version records, changelog records, and package hashes.
+
 ## 2026-04-30 (0.26.3)
 
 - Fixed top-level docs that still showed older bootstrap wording or longer default commands after `start-takeover` became the primary operator path.

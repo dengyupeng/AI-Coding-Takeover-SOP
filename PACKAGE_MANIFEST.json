@@ -1,8 +1,8 @@
 {
   "name": "AI-Coding-Takeover-SOP",
-  "version": "0.26.3",
+  "version": "0.26.4",
   "release_date": "2026-04-30",
-  "status": "default entrypoint drift cleanup across docs and generated setup",
+  "status": "Chinese changelog and version record localization cleanup",
   "description": "Reusable AI coding project takeover SOP package with project initialization, config-driven bootstrap takeover, generated TAKEOVER_SETUP first-read docs, workspace initialization scripts, machine-readable workspace configuration, workspace readiness checks, generated takeover packs with freshness metadata and Git-tracking guidance, a read-only takeover-pack freshness checker, refresh wrappers that emit post-refresh freshness status and optional sensitive-content scan, multi-project workspace guidance, structured handoff patterns, layered context retrieval, optional current/change spec tracks for large change programs, subagent templates, readiness checks, package integrity checks, split package/target integration checks, safety rules, handoff records, work reports, an evolution backlog, evolving skills, skill quality evaluation, portable skill-bundle conventions with provenance handling, memory-augmented coding workflows, and a Laravel + Filament takeover skill.",
   "platforms": [
     "windows-powershell",
