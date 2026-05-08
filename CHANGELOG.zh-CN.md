@@ -1,5 +1,10 @@
 # 变更记录
 
+## 2026-05-08
+
+- 将 `Ai-Learn/andrej-karpathy-skills-main` 中可复用的部分吸收到 `specification/ENGINEERING_RULES.md`：最小充分实现、不做投机抽象、每行改动可追溯、只清理当前改动造成的孤儿代码。
+- 未将源包作为新的 SOP skill 导入，因为其核心指导与现有 SOP 行为规则高度重叠，且不满足本包“可复用工作流”级别的 skill 门槛。
+
 ## 2026-04-25
 
 - 新增 `specification/SOURCE_DOCS_ANALYSIS.md`，定义源文档分析规则、存放位置、分析摘要格式和两阶段确认协议。

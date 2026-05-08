@@ -3,7 +3,7 @@
     "package":  "AI-Coding-Takeover-SOP",
     "version":  "0.15.0",
     "algorithm":  "SHA256",
-    "generated_at_utc":  "2026-04-25T03:32:35Z",
+    "generated_at_utc":  "2026-05-08T04:25:23Z",
     "hash_source":  "PACKAGE_MANIFEST.json required_files excluding PACKAGE_HASHES.json",
     "excluded_files":  [
                            "PACKAGE_HASHES.json"
@@ -27,11 +27,11 @@
                   "PROMPTS.zh-CN.md":  "aa7c6286f80cdb210b30395f16ed996509e3addfd91f19407d41825d0c9706cd",
                   "VERSION.md":  "e699b380f6eebb96307a64e9b3b93ceaec511277592f9a4c68fe97615521a12f",
                   "VERSION.zh-CN.md":  "0bdcd7dd3d768be2a3e1c03c6ea0b630b0c67e1229ac56ecbc40fd720c4b29c1",
-                  "CHANGELOG.md":  "7a8380205046ad29a88cc18ceace8c92698fc707778d580619673ebcb3ffa7c1",
-                  "CHANGELOG.zh-CN.md":  "8633d646e94557c8a05de790c8e8582c5de977df735cd8e1dfee9ab8531c4304",
+                  "CHANGELOG.md":  "89672de89542777adb654220391dd0c255fe800a32073c1c1561d40d21d6f6d6",
+                  "CHANGELOG.zh-CN.md":  "cb2323410f03d08082bb005ca546cfea05ac409381c9faa9007a375ba124b634",
                   "PACKAGE_MANIFEST.json":  "e6c43fa397fff81b36ed8fa7921fb3e9fe92d1a80e0df1e4da352f52b9a33cc0",
                   "specification/README.md":  "0326d89824e31385b0f212b6c3f247dc0a4b0cdda57fa4dc4055b2283e9a2a60",
-                  "specification/ENGINEERING_RULES.md":  "7e793cf0a4cf2f3e667b037bce2ede016ef31e535a9c1c8a95664e2fd0d2b345",
+                  "specification/ENGINEERING_RULES.md":  "a3c21300e1ee2642f044881bd4c82f9207aad64310546ea76657f3f2d829c49e",
                   "specification/AGENT_CONTINUITY.md":  "69d8ba08c0afd966137ae6009a63efb035a9e9086a37b31333ea4378a3e03e72",
                   "specification/PROJECT_DOCS_SYSTEM.md":  "d109fd6123bdedec262b4ef6e25f0c43005c1c34f4c2000a5d4599b845731450",
                   "specification/CONTEXT_RETRIEVAL.md":  "95840a7493b159ca489f63559f2fe7748860752adf5b3213e7046386186ad43e",

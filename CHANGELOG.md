@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-05-08
+
+- Absorbed the reusable parts of `Ai-Learn/andrej-karpathy-skills-main` into `specification/ENGINEERING_RULES.md`: minimum sufficient implementation, no speculative abstractions, traceable line-level changes, and cleanup limited to orphans created by the current change.
+- Decided not to import the source package as a new SOP skill because its core guidance overlaps existing SOP behavior rules and does not meet the package's reusable workflow skill bar.
+
 ## 2026-04-25
 
 - Added `specification/SOURCE_DOCS_ANALYSIS.md` defining source document analysis rules, storage location, summary format, and two-stage confirmation protocol.
@@ -129,4 +134,3 @@
 - Added Chinese file index.
 - Added package version record.
 - Added Chinese versions for important top-level package documents.
-
