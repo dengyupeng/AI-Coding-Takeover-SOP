@@ -41,8 +41,27 @@ Use this skill to preserve why a change was made. Code shows what changed; docs 
    - `docs/08_TECH_NOTES.md` for decisions, risks, and unusual fixes.
    - `HANDOFF.md` for next-agent state.
    - `WORK_REPORT.md` for human-facing work summary.
-4. Record alternatives and consequences for expensive-to-reverse decisions.
-5. Keep docs concise and update them as living documents.
+4. **[Supersede-Not-Delete]** For decisions that change over time:
+   - Locate the old decision in `docs/08_TECH_NOTES.md`
+   - Mark old text with `~~old text~~` and append `#superseded-by:YYYYMMDD-HHMM-{6-char-hex}`
+   - Append new decision with timestamp heading `[YYYY-MM-DDTHH:MM:SS+08:00]`
+   - Include reason for change and link to new decision
+   - Update `docs/07_CHANGELOG.md` in parallel (changelog is additive, not superseded)
+5. Record alternatives and consequences for expensive-to-reverse decisions.
+6. Keep docs concise and update them as living documents.
+
+### Supersede-Not-Delete Example
+
+```markdown
+## [2026-04-20T10:00:00+08:00] Auth provider decision
+~~Chose Firebase Auth for simplicity.~~ #superseded-by:20260422-1430-a1b2c3
+**Reason**: Firebase adds vendor lock-in; team wants self-hosted.
+**New**: Use Laravel Sanctum + Passport for OAuth2 support.
+
+## [2026-04-22T14:30:00+08:00] Auth provider decision (updated)
+Using Laravel Sanctum for token auth, Passport for OAuth2.
+Config in `config/sanctum.php` and `composer.json`.
+```
 
 ## Outputs
 

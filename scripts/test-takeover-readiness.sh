@@ -118,6 +118,21 @@ else
     for field in permission_level environment human_intervention verification_evidence acceptance_gate commit; do
       grep -q "\"$field\"" "$target/tasks.json" && add_result "pass" "tasks" "$field" "tasks.json includes this field somewhere." "tasks.json" || add_result "warning" "tasks" "$field" "tasks.json does not include this field." "tasks.json" "Update task entries from specification/TASKS_TEMPLATE.json."
     done
+
+    # Check runtime fields format if present
+    if grep -q "\"completed_at\"" "$target/tasks.json"; then
+      if grep -qE '"completed_at":\s*"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}' "$target/tasks.json"; then
+        add_result "pass" "tasks" "completed_at" "completed_at has valid ISO 8601 format." "tasks.json"
+      else
+        add_result "warning" "tasks" "completed_at" "completed_at does not match ISO 8601 format." "tasks.json" "Use ISO 8601 format: YYYY-MM-DDTHH:MM:SS."
+      fi
+    fi
+
+    # Optional: Full JSON Schema validation if external tool is available
+    schema_path="$target/AI-Coding-Takeover-SOP/specification/tasks.schema.json"
+    if [[ -f "$schema_path" ]]; then
+      add_result "info" "tasks" "schema" "tasks.schema.json found. For full schema validation, use an external JSON Schema validator (e.g., ajv, jsonschema)." "tasks.json" "Run: npx ajv validate -s specification/tasks.schema.json -d tasks.json"
+    fi
   fi
 
   if [[ -d "$target/.git" ]]; then

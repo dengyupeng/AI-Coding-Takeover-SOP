@@ -63,14 +63,21 @@ AI-Coding-Takeover-SOP/
   README.zh-CN.md           -> 中文快速入口
   FILES.zh-CN.md            -> 文件说明索引
   INTRO.zh-CN.md            -> 中文介绍
+  INTRO.md                  -> 英文介绍
   USAGE.zh-CN.md            -> 中文使用手册
+  USAGE.md                  -> 英文使用手册
   PLAYBOOK.zh-CN.md         -> 中文场景化操作手册
+  PLAYBOOK.md               -> 英文场景化操作手册
   SOP_AGENTS.md             -> SOP 包自身维护规则
   SOP_AGENTS.zh-CN.md       -> SOP 包维护规则中文版
   EVOLUTION.md              -> SOP 自我进化规则
   EVOLUTION.zh-CN.md        -> SOP 自我进化规则中文版
-  PROMPTS.md                -> 常用提示词
-  PROMPTS.zh-CN.md          -> 中文常用提示词
+  EVOLUTION_HISTORY.zh-CN.md -> SOP 进化历史中文版
+  EVOLUTION_HISTORY.md      -> SOP 进化历史英文版
+  EVOLUTION_BACKLOG.zh-CN.md -> SOP 进化候选池中文版
+  EVOLUTION_BACKLOG.md      -> SOP 进化候选池英文版
+  PROMPTS.md                -> 英文权威提示词库
+  PROMPTS.zh-CN.md          -> 中文权威提示词库
   VERSION.md                -> 版本记录
   VERSION.zh-CN.md          -> 中文版本记录
   CHANGELOG.md              -> SOP 变更记录

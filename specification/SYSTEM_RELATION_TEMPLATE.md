@@ -13,9 +13,9 @@
 
 | Repo | Path | Role | Owner | Branch | Notes |
 | --- | --- | --- | --- | --- | --- |
-| frontend-app | `E:\2026\Code\frontend-app` | frontend | - | main | - |
-| api-service | `E:\2026\Code\api-service` | backend | - | main | - |
-| admin-console | `E:\2026\Code\admin-console` | admin | - | main | - |
+| frontend-app | `/path/to/frontend-app` | frontend | - | main | - |
+| api-service | `/path/to/api-service` | backend | - | main | - |
+| admin-console | `/path/to/admin-console` | admin | - | main | - |
 
 ## Contracts
 

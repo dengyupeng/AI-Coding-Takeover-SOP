@@ -1,0 +1,107 @@
+# GitHub Actions: AI-Coding-Takeover-SOP Quality Checks
+#
+# Copy this file to .github/workflows/sop-checks.yml in your repository.
+#
+# This workflow runs on every push and pull request to ensure the SOP
+# package remains consistent and ready for AI takeover.
+
+name: SOP Quality Checks
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  # Allow manual trigger
+  workflow_dispatch:
+
+# Cancel in-progress runs for the same branch/PR
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ─── Package Integrity ───────────────────────────────────
+  package-integrity:
+    name: Package Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Dependencies
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq jq
+
+      - name: Check Package Integrity
+        shell: bash
+        run: |
+          bash scripts/test-package-integrity.sh
+
+  # ─── Bilingual Sync ─────────────────────────────────────
+  bilingual-sync:
+    name: Bilingual Sync Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Bilingual Sync
+        shell: bash
+        run: |
+          bash scripts/test-bilingual-sync.sh --package-root .
+
+  # ─── Link Validity ──────────────────────────────────────
+  link-validity:
+    name: Link Validity Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Link Validity
+        shell: bash
+        run: |
+          bash scripts/test-link-validity.sh --package-root .
+        continue-on-error: true  # Non-blocking; broken links are informational
+
+  # ─── Markdown Format ────────────────────────────────────
+  markdown-lint:
+    name: Markdown Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint Markdown Files
+        uses: DavidAnson/markdownlint-cli2-action@v16
+        with:
+          globs: '**/*.md'
+          config: |
+            {
+              "default": true,
+              "MD013": { "line_length": 200, "tables": false, "code_blocks": false },
+              "MD024": { "siblings_only": true },
+              "MD033": false,
+              "MD041": false
+            }
+        continue-on-error: true
+
+  # ─── Generate Takeover Pack ─────────────────────────────
+  generate-pack:
+    name: Generate Takeover Pack (Artifact)
+    runs-on: ubuntu-latest
+    needs: [ package-integrity, bilingual-sync ]
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate Takeover Pack
+        shell: bash
+        run: |
+          bash scripts/generate-takeover-pack.sh --target-path . --output-dir takeover-pack-ci
+
+      - name: Upload Takeover Pack Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: takeover-pack
+          path: takeover-pack-ci/
+          retention-days: 30

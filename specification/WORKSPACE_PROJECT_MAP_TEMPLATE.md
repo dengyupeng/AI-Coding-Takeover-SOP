@@ -13,9 +13,9 @@
 
 | Project | Path | Type | System | Stack | Git repo | Status | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| example-frontend | `E:\2026\Code\example-frontend` | frontend | example-system | Next.js | yes | active | - |
-| example-api | `E:\2026\Code\example-api` | backend | example-system | Laravel | yes | active | - |
-| example-miniapp | `E:\2026\Code\example-miniapp` | independent | - | UniApp | yes | active | - |
+| example-frontend | `/path/to/example-frontend` | frontend | example-system | Next.js | yes | active | - |
+| example-api | `/path/to/example-api` | backend | example-system | Laravel | yes | active | - |
+| example-miniapp | `/path/to/example-miniapp` | independent | - | UniApp | yes | active | - |
 
 Type 建议值：
 

@@ -3,7 +3,7 @@
 ## Project Info
 
 - Project:
-- Current version:
+- Current version: 0.1.0
 - Current phase:
 - Last updated:
 

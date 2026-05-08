@@ -1,5 +1,14 @@
 # AI Assistant 编码协作通用 SOP
 
+> **历史参考文件**：本文档是 `AI-Coding-Takeover-SOP` 包早期的通用 SOP 原始稿（v1.1）。现行规范已分发到 `specification/` 目录下的各专项文件中：
+> - `ENGINEERING_RULES.md`：工程规则、实现规范、测试规范
+> - `PROJECT_DOCS_SYSTEM.md`：`docs/00-10` 文档体系规范
+> - `PERMISSIONS_AND_SAFETY.md`：权限边界、安全检查
+> - `AGENT_CONTINUITY.md`：中途接手、模型切换恢复
+> - `GIT_PROJECT_SETUP.md`：Git 初始化和提交规则
+>
+> 本文档保留作为设计参考和首次建项时的补充阅读，但日常开发应以 `specification/` 中的专项规范和项目内 `AGENTS.md` + `docs/00_AI_WORKBOOK.md` 为准。如本文档与专项规范冲突，以专项规范为准。
+
 **版本**：v1.1
 **适用场景**：IDE + AI Assistant 协同开发，包括 Claude、Cursor、CodyBuddy、Gemini、Codex、Copilot 等工具。
 **核心目标**：建立一套可迁移、可追溯、跨 AI 工具可接力的工程协作规范。

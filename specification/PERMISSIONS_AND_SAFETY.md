@@ -146,13 +146,13 @@ truncate table
 
 - [ ] 验收标准全部满足。
 - [ ] 相关测试、构建、lint 或人工验证已执行，或明确说明不能执行的原因。
-- [ ] 文档已同步更新。
+- [ ] 验证证据已记录到任务、`HANDOFF.md` 或 `WORK_REPORT.md`。
+- [ ] 权限边界和安全检查清单已复核。
 - [ ] `HANDOFF.md` 已更新。
 - [ ] `WORK_REPORT.md` 已更新。
 - [ ] `docs/06_PROGRESS.md` / `docs/07_CHANGELOG.md` 已按需更新。
 - [ ] 有技术决策、风险或踩坑时，`docs/08_TECH_NOTES.md` 已更新。
 - [ ] Git commit 已创建，或用户明确要求暂不提交。
-- [ ] 最终汇报包含改动、验证、风险、下一步。
 
 ## 5. 人工介入触发条件
 

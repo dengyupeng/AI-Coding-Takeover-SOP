@@ -18,9 +18,11 @@ Use this skill when AI coding work must continue across many fresh sessions. The
 
 ## When Not To Use
 
-- One-off small fixes.
+- One-off small fixes that can be completed in a single session.
 - Projects without permission to run tests, commands, or Git commits.
 - Work involving production data, real payments, or sensitive accounts without a sandbox.
+- When the user wants interactive, back-and-forth collaboration rather than autonomous execution.
+- Exploratory prototyping where requirements are unclear and may change frequently.
 
 ## Inputs
 
@@ -35,27 +37,91 @@ Use this skill when AI coding work must continue across many fresh sessions. The
 
 ## Process
 
-1. Confirm the project has persistent state files and Git.
-2. If the project is not initialized for long-running work, act as Initializer Agent:
-   - Read the project specification.
-   - Create or normalize the task list.
-   - Ensure each task has acceptance and verification.
-   - Create setup/run instructions.
-   - Initialize or document Git state.
-   - Write initial `progress.md`, `HANDOFF.md`, and `WORK_REPORT.md`.
-3. For each coding session, act as Coding Agent:
-   - Read project entry files and recent progress.
-   - Check Git status and recent commits.
-   - Run a regression sentinel: verify 1-2 already passing core paths.
-   - If the sentinel fails, stop new feature work and switch to `debugging-error-recovery`.
-   - Pick one pending unblocked task.
-   - State goal, files, out-of-scope items, verification, and rollback.
-   - Implement only that task.
-   - Verify through tests/build and browser runtime when relevant.
-   - Update only task status/evidence fields; do not delete or weaken tasks.
-   - Update handoff/report/progress.
-   - Commit one logical task.
-4. End the session with a clean handoff and clear next step.
+### Phase 1: Project Initialization (Initializer Agent)
+
+If the project is not initialized for long-running work:
+
+1. **Read Specifications** - Read `AGENTS.md`, `docs/00_AI_WORKBOOK.md`, and any spec files.
+2. **Create/Normalize Task List** - Ensure each task has acceptance criteria and verification method.
+3. **Setup Instructions** - Create or document setup/run/test commands.
+4. **Git State** - Initialize or document Git state.
+5. **Write State Files** - Create initial `progress.md`, `HANDOFF.md`, `WORK_REPORT.md`.
+
+### Phase 2: Feature Development Workflow
+
+For each feature/task, follow this tool-agnostic workflow:
+
+1. **Discovery** - Understand what needs to be built. Read all relevant specs and docs.
+2. **Codebase Exploration** - Inspect existing code, tests, and local patterns. Use parallel reads or delegated agents only when the current tool and user policy allow them.
+3. **Ambiguity Check** - If a missing decision would change architecture, data, security, or user-visible behavior, ask before implementing. Otherwise make a conservative local assumption and record it.
+4. **Design Choice** - Pick the smallest design that satisfies the task and matches the existing project. Record trade-offs when there is meaningful risk.
+5. **Implementation** - Implement one bounded task per session.
+6. **Quality Review** - Review the diff, run the planned verification, and investigate high-confidence issues before handoff.
+7. **Summary** - Record what was done, key decisions, files modified, verification evidence, and remaining risks.
+
+### Phase 3: Coding Session (Coding Agent)
+
+For each coding session:
+
+1. **Read State** - Read project entry files, `HANDOFF.md`, `tasks.json`, and recent `progress.md`.
+2. **Check Git** - Run `git status` and check recent commits.
+3. **Regression Sentinel** - Verify 1-2 already-passing core paths still pass. If sentinel fails, switch to `debugging-error-recovery`.
+4. **Pick Task** - Select one pending unblocked task from `tasks.json`.
+5. **State Intent** - Clearly state: goal, files affected, out-of-scope items, verification method, rollback plan.
+6. **Implement** - Follow the feature development workflow above.
+7. **Verify** - Run tests/build and browser runtime verification when relevant.
+8. **Update State** - Update only task status/evidence fields. Do not delete or weaken tasks.
+9. **Commit** - Commit one logical task with clear message.
+10. **Handoff** - End session with clean handoff and clear next step.
+
+### Phase 4: Iterative Loop (Optional)
+
+For tasks with clear completion promises, use an iterative loop:
+
+1. **Define Completion Promise** - A clear string that indicates success (e.g., "All tests pass", "Lint passes").
+2. **Run -> Check -> Repeat** - Run implementation, check if the completion promise is met, and continue only while the next action is clear.
+3. **Set Max Iterations** - Always set a safety limit (e.g., `--max-iterations 10`).
+4. **Incremental Goals** - Break large tasks into stages; each stage has its own completion promise.
+5. **Self-Correction** - Use TDD loop: write test → implement → test fails → fix → test passes.
+
+**Stop Condition**: The loop stops when the completion promise text appears in the output, or max iterations reached.
+
+### Phase 5: Constraints
+
+These constraints apply to all autonomous coding work.
+
+#### 1. Avoid Speculative Work
+
+- **No unrelated theoretical fixes**: Every change must map to the selected task, an observed failure, or a documented risk in the project state.
+- **Evidence required for bug work**: Record the failing command, error message, broken behavior, or reproduction notes before marking a bug fixed.
+- **Feature work is allowed**: For planned features, use acceptance criteria and verification evidence as the proof source.
+
+#### 2. Human in the Loop
+
+- **Respect project policy**: Follow `AGENTS.md`, `tasks.json`, and the user's current instruction for whether commits can be created autonomously.
+- **Show or summarize the diff**: Before commit or handoff, provide enough changed-file context for review. Use full diffs when the user or project policy requires them.
+- **No silent commits**: Every commit must be described in `HANDOFF.md` with a clear rationale.
+
+#### 3. One Problem Per Session
+
+- **Single focus**: Each coding session addresses exactly one task from `tasks.json`.
+- **No unrelated additions**: Do not fix unrelated issues in the same session unless they block the selected task and are recorded as such.
+- **Clean handoff**: When the session ends, only one task should change status.
+
+#### 4. Anti-Slop Checklist
+
+Before marking any task as complete, verify:
+
+- [ ] Output was tested against a real scenario (not a "looks good" guess)
+- [ ] No generic filler content was generated
+- [ ] No unnecessary files were created
+- [ ] Commit message describes *what* and *why*, not just "update files"
+- [ ] `HANDOFF.md` explains what actually changed, not a generic summary
+
+#### 5. Domain-Specific Belongs in Plugins
+
+- If a change only benefits a specific project, team, or workflow, it belongs in a separate plugin — not in core SOP skills.
+- Before modifying a core skill, ask: "Would this be useful to someone working on a completely different project?"
 
 ## Outputs
 
@@ -85,6 +151,8 @@ Use this skill when AI coding work must continue across many fresh sessions. The
 | Regressions accumulate | Run 1-2 core passing checks before new work. |
 | One session grows too large | One task per session, then handoff and exit. |
 | Unsafe command execution | Use command allowlists and `command-allowlist-safety`. |
+| Solving theoretical problems | Tie every change to a task, observed failure, or documented risk. |
+| Silent commits | Follow project commit policy and record commit rationale in handoff. |
 
 ## Handoff Notes
 

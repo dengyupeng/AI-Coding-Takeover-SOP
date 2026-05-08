@@ -7,12 +7,12 @@ Use `CHANGELOG.md` for detailed change history. Use this file for release/versio
 ## Current Version
 
 ```text
-0.15.0
+0.26.5
 ```
 
-Status: source document analysis pipeline release
+Status: absorbed reusable Karpathy-style implementation guardrails into engineering rules
 
-Release date: 2026-04-25
+Release date: 2026-05-08
 
 ## Versioning Rules
 
@@ -27,6 +27,233 @@ MAJOR.MINOR.PATCH
 - `PATCH`: Fixes, wording improvements, prompt improvements, small template adjustments, typo fixes.
 
 ## Release Records
+
+### 0.26.5 - 2026-05-08
+
+Absorbed reusable implementation guardrails from an external skill reference.
+
+Includes:
+
+- Added minimum-sufficient-implementation guidance to `specification/ENGINEERING_RULES.md`.
+- Added anti-speculative-abstraction and traceable-change rules to `specification/ENGINEERING_RULES.md`.
+- Clarified that cleanup should be limited to unused code or files created by the current change.
+
+### 0.26.4 - 2026-04-30
+
+Chinese changelog and version record localization cleanup.
+
+Includes:
+
+- Rewrote `CHANGELOG.zh-CN.md` recent release records in Chinese.
+- Rewrote `VERSION.zh-CN.md` current status and recent release records in Chinese.
+- Synced manifest, version records, changelog records, and package hashes.
+
+### 0.26.3 - 2026-04-30
+
+Default entrypoint drift cleanup across docs and generated setup.
+
+Includes:
+
+- Fixed top-level operator docs so the default path consistently points to `start-takeover` with short aliases instead of older bootstrap-style wording.
+- Fixed generated `TAKEOVER_SETUP.md` so it records the short `takeover.ps1` or `takeover.sh` command rather than the longer internal script path.
+- Updated manifest script examples so PowerShell and Bash examples match the current default operator flow.
+
+### 0.26.2 - 2026-04-30
+
+Aligned Bash short aliases with the Windows default entrypoint.
+
+Includes:
+
+- Added Bash `start-takeover.sh` short flags `-P`, `-T`, `-D`, and `-C`.
+- Added Bash preset aliases `existing`, `new`, and `docs` so the default Bash and PowerShell takeover commands now match semantically.
+- Updated first-read and quick-start docs to show Bash and PowerShell one-command takeover examples side by side.
+
+### 0.26.1 - 2026-04-30
+
+Short preset aliases and clarified Chinese operator docs.
+
+Includes:
+
+- Added short `start-takeover.ps1` aliases: `-P`, `-T`, `-D` plus preset values `existing`, `new`, and `docs`.
+- Repositioned Chinese entry manuals so `FIRST_README.zh-CN.md` stays the default operator bridge and longer split commands are documented as advanced-only usage.
+- Expanded `FIRST_README.zh-CN.md` with concrete directory-layout examples for single-project, project-local, multi-project, source-doc, and mixed-workspace scenarios.
+
+### 0.26.0 - 2026-04-30
+
+First-read bridge guide and 3-question wizard release.
+
+Includes:
+
+- Added `FIRST_README.md` and `FIRST_README.zh-CN.md` as the first operator-facing scenario, directory, and command guides.
+- Promoted `start-takeover` as the default visible operator path in entry manuals and demoted older split commands to advanced usage.
+- Tightened wizard positioning around the 3-question flow: scenario, target path, and source-doc path only when needed.
+
+### 0.25.0 - 2026-04-30
+
+One-command takeover bridge and wizard release.
+
+Includes:
+
+- Added `start-takeover.ps1` and `start-takeover.sh` as the default one-command takeover entrypoints.
+- Added interactive wizard behavior so `start-takeover` and `new-takeover-config` can ask a small set of questions when run without required parameters.
+- Updated the visible entry manuals so operators see the one-command bridge first, while the lower-level generator remains available for split workflows.
+
+### 0.24.0 - 2026-04-30
+
+Takeover bridge and config generator release.
+
+Includes:
+
+- Added preset-based config generators: `new-takeover-config.ps1` and `new-takeover-config.sh`.
+- Added package-root generator wrappers so operators can create `takeover.config.json` without hand-editing the template.
+- Elevated the takeover bridge in entry docs: `new-takeover-config` -> `takeover.config.json` -> `takeover.ps1` -> `TAKEOVER_SETUP.md`.
+
+### 0.23.1 - 2026-04-30
+
+Bootstrap entrypoint and placement guidance patch.
+
+Includes:
+
+- Added package-root `takeover.ps1` and `takeover.sh` wrappers so the common bootstrap command no longer needs the long `scripts/bootstrap-project-takeover.*` path.
+- Changed bootstrap scripts so `takeover.config.json` in the current directory is the default config path.
+- Updated the top-level manuals to document where the SOP package should live and where operators should run commands for single-project, project-local, multi-project, and mixed-workspace setups.
+
+### 0.23.0 - 2026-04-30
+
+Config-driven bootstrap takeover release.
+
+Includes:
+
+- Added `scripts/bootstrap-project-takeover.ps1` and `.sh` so operators can configure takeover once and bootstrap a project with one command.
+- Added `templates/takeover.config.example.json` as the config template for target path, scenario, Git fallback identity, source-doc path, and bootstrap behavior.
+- Added generated `TAKEOVER_SETUP.md` workflow so the first AI session can infer takeover type and constraints from project files instead of relying on a manual operator prompt.
+- Updated project templates, entry docs, and indexes to document the config-driven bootstrap path.
+- Repaired remaining high-traffic Chinese docs that were still unusable or outdated in the takeover entry chain.
+
+### 0.22.2 - 2026-04-30
+
+Chinese manual chain repair patch.
+
+Includes:
+
+- Rewrote `README.zh-CN.md` so the Chinese package entrypoint is readable again.
+- Rewrote `QUICK_START.zh-CN.md`, `QUICK_REFERENCE.zh-CN.md`, and `USAGE.zh-CN.md` to restore the Chinese manual chain after systemic encoding corruption.
+- Rewrote `VERSION.zh-CN.md` and `CHANGELOG.zh-CN.md` so the Chinese release records are usable again.
+- Synced `CHANGELOG.md`, `VERSION.md`, `PACKAGE_MANIFEST.json`, and package hashes for the patch release.
+
+### 0.22.1 - 2026-04-30
+
+File index sync and Chinese file index cleanup patch.
+
+Includes:
+
+- Rewrote `FILES.md` so the package index reflects the current package structure and new conventions.
+- Rewrote `FILES.zh-CN.md` to remove visible encoding corruption and restore Chinese file-index usability.
+- Synced `CHANGELOG.md`, `CHANGELOG.zh-CN.md`, `VERSION.md`, `VERSION.zh-CN.md`, `PACKAGE_MANIFEST.json`, and package hashes for the patch release.
+
+### 0.22.0 - 2026-04-30
+
+Change-spec and portable skill-bundle conventions release.
+
+Includes:
+
+- Added an optional `specs/current` plus `specs/change/<YYYYMMDD-scope>/spec.md` workflow to `specification/PROJECT_DOCS_SYSTEM.md`.
+- Extended `specification/SOURCE_DOCS_ANALYSIS.md` so large source-doc-driven work can materialize a scoped change spec without replacing canonical `docs/`.
+- Expanded `SKILLS_USAGE.md` and `skills/README.md` with portable skill bundle structure, support-material guidance, and vendored-skill provenance/license rules.
+- Updated `EVOLUTION.md` and `README.md` so external repositories are absorbed as reusable patterns with explicit provenance instead of being mirrored wholesale.
+- Synced `CHANGELOG.md`, `VERSION.md`, `PACKAGE_MANIFEST.json`, and package hashes for the release.
+
+### 0.21.1 - 2026-04-28
+
+Chinese documentation encoding cleanup patch.
+
+Includes:
+
+- Rewrote and cleaned the main Chinese entry docs: `README.zh-CN.md`, `QUICK_START.zh-CN.md`, and `QUICK_REFERENCE.zh-CN.md`.
+- Rewrote and cleaned the main Chinese indexes and version chain: `SKILLS_USAGE.zh-CN.md`, `FILES.zh-CN.md`, `VERSION.zh-CN.md`, and `CHANGELOG.zh-CN.md`.
+- Synced the English version records, package manifest, and package hashes to match the patch release.
+
+### 0.21.0 - 2026-04-28
+
+First tech-stack-specific takeover skill release.
+
+Includes:
+
+- Added `skills/laravel-filament-takeover` for Laravel + Filament projects.
+- Cleaned high-visibility English manual encoding issues in entry docs and indexes.
+- Updated skills indexes, manifest, evolution backlog/history, and package hashes.
+
+### 0.20.1 - 2026-04-27
+
+Quality hardening patch.
+
+Includes:
+
+- Fixed integration QA so package checks use `PackagePath`, project readiness checks use `TargetPath`, and JSON mode emits parseable JSON.
+- Added English `QUICK_REFERENCE.md` and `SKILLS_USAGE.md` counterparts.
+- Registered `skill-quality-evaluator` in skill indexes and package manifest.
+- Fixed project initialization to copy `.env.example`, matching readiness expectations.
+- Hardened `refresh-takeover-pack.ps1` sensitive-content scanning to avoid interactive prompts and skip heavy/generated directories.
+- Reduced false-positive QA warnings for missing Bash and intentionally divergent bilingual document structure.
+- Updated autonomous coding and frontend UI skills to remove tool-specific assumptions and absolute design rules.
+- Updated PACKAGE_MANIFEST, CHANGELOG, VERSION, and package hashes.
+
+### 0.20.0 - 2026-04-26
+
+Memory-augmented coding release.
+
+Includes:
+
+- Added `skills/memory-augmented-coding`.
+- Added supersede-not-delete history guidance and structured frontmatter workflow.
+- Added session-aware context logging guidance.
+- Bumped package version to `0.20.0`.
+
+### 0.19.0 - 2026-04-26
+
+Version-block changelog format release.
+
+Includes:
+
+- `templates/docs/07_CHANGELOG.md` rewritten to version-block format with [Unreleased] staging and AI maintenance rules comment.
+- `templates/docs/10_GIT_WORKFLOW.md` changelog section aligned to new format.
+- `templates/AGENTS.md` Version and Changelog Rules aligned to new format.
+- Updated PACKAGE_MANIFEST, CHANGELOG, VERSION, and package hashes.
+
+### 0.18.0 - 2026-04-26
+
+Gitignore audit, version management, and changelog enforcement release.
+
+Includes:
+
+- Added `.gitignore` audit rule and Version and Changelog Rules section to `templates/AGENTS.md`.
+- Changelog and version bump are now mandatory in Task Completion Requirements.
+- Added version management and changelog sections to `templates/docs/10_GIT_WORKFLOW.md`.
+- Set `Current version` default to `0.1.0` in `templates/docs/06_PROGRESS.md`.
+- Updated PACKAGE_MANIFEST, CHANGELOG, VERSION, and package hashes.
+
+### 0.17.0 - 2026-04-26
+
+Gitignore template and package integrity encoding fix release.
+
+Includes:
+
+- Added `templates/.gitignore` general-purpose template.
+- Init scripts now copy `.gitignore` to the target project.
+- Fixed `test-package-integrity.ps1` UTF-8 encoding parse bug.
+- Updated PACKAGE_MANIFEST, FILES.zh-CN.md, CHANGELOG, VERSION, and package hashes.
+
+### 0.16.0 - 2026-04-26
+
+Change impact analysis, skill resolution rule, and TDD enforcement release.
+
+Includes:
+
+- Added `specification/CHANGE_IMPACT_ANALYSIS.md` defining the static analysis process and impact report format required before modifying core logic.
+- Added Skill Resolution Rule and Test-Driven/Test-First rule to `specification/ENGINEERING_RULES.md`.
+- Added `skill` and `test_driven` fields to `specification/TASKS_TEMPLATE.json` and `templates/tasks.json`.
+- Added Skill Resolution Rule section to `templates/AGENTS.md`.
+- Updated PACKAGE_MANIFEST, FILES.zh-CN.md, CHANGELOG, VERSION, and package hashes.
 
 ### 0.15.0 - 2026-04-25
 
@@ -489,8 +716,9 @@ Notes:
 
 ## Next Version Candidates
 
-Potential `0.16.0` improvements:
+Potential `0.23.0` improvements:
 
-- Add the first tech-stack-specific skill.
-- Add migration guidance for mixed workspace/project documentation when needed.
-- Add takeover-pack freshness or Git-tracking guidance if generated-pack drift becomes a recurring issue.
+- Add the next tech-stack-specific skill (e.g., Next.js, Vue, or Supabase).
+- Add built-in `tasks.schema.json` validation to readiness checks when a validator is available.
+- Improve ENGINEERING_RULES.md "~100 lines" threshold to be language-aware or configurable.
+- Add stricter bilingual sync metadata so intentionally language-specific files can be declared explicitly.

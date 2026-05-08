@@ -68,6 +68,122 @@ templates/AGENTS.md     -> copied into projects
 
 ## Recommended Modes
 
+### Mode G: Config-Driven Bootstrap Takeover
+
+Use this when you want the operator to configure takeover once, then initialize and prepare the first takeover state with a single command.
+
+Read `FIRST_README.md` first if the operator needs a scenario-by-scenario placement and command matrix.
+
+This mode is the takeover bridge:
+
+```text
+start-takeover -> new-takeover-config -> takeover.config.json -> takeover.ps1 -> TAKEOVER_SETUP.md
+```
+
+#### Directory Rules
+
+| Scenario | SOP package location | Config location | Command location |
+| --- | --- | --- | --- |
+| Single target project from a workspace | workspace root | workspace root | workspace root |
+| Package copied into one project | project root under `AI-Coding-Takeover-SOP/` | project root | project root |
+| Multi-project workspace | workspace root | workspace root or `configs/` | workspace root |
+| Mixed workspace with multiple independent targets | workspace root | one config file per target | workspace root |
+
+Operational rules:
+
+- The command runs relative to the current directory.
+- The default config file is `./takeover.config.json`.
+- The real destination is always `target_path` inside the config.
+- When you manage multiple targets, keep separate config files such as `backend.takeover.json` and `frontend.takeover.json`.
+
+1. Default path: run the one-command bridge:
+
+```powershell
+.\AI-Coding-Takeover-SOP\start-takeover.ps1 -P existing -T E:\2026\Code\your-project
+```
+
+```bash
+bash ./AI-Coding-Takeover-SOP/start-takeover.sh -P existing -T ./your-project
+```
+
+2. Wizard path: omit parameters and answer only the minimal prompts:
+
+```powershell
+.\AI-Coding-Takeover-SOP\start-takeover.ps1
+```
+
+```bash
+bash ./AI-Coding-Takeover-SOP/start-takeover.sh
+```
+
+Wizard question set:
+
+1. scenario
+2. target project path
+3. source docs path, only for `source_docs_project`
+
+Git and bootstrap options stay on defaults in wizard mode. Use advanced flags only when you intentionally need to override them.
+
+3. If you want to generate config without executing takeover yet, use the lower-level generator:
+
+```powershell
+.\AI-Coding-Takeover-SOP\new-takeover-config.ps1 -Preset existing_project -TargetPath E:\2026\Code\your-project
+```
+
+Common variants:
+
+```powershell
+.\AI-Coding-Takeover-SOP\new-takeover-config.ps1 -Preset new_project -TargetPath E:\2026\Code\greenfield
+.\AI-Coding-Takeover-SOP\new-takeover-config.ps1 -Preset source_docs_project -TargetPath E:\2026\Code\your-project -SourceDocsPath E:\2026\Docs\your-project
+.\AI-Coding-Takeover-SOP\new-takeover-config.ps1 -Preset existing_project -TargetPath E:\2026\Code\api -OutputPath .\configs\api.takeover.json
+```
+
+4. Review or edit these fields before bootstrapping when needed:
+
+- `target_path`: project root to initialize
+- `scenario`: `new_project`, `existing_project`, or `source_docs_project`
+- `copy_package`: whether to copy the full SOP package into the target project
+- `init_git`: whether to initialize Git if missing
+- `source_docs_path`: where product/design docs live before bootstrap
+- `source_docs_markdown_required`: whether Markdown should be treated as the preferred durable format
+- `git.user_name` / `git.user_email`: local repo identity fallback values
+- `bootstrap.*`: whether to write `TAKEOVER_SETUP.md`, run readiness, and refresh takeover pack
+
+Use `templates/takeover.config.example.json` only when you want to hand-edit from scratch instead of starting from a preset.
+
+5. Run the bootstrap command directly only when you intentionally want to split generation from execution:
+
+```powershell
+.\AI-Coding-Takeover-SOP\takeover.ps1
+```
+
+Linux/macOS:
+
+```bash
+bash ./AI-Coding-Takeover-SOP/takeover.sh
+```
+
+If you want a non-default config file:
+
+```powershell
+.\AI-Coding-Takeover-SOP\takeover.ps1 .\configs\backend.takeover.json
+```
+
+```bash
+bash ./AI-Coding-Takeover-SOP/takeover.sh ./configs/backend.takeover.json
+```
+
+What this adds on top of `init-agent-project`:
+
+- generates `TAKEOVER_SETUP.md` in the target project root
+- records the scenario and takeover-mode rules in a first-read project doc
+- copies configured source docs into `docs/source/`
+- optionally sets local Git identity if missing
+- runs readiness
+- refreshes takeover pack
+
+`TAKEOVER_SETUP.md` is meant to remove the need for a separate operator prompt whose only purpose is to explain the scenario. The agent should infer startup mode from project files.
+
 ### Workspace Layer: Initialize A Workspace
 
 Use this when one directory contains multiple projects and you want workspace-level routing files without creating project-level `docs/00-10`.
@@ -232,6 +348,8 @@ tasks.json
 progress.md
 docs/
 ```
+
+> **Note**: `-CopyPackage` copies the entire SOP package including `PACKAGE_HASHES.json`. If you later modify SOP files inside the project, run `scripts/update-package-hashes` within the copied package to keep hashes in sync, or run `scripts/test-package-integrity` against the original package outside the project. The copied `PACKAGE_HASHES.json` reflects the hash state at copy time.
 
 ### Mode C: Initialize Git Too
 

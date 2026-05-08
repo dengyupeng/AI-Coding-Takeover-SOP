@@ -215,7 +215,7 @@ PY
     fi
   fi
 
-  for script in scripts/init-agent-project.sh scripts/init-agent-workspace.sh scripts/test-workspace-readiness.sh scripts/generate-takeover-pack.sh scripts/refresh-takeover-pack.sh scripts/test-takeover-pack-freshness.sh scripts/test-takeover-readiness.sh scripts/test-package-integrity.sh scripts/update-package-hashes.sh; do
+  for script in scripts/init-agent-project.sh scripts/init-agent-workspace.sh scripts/test-workspace-readiness.sh scripts/generate-takeover-pack.sh scripts/refresh-takeover-pack.sh scripts/test-takeover-pack-freshness.sh scripts/test-takeover-readiness.sh scripts/test-package-integrity.sh scripts/update-package-hashes.sh scripts/bump-version.sh scripts/test-bilingual-sync.sh scripts/test-link-validity.sh scripts/test-integration.sh; do
     [[ -f "$package_root/$script" ]] && { bash -n "$package_root/$script" && add_result "pass" "bash" "$script" "Bash script parses successfully." "$script" || add_result "error" "bash" "$script" "Bash syntax check failed." "$script" "Run bash -n and fix syntax."; }
   done
 

@@ -21,12 +21,13 @@ If any item cannot be completed, record the reason in `HANDOFF.md` and `WORK_REP
 Every new AI session must:
 
 1. Read `AGENTS.md`.
-2. Read this file.
-3. Read `HANDOFF.md` if present.
-4. Read `docs/06_PROGRESS.md`.
-5. Read `docs/07_CHANGELOG.md` recent entries.
-6. Read `docs/08_TECH_NOTES.md`.
-7. Check `git status`.
+2. Read `TAKEOVER_SETUP.md` if present.
+3. Read this file.
+4. Read `HANDOFF.md` if present.
+5. Read `docs/06_PROGRESS.md`.
+6. Read `docs/07_CHANGELOG.md` recent entries.
+7. Read `docs/08_TECH_NOTES.md`.
+8. Check `git status`.
 
 Then report:
 
@@ -35,6 +36,8 @@ Then report:
 - Uncommitted changes.
 - Known blockers/risks.
 - Safest next task.
+
+If `TAKEOVER_SETUP.md` exists, use it as the scenario/config source for the first session and follow any source-document or takeover-mode restriction written there before editing code.
 
 ## Project Rules
 

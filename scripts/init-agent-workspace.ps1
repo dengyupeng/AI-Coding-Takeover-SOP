@@ -85,12 +85,89 @@ function Copy-IfMissing($Source, $Destination) {
     }
 }
 
+function ConvertTo-CanonicalJson {
+    param(
+        [Parameter(Mandatory=$true)]
+        [object]$Value,
+
+        [int]$Indent = 0
+    )
+
+    $IndentUnit = "  "
+    $CurrentIndent = $IndentUnit * $Indent
+    $NextIndent = $IndentUnit * ($Indent + 1)
+
+    if ($null -eq $Value) {
+        return "null"
+    }
+
+    if ($Value -is [string] -or
+        $Value -is [char] -or
+        $Value -is [bool] -or
+        $Value -is [byte] -or
+        $Value -is [sbyte] -or
+        $Value -is [int16] -or
+        $Value -is [uint16] -or
+        $Value -is [int32] -or
+        $Value -is [uint32] -or
+        $Value -is [int64] -or
+        $Value -is [uint64] -or
+        $Value -is [single] -or
+        $Value -is [double] -or
+        $Value -is [decimal]) {
+        return ($Value | ConvertTo-Json -Compress)
+    }
+
+    if ($Value -is [System.Collections.IDictionary]) {
+        $Lines = New-Object System.Collections.Generic.List[string]
+        $Lines.Add("{") | Out-Null
+
+        foreach ($Key in $Value.Keys) {
+            $RenderedValue = ConvertTo-CanonicalJson -Value $Value[$Key] -Indent ($Indent + 1)
+            $RenderedKey = ($Key | ConvertTo-Json -Compress)
+            $Lines.Add("$NextIndent$RenderedKey`: $RenderedValue,") | Out-Null
+        }
+
+        if ($Value.Count -gt 0) {
+            $Lines[$Lines.Count - 1] = $Lines[$Lines.Count - 1].TrimEnd(',')
+        }
+
+        $Lines.Add("$CurrentIndent}") | Out-Null
+        return ($Lines -join [Environment]::NewLine)
+    }
+
+    if ($Value -is [System.Collections.IEnumerable] -and !($Value -is [string])) {
+        $Items = @($Value)
+        $Lines = New-Object System.Collections.Generic.List[string]
+        $Lines.Add("[") | Out-Null
+
+        foreach ($Item in $Items) {
+            $RenderedItem = ConvertTo-CanonicalJson -Value $Item -Indent ($Indent + 1)
+            $Lines.Add("$NextIndent$RenderedItem,") | Out-Null
+        }
+
+        if ($Items.Count -gt 0) {
+            $Lines[$Lines.Count - 1] = $Lines[$Lines.Count - 1].TrimEnd(',')
+        }
+
+        $Lines.Add("$CurrentIndent]") | Out-Null
+        return ($Lines -join [Environment]::NewLine)
+    }
+
+    $Properties = [ordered]@{}
+    foreach ($Property in $Value.PSObject.Properties) {
+        $Properties[$Property.Name] = $Property.Value
+    }
+
+    return ConvertTo-CanonicalJson -Value $Properties -Indent $Indent
+}
+
 function Write-JsonIfMissing($Destination, $Payload) {
     if (!(Test-Path -LiteralPath $Destination)) {
         if ($DryRun) {
             Write-Host "[dry-run] Would create $Destination"
         } else {
-            $Json = $Payload | ConvertTo-Json -Depth 8
+            $Json = ConvertTo-CanonicalJson -Value $Payload
             [System.IO.File]::WriteAllText($Destination, ($Json + [Environment]::NewLine), [System.Text.Encoding]::UTF8)
             Write-Host "Created $Destination"
         }

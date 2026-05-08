@@ -21,6 +21,8 @@ Use this skill to keep AI coding from creating avoidable security risk. Treat ex
 
 - Pure docs edits with no security implications.
 - Local-only prototypes explicitly marked disposable.
+- Read-only security audits (use this skill for hardening, not just reporting).
+- When the change is purely cosmetic (CSS, UI text) with no security surface.
 
 ## Inputs
 

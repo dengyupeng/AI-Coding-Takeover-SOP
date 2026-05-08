@@ -1,3 +1,12 @@
+---
+description: "Short summary, e.g. 'Laravel auth scaffolding in progress'"
+status: active  # active | dormant | archived
+created:  # ISO-8601, set on first write
+updated:  # ISO-8601, update on every write
+entry_count: 0
+needs_compact: false
+---
+
 # Handoff
 
 This file is the model-neutral handoff state for AI-assisted development.
@@ -69,3 +78,19 @@ Not yet verified:
 - If present, read `docs/00_AI_WORKBOOK.md` next.
 - Check `git status` before editing.
 - Do not overwrite uncommitted changes without understanding them.
+
+---
+
+## Session Log
+
+<!-- 
+Each session appends a block here. Format:
+
+### Session [YYYY-MM-DDTHH:MM:SS+08:00 - YYYY-MM-DDTHH:MM:SS+08:00]
+**Goal**: 
+**Files**: 
+**Outcome**: 
+**Decisions**: (link to docs/08_TECH_NOTES.md)
+**Next agent start here**: 
+-->
+

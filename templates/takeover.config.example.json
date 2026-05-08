@@ -1,0 +1,20 @@
+{
+  "target_path": "E:\\2026\\Code\\your-project",
+  "scenario": "source_docs_project",
+  "copy_package": true,
+  "init_git": true,
+  "source_docs_path": "E:\\2026\\Docs\\your-project-docs",
+  "source_docs_markdown_required": true,
+  "project_docs_format": "markdown",
+  "git": {
+    "set_local_identity_if_missing": true,
+    "user_name": "AI Assistant",
+    "user_email": "ai-assistant@example.local"
+  },
+  "bootstrap": {
+    "write_takeover_setup": true,
+    "run_readiness_check": true,
+    "refresh_takeover_pack": true,
+    "takeover_trigger": "model_switch"
+  }
+}

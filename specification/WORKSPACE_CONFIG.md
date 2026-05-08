@@ -118,12 +118,12 @@ Code/
 ```json
 "git_profiles": {
   "default": {
-    "name": "ThinkCsly",
-    "email": "thinkcsly@163.com"
+    "name": "Your Name",
+    "email": "you@example.com"
   },
   "company": {
     "name": "Company Bot",
-    "email": "bot@example.com"
+    "email": "bot@company.com"
   }
 }
 ```

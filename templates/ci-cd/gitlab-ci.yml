@@ -1,0 +1,80 @@
+# GitLab CI/CD: AI-Coding-Takeover-SOP Quality Checks
+#
+# Copy this file to .gitlab-ci.yml in your repository.
+#
+# This pipeline runs on every push and merge request to ensure the SOP
+# package remains consistent and ready for AI takeover.
+
+# Define pipeline stages
+stages:
+  - quality
+  - package
+  - artifact
+
+# Global cache for apt packages
+cache:
+  paths:
+    - /var/cache/apt/
+
+# ─── Package Integrity ───────────────────────────────────
+package-integrity:
+  stage: quality
+  image: ubuntu:latest
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq jq
+  script:
+    - bash scripts/test-package-integrity.sh
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "master"
+
+# ─── Bilingual Sync Check ────────────────────────────────
+bilingual-sync:
+  stage: quality
+  image: ubuntu:latest
+  script:
+    - bash scripts/test-bilingual-sync.sh --package-root .
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "master"
+
+# ─── Link Validity Check ─────────────────────────────────
+link-validity:
+  stage: quality
+  image: ubuntu:latest
+  script:
+    - bash scripts/test-link-validity.sh --package-root .
+  allow_failure: true  # Non-blocking
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "master"
+
+# ─── Markdown Lint ───────────────────────────────────────
+markdown-lint:
+  stage: quality
+  image: node:latest
+  script:
+    - npx markdownlint-cli2 "**/*.md" --config '{"default":true,"MD013":{"line_length":200,"tables":false,"code_blocks":false},"MD024":{"siblings_only":true},"MD033":false,"MD041":false}'
+  allow_failure: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "master"
+
+# ─── Generate Takeover Pack Artifact ─────────────────────
+generate-pack:
+  stage: artifact
+  image: ubuntu:latest
+  needs: [ package-integrity, bilingual-sync ]
+  script:
+    - bash scripts/generate-takeover-pack.sh --target-path . --output-dir takeover-pack-ci
+  artifacts:
+    name: takeover-pack-$CI_COMMIT_SHORT_SHA
+    paths:
+      - takeover-pack-ci/
+    expire_in: 30 days
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "master"

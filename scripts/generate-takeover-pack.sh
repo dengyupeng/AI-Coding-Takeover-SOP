@@ -273,6 +273,10 @@ def project_snapshot(project_path: Path, root_path: Path):
     if not project_root.exists():
         warnings.append(f"Project path '{project_root}' does not exist.")
 
+    docs_dir = project_root / "docs"
+    if not docs_dir.exists():
+        warnings.append(f"Project '{project_name}' is missing docs/ directory. Most project documentation will be unavailable.")
+
     for path, reason in (
         (agents, "project entrypoint"),
         (workbook, "project startup workflow"),
